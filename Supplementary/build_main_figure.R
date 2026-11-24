@@ -10,7 +10,7 @@
 #
 # Usage, FROM THIS DIRECTORY (so the chunk's relative paths resolve exactly as
 # they do at render time):
-#   conda run -n r_env Rscript build_main_figure.R fig1-build
+#   conda run -n r_env Rscript build_main_figure.R fig2-build
 #
 # knitr::purl() cannot be used for this: it comments out `eval: false` chunks.
 # =============================================================================

@@ -929,7 +929,7 @@ cat("Depth check, % summer-positive by lineage:\n"); print(depth_tab, row.names 
 # come from the same DNA extract, so their difference is measurement noise.
 # Per OTU:
 #   share_total  = [mean(d^2)/2] / var(CLR)       d = CLR(rep1) - CLR(rep2);
-#                  the /2 because d carries the noise twice.   (Fig 5B column)
+#                  the /2 because d carries the noise twice.   (main-text Fig. 3C column)
 #   share_resid  = same numerator / var of the residual after Season + Year
 #   share_lme4   = residual / (residual + dropping) variance from
 #                  lmer(CLR ~ Season + Year + (1 | dropping)) -- a model-based

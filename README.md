@@ -28,10 +28,10 @@ is in appendix Section 10.
 
 | | Figure | Appendix |
 |---|---|---|
-| <a href="Supplementary/figures/main/Fig1_composition_function.png"><img src="Supplementary/figures/main/Fig1_composition_function.png" width="240"></a> | **Figure 1.** Composition and function of the dung mycobiome | §10.1 |
-| <a href="Supplementary/figures/main/Fig2_hmsc_season_niche.png"><img src="Supplementary/figures/main/Fig2_hmsc_season_niche.png" width="240"></a> | **Figure 2.** Seasonal niche across OTUs, lineages and guilds (HMSC) | §10.2 |
-| <a href="Supplementary/figures/main/Fig3_dark_taxa_SH.png"><img src="Supplementary/figures/main/Fig3_dark_taxa_SH.png" width="240"></a> | **Figure 3.** Dark, largely novel lineages dominate winter dung (E1) | §10.3 |
-| <a href="Supplementary/figures/main/Fig4_richness_evenness_crossover.png"><img src="Supplementary/figures/main/Fig4_richness_evenness_crossover.png" width="240"></a> | **Figure 4.** Pooled versus per-dropping diversity (H2) | §10.4 |
+| <a href="Supplementary/figures/main/Fig2_composition_function.png"><img src="Supplementary/figures/main/Fig2_composition_function.png" width="240"></a> | **Figure 2.** Composition and function of the dung mycobiome | §10.1 |
+| <a href="Supplementary/figures/main/Fig3_hmsc_season_niche.png"><img src="Supplementary/figures/main/Fig3_hmsc_season_niche.png" width="240"></a> | **Figure 3.** Seasonal niche across OTUs, lineages and guilds (HMSC) | §10.2 |
+| <a href="Supplementary/figures/main/Fig4_dark_taxa_SH.png"><img src="Supplementary/figures/main/Fig4_dark_taxa_SH.png" width="240"></a> | **Figure 4.** Dark, largely novel lineages dominate winter dung (E1) | §10.3 |
+| <a href="Supplementary/figures/main/Fig5_richness_evenness_crossover.png"><img src="Supplementary/figures/main/Fig5_richness_evenness_crossover.png" width="240"></a> | **Figure 5.** Pooled versus per-dropping diversity (H2) | §10.4 |
 
 ## Where to find what
 
@@ -39,7 +39,7 @@ is in appendix Section 10.
 |---|---|
 | [`Scripts/`](Scripts/) | The analysis pipeline, numbered in run order (table below). |
 | [`Supplementary/`](Supplementary/) | Appendix source (`.qmd`), the figures and tables it shows, and its build and publish helpers. See its [README](Supplementary/README.md). |
-| [`Supplementary/figures/main/`](Supplementary/figures/main/) | Main-text Figures 1–5. |
+| [`Supplementary/figures/main/`](Supplementary/figures/main/) | Main-text Figures 2–5 (Figure 1, the introductory map and design schematic, is not built here). |
 | [`Supplementary/figures/`](Supplementary/figures/), [`Supplementary/tables/`](Supplementary/tables/) | Supplementary figures (PNG) and result tables (CSV). |
 | [`model_development/`](model_development/) | Two model-checking studies that led to the current H2/H3 (brms) and HMSC models. The appendix cites them. |
 | [`repro/`](repro/) | Reproducibility harness: regenerates every appendix table and figure and checks the numbers quoted in the text. See its [README](repro/README.md). |
