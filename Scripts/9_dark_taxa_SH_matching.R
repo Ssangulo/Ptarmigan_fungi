@@ -278,7 +278,7 @@ occ <- data.frame(
 
 sh <- left_join(sh, occ, by = "OTU_ID")
 
-# ---- 4b) Per-sample read share by SH stratum (main-text Fig. 3A) -------------
+# ---- 4b) Per-sample read share by SH stratum (main-text Fig. 4A) -------------
 # Sections 5a/5b count OTUs and report per-OTU season means; the main figure also
 # needs the READ-weighted view per sample, so the seasonal claim ("dark, largely
 # candidate-novel lineages dominate winter dung") can be shown and tested rather
@@ -476,7 +476,7 @@ invisible(file.copy(file.path(plot_dir, c("E1_SH_similarity_hist.png",
                                           "E1_dark_taxa_novel_vs_placeable.png")),
                     supp_fig, overwrite = TRUE))
 # dark_taxa_SH_matching.csv is staged too: it is the per-OTU source main-text
-# Fig. 5 (appendix Section 10.5) uses as its drift guard. The three E1_* files
+# Fig. 4 (appendix Section 10.3; Fig. 5 when written) uses as its drift guard. The three E1_* files
 # below serve its panels: assignment_summary + the per-OTU table for A,
 # readshare_by_sample (Section 4b) for B, winter_dominant for C.
 invisible(file.copy(file.path(out_dir, c("E1_SH_assignment_summary.csv",

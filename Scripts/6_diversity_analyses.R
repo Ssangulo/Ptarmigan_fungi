@@ -270,7 +270,7 @@ est_rar <- do.call(rbind, lapply(seq_len(NDRAW), function(k) {
 write.csv(est_rar, file.path(out_dir, "H2_iNEXT3D_TD_coverage_rarefied_draws.csv"),
           row.names = FALSE)
 
-# Per-bootstrap replicates of the same 50 x 100 estimates (main-text Figure 4A).
+# Per-bootstrap replicates of the same 50 x 100 estimates (main-text Figure 5A).
 # estimate3D() returns only each draw's bootstrap s.e., so this block REPLAYS its
 # bootstrap: same seed per draw, same data conversion and the same calls as
 # iNEXT.3D 1.0.12's invChat() (incidence_freq branch), keeping every replicate.
@@ -557,7 +557,7 @@ cat(sprintf("\nPer-sample (PCR-collapsed) Hill diversity size-standardised to %d
 # ===========================================================================
 # Table S9 (primary) + S9b -- Season effect on PER-SAMPLE Hill numbers
 # ===========================================================================
-# The test is fitted on the same unit Figure S8 / Fig. 3B plot: one value per
+# The test is fitted on the same unit Figure S8 / Figure S8b(B) plot: one value per
 # dung sample (n = 52), size-standardised above. Year is a FIXED effect (three
 # levels is too few to estimate a variance -- the replicate-level fits above went
 # singular on it). Individual bird is not modelled: only 3 birds were sampled
@@ -611,7 +611,7 @@ print(s9); print(s9b)
 
 # ---- Stage Section 5.1-5.2 outputs for the Quarto appendix -------------------
 # Tables S8, S8b, S9, S9b, S9c and Figures S7, S8 (+ their per-draw / per-sample
-# source tables, which the remaining sec5-build chunk, fig4-build and figS8b-build read).
+# source tables, which the remaining sec5-build chunk, fig5-build and figS8b-build read).
 invisible(file.copy(file.path(plot_dir, c("H2_iNEXT_TD_by_Season.png",
                                           "H2_iNEXT_TD_by_Season_rarefied.png",
                                           "H2_hill_boxplot_Season.png",
