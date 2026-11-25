@@ -64,7 +64,7 @@ setwd("/home/daniel/Ptarmigan/trimmed/mergedPlates/")
 # Poisson baseline for the AIC table) internally consistent with those fits, we
 # rebuild the model inputs from that backup and later ASSERT the filtered
 # response matrix is identical to the saved fits' `$y`. Sections 2-5 of the
-# appendix use the corrected current object; Section 6 carries an explicit
+# appendix use the corrected current object; Section 5a carries an explicit
 # caveat noting this GLLVM predates the depth-filter fix. If you refit the
 # GLLVMs on the corrected data, switch this back to load("eco_analysis.RData").
 .fit_env <- new.env()
@@ -570,7 +570,7 @@ panel_AB <- p_heat_clean + p_bar_clean +
 save_png(file.path(plot_dir, "panel_AB_heatmap_barplot_season.png"),
          panel_AB, width=11, height=6.5, res=900)
 
-# ---- Stage H1 GLLVM outputs for the Quarto appendix (Section 6) -------------
+# ---- Stage H1 GLLVM outputs for the Quarto appendix (Section 5a) -------------
 # Previously copied by hand; staged here like Section 8's H3 outputs below.
 invisible(file.copy(file.path(plot_dir, c("gllvm_perOTU_season_coef.png",
                                           "gllvm_residual_ordination.png",
@@ -1014,7 +1014,7 @@ if (file.exists(brms_csv)) {
                   sum(rb$same_sign, na.rm = TRUE), nrow(rb), sum(rb$gllvm_ci_excl0, na.rm = TRUE)))
 } else message("H3 GLLVM vs brms agreement skipped: ", brms_csv, " not found (run script 6 first).")
 
-# ---- Stage H3 GLLVM outputs for the Quarto appendix (Section 7.3) ------------
+# ---- Stage H3 GLLVM outputs for the Quarto appendix (Section 6.2a) ------------
 invisible(file.copy(file.path(plot_dir, h3_supp_figs), supp_fig, overwrite = TRUE))
 invisible(file.copy(file.path(out_dir, c("gllvm_H3_model_comparison.csv",
                                          "gllvm_H3_specificity_index.csv",

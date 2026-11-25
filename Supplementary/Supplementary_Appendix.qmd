@@ -100,7 +100,7 @@ All figures (PNG) and result tables (CSV) are stored within the project reposito
 ::: callout-note
 ## Status of this appendix
 
-The analyses in **Sections 2–5** are finalized: they were regenerated end-to-end from the corrected canonical dataset and independently checked. **Section 6** (GLLVM, OTU-resolved H1) is integrated, with one flagged caveat — its fitted models predate the depth-filter correction (see the callout there). **Sections 7.1** (the Bayesian diet-richness mechanism for H2) and **7.2** (H3 OTU–plant covariation) are integrated. **Section 8** (functional guilds) is integrated and was regenerated from the corrected canonical dataset. **Section 9** (HMSC joint species distribution model) is integrated. **Section 10** collects the main-text figures and holds the authoritative build code for each; it is being populated as the main text is written.
+The analyses in **Sections 2–5** are finalized: they were regenerated end-to-end from the corrected canonical dataset and independently checked. **Section 5a** (GLLVM, OTU-resolved H1) is integrated, with one flagged caveat — its fitted models predate the depth-filter correction (see the callout there). **Sections 6.1** (the Bayesian diet-richness mechanism for H2) and **7.2** (H3 OTU–plant covariation) are integrated. **Section 7** (functional guilds) is integrated and was regenerated from the corrected canonical dataset. **Section 8** (HMSC joint species distribution model) is integrated. **Section 9** collects the main-text figures and holds the authoritative build code for each; it is being populated as the main text is written.
 
 **Correction of 2026-08-05 (affects a headline result).** The Section 4.2 PERMANOVA previously fitted `Year` as a numeric covariate rather than a factor, which tested only a linear trend across 2022–2024 and reported *no* Season × Year interaction. With `Year` correctly fitted as a factor the interaction is **significant** (R² = 0.10, p = 0.011): seasonal turnover is real and directionally consistent, but its magnitude differs among years. The Season main effect is unchanged. See the "Supersedes" note in Section 4.2, the new Table S5b, and Figures S6 and S6b.
 :::
@@ -202,7 +202,7 @@ load("eco_analysis.RData")  # produced by 4_data_prep.R
 
 ### 2.1 Study site and sampling design
 
-Willow ptarmigan (*Lagopus lagopus*) faecal samples were collected at Lifjellet (Lierne municipality, Trøndelag, Norway) across a seasonal contrast: winter (March, snow-covered, browse-dominated diet) versus summer (June, green forage available) — replicated over three years (2022, 2023, 2024). The design is a Season × Year factorial of 60 selected droppings (10 per season and year), of which 52 passed all processing and depth filters (Table S1). Microsatellite genotyping identified only three birds sampled more than once. Paired plant ITS2 diet data are available for 30 of the droppings (27 after the 10,000-read depth filter), used in Section 7.
+Willow ptarmigan (*Lagopus lagopus*) faecal samples were collected at Lifjellet (Lierne municipality, Trøndelag, Norway) across a seasonal contrast: winter (March, snow-covered, browse-dominated diet) versus summer (June, green forage available) — replicated over three years (2022, 2023, 2024). The design is a Season × Year factorial of 60 selected droppings (10 per season and year), of which 52 passed all processing and depth filters (Table S1). Microsatellite genotyping identified only three birds sampled more than once. Paired plant ITS2 diet data are available for 30 of the droppings (27 after the 10,000-read depth filter), used in Section 6.
 
 Each biological dung sample was amplified in two independent PCR replicates. DNA extraction, ITS2 amplification, demultiplexing (sabre), primer trimming (cutadapt), denoising (DADA2, non-pooled inference), and post-clustering curation (LULU) followed the workflow in `Scripts/1_demultiplexing.R`–`Scripts/3_taxonomic_assignment.R`; taxonomy was assigned against the UNITE reference (naïve Bayes, `minBoot = 80`). Negative, no-template, and extraction-blank controls were sequenced alongside samples and used for contaminant removal in `Scripts/4_data_prep.R`.
 
@@ -551,6 +551,24 @@ print(comp %>% group_by(rank) %>% slice_head(n = 4), n = 20)
 ```
 
 :::: {.content-visible when-profile="docs"}
+```{r sec3-1-source}
+#| eval: false
+#| echo: !expr knitr::is_html_output()
+#| code-fold: true
+#| code-summary: "Source: Scripts/5_community_composition.R -- inputs, outputs, how to re-run"
+
+# Source : Scripts/5_community_composition.R, Section 8 (taxonomic bar plots, Figures S2-S5)
+# Input  : eco_analysis.RData: alldat_full$nopool, PCR replicates summed in the
+#            script's Section 1 (its own object: no depth filter, see Section 3.1)
+# Output : figures/Order_barplot_ordered_season.png
+#          figures/class_barplot_ordered_season.png
+#          figures/genus_barplot_ordered_season.png
+#          figures/phylum_barplot_ordered_season.png
+# Run    : (from the repository root) conda run -n r_env Rscript Scripts/5_community_composition.R
+#          < 1 min
+# Checked: repro/logs/2026-10-02_1250_cached/summary.md
+```
+
 *Documentation build only. The four single-rank barplots below (former Figures S2–S5) are drawn by `Scripts/5_community_composition.R` on that script's own PCR-collapsed object without the depth filter (57 samples), not on the canonical 52-dropping object. They are kept for the record and superseded by Figure S2 above.*
 
 
@@ -574,27 +592,9 @@ Per-sample relative read abundance at four taxonomic ranks, with samples grouped
 
 ::::
 
-```{r sec3-1-source}
-#| eval: false
-#| echo: !expr knitr::is_html_output()
-#| code-fold: true
-#| code-summary: "Source: Scripts/5_community_composition.R -- inputs, outputs, how to re-run"
-
-# Source : Scripts/5_community_composition.R, Section 8 (taxonomic bar plots, Figures S2-S5)
-# Input  : eco_analysis.RData: alldat_full$nopool, PCR replicates summed in the
-#            script's Section 1 (its own object: no depth filter, see Section 3.1)
-# Output : figures/Order_barplot_ordered_season.png
-#          figures/class_barplot_ordered_season.png
-#          figures/genus_barplot_ordered_season.png
-#          figures/phylum_barplot_ordered_season.png
-# Run    : (from the repository root) conda run -n r_env Rscript Scripts/5_community_composition.R
-#          < 1 min
-# Checked: repro/logs/2026-10-02_1250_cached/summary.md
-```
-
 ### 3.2 Coprophilous (dung-specialist) genera
 
-This subsection screens the canonical taxonomy against a list of recognised coprophilous genera, used for Table S3 and as the genus-only definition of the dung-saprotroph guild in Sections 7–8.
+This subsection screens the canonical taxonomy against a list of recognised coprophilous genera, used for Table S3 and as the genus-only definition of the dung-saprotroph guild in Sections 6–7.
 
 The canonical tax table was screened against fourteen recognised coprophilous genera: *Sordaria, Podospora, Cercophora, Chaetomium, Schizothecium, Preussia, Delitschia, Pilobolus, Ascobolus, Saccobolus, Sporormiella, Coprinopsis, Thelebolus* and *Coniochaeta*. This is the list used throughout this subsection, for both Table S3 and the read-share test below.
 
@@ -608,7 +608,7 @@ kable(copro, digits = 3,
       caption = "Table S3. Coprophilous-genus OTUs: mean read share (%) and occurrence per Season (canonical object, 52 samples; 26 winter / 26 summer).")
 ```
 
-[Total per-sample coprophilous read share is **markedly higher in summer** than winter — 45.7% versus 8.5% of reads on average (medians 47.5% and 0.01%; Wilcoxon rank-sum p = 0.00094). The contrast is carried by *Thelebolus*, *Coniochaeta* and *Sporormiella*, the three summer-dominant OTUs of Section 5.4; *Coprinopsis* occurs only at trace level. ]{.content-visible when-profile="docs"}Code for this table is shared with the dominance analysis and shown in Section 5.
+[Total per-sample coprophilous read share is **markedly higher in summer** than winter — 45.7% versus 8.5% of reads on average (medians 47.5% and 0.01%; Wilcoxon rank-sum p = 0.00094). The contrast is carried by *Thelebolus*, *Coniochaeta* and *Sporormiella*, the three summer-dominant OTUs of Section 5.3a; *Coprinopsis* occurs only at trace level. ]{.content-visible when-profile="docs"}Code for this table is shared with the dominance analysis and shown in Section 5.
 
 ### 3.3 Taxonomic assignment success by rank
 
@@ -726,7 +726,7 @@ print(tax_assign, digits = 4)
 :::
 :::
 
-Nearly half of the retained fungal OTUs are **"dark taxa"**: 493 of 1129 (43.7%), accounting for 35.4% of reads that the naïve-Bayes classifier leaves without a confident genus. [These are not spread evenly across the design: in the dominance analysis (Section 5.4), winter samples are markedly dark-taxa dominated, with dark taxa making up on average 51.3% of winter reads (a far smaller share in summer), and winter's single most persistent OTU (OTU1369) is itself a dark taxon. ]{.content-visible when-profile="docs"}To make this unresolved winter community interpretable, every OTU's ITS2 sequence was matched against the UNITE SH reference set, which places each sequence into an existing species hypothesis or forms a new (candidate) one, independent of whether a Linnaean name is available.
+Nearly half of the retained fungal OTUs are **"dark taxa"**: 493 of 1129 (43.7%), accounting for 35.4% of reads that the naïve-Bayes classifier leaves without a confident genus. [These are not spread evenly across the design: in the dominance analysis (Section 5.3a), winter samples are markedly dark-taxa dominated, with dark taxa making up on average 51.3% of winter reads (a far smaller share in summer), and winter's single most persistent OTU (OTU1369) is itself a dark taxon. ]{.content-visible when-profile="docs"}To make this unresolved winter community interpretable, every OTU's ITS2 sequence was matched against the UNITE SH reference set, which places each sequence into an existing species hypothesis or forms a new (candidate) one, independent of whether a Linnaean name is available.
 
 ```{r tab-e1-summary}
 #| echo: false
@@ -832,9 +832,9 @@ kable(w_disp, digits = 1,
 ::: {.content-visible when-profile="docs"}
 #### Documentation notes — Section 3 {.unnumbered}
 
-for section 3.1; Bars are seriated within each Season for readability. These panels use script 5's PCR-collapsed object (57 samples, no depth filter); the qualitative pattern is unaffected by the depth filter used elsewhere. These four panels are retained here in full because they are a different object and a different question from the main text: all four ranks, all 57 samples, no depth filter. The main-text genus panel (Fig. 2A, Section 10.1) shows the genus rank only, on the canonical depth-filtered 52-sample object, and on the same sample axis as the functional guilds.
+for section 3.1; Bars are seriated within each Season for readability. These panels use script 5's PCR-collapsed object (57 samples, no depth filter); the qualitative pattern is unaffected by the depth filter used elsewhere. These four panels are retained here in full because they are a different object and a different question from the main text: all four ranks, all 57 samples, no depth filter. The main-text genus panel (Fig. 2A, Section 9.1) shows the genus rank only, on the canonical depth-filtered 52-sample object, and on the same sample axis as the functional guilds.
 
-section 3.4: Figure S-E1b gives the OTU counts per placement category; main-text **Fig. 4** (Section 10.3) carries the same counts in its key, with `no_SH_match` and the pre-matching exclusions merged into one "no relative within 80% id" category. This section keeps all four categories; only the main figure bundles. Figure S-E1a (best-hit similarity, square-root axis normalised within each group so the divergent tail is legible beside the near-100% spike) is supplementary only. Main-text **Fig. 4A** is the read-weighted view per dropping, built from `tables/E1_SH_readshare_by_sample.csv` (script 9 Section 4b) with no supplementary counterpart, and **Fig. 4B** plots Table S-E1b, which has no supplementary figure of its own.
+section 3.4: Figure S-E1b gives the OTU counts per placement category; main-text **Fig. 4** (Section 9.3) carries the same counts in its key, with `no_SH_match` and the pre-matching exclusions merged into one "no relative within 80% id" category. This section keeps all four categories; only the main figure bundles. Figure S-E1a (best-hit similarity, square-root axis normalised within each group so the divergent tail is legible beside the near-100% spike) is supplementary only. Main-text **Fig. 4A** is the read-weighted view per dropping, built from `tables/E1_SH_readshare_by_sample.csv` (script 9 Section 4b) with no supplementary counterpart, and **Fig. 4B** plots Table S-E1b, which has no supplementary figure of its own.
 
 section 3.4, no-hits OTUs: sh_matching is designed to cluster sequences with no reference hit de novo into their own new Species Hypotheses, but in v2.0.4 the no-hits branch of `run_pipeline.sh` invokes the hits parsers (`parse_matches_sh.pl`) rather than `parse_matches_1.pl`, so the de-novo table (`matches_1_out_*.csv`) is never written and these OTUs reach `9_dark_taxa_SH_matching.R` as an absence rather than a status (the `no_SH_match` class). Novel-taxa sequences for the PlutoF imprint step: `models/E1_novel_taxa_for_plutof.fasta`.
 
@@ -855,7 +855,7 @@ H1 predicts seasonal compositional turnover of the dung mycobiome that is reprod
 
 :::: {.content-visible when-profile="docs"}
 
-This is the study's reference ordination; the within-season spread behind Table S7 is plotted as Figure S6b (Section 4.3).
+This is the study's reference ordination; the within-season spread behind Table S7 is plotted as Figure S6b (Section 4.2a).
 
 ::::
 
@@ -926,7 +926,7 @@ kable(data.frame(
 ```
 
 :::: {.content-visible when-profile="docs"}
-### 4.3 Distance-to-Season-centroid (consistency across years)
+### 4.2a Distance-to-Season-centroid (consistency across years) (documentation only)
 
 ```{r tab-centroid}
 #| echo: false
@@ -949,7 +949,7 @@ kable(cen, digits = 3,
 #| code-summary: "Build code for Figure S6b — source of truth for figures/S6b_centroid_distance.{png,pdf}"
 
 # Figure S6b -- distance of each sample to its own Season centroid (rCLR),
-# by Season x Year (Section 4.3, Table S7). Code carried over verbatim from
+# by Season x Year (Section 4.2a, Table S7). Code carried over verbatim from
 # the former main-text Figure 2B (pre-2026-11-23 numbering); p-values are READ from tables/report_centroid_lm.csv
 # so the figure and Table S7 cannot drift apart.
 # Rebuild:  conda run -n r_env Rscript build_main_figure.R figS6b-build
@@ -1032,7 +1032,7 @@ Winter and summer communities separate along the first ordination axis: Season e
 ::::
 
 ::: {.callout-note when-profile="docs" appearance="minimal"}
-**H1 — what Sections 4.2–4.3 add to the main text.** The main text reports the Season and Season × Year terms, the per-year contrasts, the dispersion difference and the centroid model. Three points rest on this section.
+**H1 — what Sections 4.2–4.2a add to the main text.** The main text reports the Season and Season × Year terms, the per-year contrasts, the dispersion difference and the centroid model. Three points rest on this section.
 
 (i\) **Power.** With 15–19 samples per year and at most 10 per season within a year, the per-year tests of Table S5b have little power, and a single atypical year moves the interaction substantially.
 
@@ -1043,7 +1043,7 @@ Winter and summer communities separate along the first ordination axis: Season e
 :::: {.content-visible when-profile="docs"}
 **H1 interpretation — the two clauses separate.** Season is a significant predictor of community composition (PERMANOVA R² = 0.11, F = 6.92, p = 0.002), so the **first clause of H1 (seasonal turnover exists) is supported**. The **second clause (magnitude consistent across years) is not**: the Season × Year interaction is significant and substantial (R² = 0.10, F = 3.20, p = 0.011), meaning the size of the seasonal contrast differs between years. That interaction is significant under four of the five distance measures of Table S7b but only marginal under the zeros-retained robust CLR (p = 0.061; caveat iii), so the safe reading is that constancy of magnitude is *not established*, rather than that year-to-year differences are proven.
 
-Table S5b localises that interaction. The seasonal shift is strong in **2023** (R² = 0.24, p = 0.005; between-season centroid distance 35.7), much weaker in **2024** (R² = 0.14, p = 0.127; distance 10.3) and effectively absent in **2022** (R² = 0.02, p = 0.789; distance 6.9) — though this last figure is the one part of the breakdown that is sensitive to the distance measure, see caveat (iii) below. The *direction* of the shift is the same in all three years — it is the *magnitude* that varies, dominated by an unusually well-separated 2023. This is exactly the pattern the functional-guild analysis finds independently (Section 8.3: dung-saprotroph share summer versus winter is significant in 2023, marginal in 2024 and not significant in 2022).
+Table S5b localises that interaction. The seasonal shift is strong in **2023** (R² = 0.24, p = 0.005; between-season centroid distance 35.7), much weaker in **2024** (R² = 0.14, p = 0.127; distance 10.3) and effectively absent in **2022** (R² = 0.02, p = 0.789; distance 6.9) — though this last figure is the one part of the breakdown that is sensitive to the distance measure, see caveat (iii) below. The *direction* of the shift is the same in all three years — it is the *magnitude* that varies, dominated by an unusually well-separated 2023. This is exactly the pattern the functional-guild analysis finds independently (Section 7.3: dung-saprotroph share summer versus winter is significant in 2023, marginal in 2024 and not significant in 2022).
 
 The interaction is a difference in *location*, not merely in spread: the distance-to-Season-centroid model (Table S7) finds a strong Season effect on within-season spread (p \< 0.001) but **no** Season × Year interaction in that spread (p = 0.79). In other words, summer communities are consistently more heterogeneous than winter ones in every year, while how far apart the two seasons sit changes from year to year.
 
@@ -1072,21 +1072,21 @@ The seasonal effect is robust to the choice of distance — Season is significan
 ::::
 
 :::: {.content-visible when-profile="docs"}
-**One statement in this section needs qualifying.** The per-year breakdown's finding that 2022 shows essentially no seasonal shift (R² = 0.02, p = 0.789) is an artefact of the rank-3 distance. Under the three conventional full-rank measures (CLR with a pseudocount, Bray–Curtis, Jaccard) the 2022 contrast is modest but present (R² = 0.09–0.10, p ≤ 0.010); under the zeros-retained robust CLR it is of similar size but not resolved (R² = 0.07, p = 0.10), and the same holds for 2024 (R² = 0.09, p = 0.10), leaving only 2023 significant (R² = 0.14, p = 0.001; Table S7c). What survives every distance is the *ordering* — 2023 strongest (R² = 0.14–0.24), then 2024, then 2022 — and it is the size of the gap, not the ordering, that the rank-3 distance exaggerates. The defensible reading is that the seasonal shift was **largest in 2023** and smaller in 2022 and 2024, where it is detected under most but not all distances: the data show neither that it was absent in 2022 nor that its magnitude was constant across years. Section 8.3's independent guild result should be read the same way: it shares this ranking, but its non-significant 2022 cell is a question of power, not of a missing effect.
+**One statement in this section needs qualifying.** The per-year breakdown's finding that 2022 shows essentially no seasonal shift (R² = 0.02, p = 0.789) is an artefact of the rank-3 distance. Under the three conventional full-rank measures (CLR with a pseudocount, Bray–Curtis, Jaccard) the 2022 contrast is modest but present (R² = 0.09–0.10, p ≤ 0.010); under the zeros-retained robust CLR it is of similar size but not resolved (R² = 0.07, p = 0.10), and the same holds for 2024 (R² = 0.09, p = 0.10), leaving only 2023 significant (R² = 0.14, p = 0.001; Table S7c). What survives every distance is the *ordering* — 2023 strongest (R² = 0.14–0.24), then 2024, then 2022 — and it is the size of the gap, not the ordering, that the rank-3 distance exaggerates. The defensible reading is that the seasonal shift was **largest in 2023** and smaller in 2022 and 2024, where it is detected under most but not all distances: the data show neither that it was absent in 2022 nor that its magnitude was constant across years. Section 7.3's independent guild result should be read the same way: it shares this ranking, but its non-significant 2022 cell is a question of power, not of a missing effect.
 ::::
 
 ::: {.content-visible when-profile="docs"}
 <!-- records a correction to an earlier draft -->
 
 ::: callout-important
-**Supersedes.** Earlier versions of this section reported no Season × Year interaction (p ≈ 0.95). That came from an error in the Section 4 analysis code, where `Year` was passed to `adonis2()` straight from `sample_data()` and so entered the model as a **numeric covariate (1 df)**, testing only a linear trend across 2022–2024 rather than the factorial interaction. `Year` is now fitted as a factor (2 df), as it always was in the distance-to-centroid model of Section 4.3. The Season main effect is essentially unchanged (R² = 0.112 in both); only the Year and Season × Year terms are affected. Corrected 2026-08-05; the same fix was applied to `Scripts/5_community_composition.R`, whose PERMANOVA is print-only.
+**Supersedes.** Earlier versions of this section reported no Season × Year interaction (p ≈ 0.95). That came from an error in the Section 4 analysis code, where `Year` was passed to `adonis2()` straight from `sample_data()` and so entered the model as a **numeric covariate (1 df)**, testing only a linear trend across 2022–2024 rather than the factorial interaction. `Year` is now fitted as a factor (2 df), as it always was in the distance-to-centroid model of Section 4.2a. The Season main effect is essentially unchanged (R² = 0.112 in both); only the Year and Season × Year terms are affected. Corrected 2026-08-05; the same fix was applied to `Scripts/5_community_composition.R`, whose PERMANOVA is print-only.
 :::
 :::
 :::
 
 ::::
 
-### 4.4 Turnover is compositional, not a shift in dominance
+### 4.3 Turnover is compositional, not a shift in dominance
 
 The PERMANOVA of Section 4.2 establishes that the two seasons differ, but not *how*: the same set of taxa redistributed among themselves would produce a significant Season term just as a genuine replacement of membership would. Table S7d separates the two readings in raw detections rather than through a distance, by asking how often the OTUs that shift most between seasons are found in the other season at all.
 
@@ -1363,7 +1363,7 @@ write.csv(rbind(cbind(direction = "Winter-enriched", top_w),
                 cbind(direction = "Summer-enriched", top_s)),
           file.path(tab_dir, "report_season_occupancy.csv"), row.names = FALSE)
 
-# Community-wide occupancy counts quoted in the Section 4.4 text.
+# Community-wide occupancy counts quoted in the Section 4.3 text.
 det_w <- colSums(otu_mat[is_w, , drop = FALSE] > 0)
 det_s <- colSums(otu_mat[is_s, , drop = FALSE] > 0)
 cat(sprintf("Detected both seasons: %d | winter only: %d | summer only: %d\n",
@@ -1373,7 +1373,7 @@ cat(sprintf("At >= 5 detections in a season -- winter only %d, summer only %d, b
             sum(det_w >= 5 & det_s == 0), sum(det_s >= 5 & det_w == 0),
             sum(det_w >= 5 & det_s >= 5)))
 
-# The Sorensen figure quoted alongside Jaccard in Section 4.4. Same design,
+# The Sorensen figure quoted alongside Jaccard in Section 4.3. Same design,
 # seed and permutation count as Tables S7b/S7c above.
 set.seed(20260805)
 a_sor <- adonis2(vegdist(otu_mat, method = "bray", binary = TRUE) ~ Season * Year,
@@ -1432,7 +1432,7 @@ kable(data.frame(
 
 :::: {.content-visible when-profile="docs"}
 
-The summer/winter ratios of Table S8 are main-text **Fig. 5A** (Section 10.4), with an interval taken over every rarefaction draw × bootstrap replicate (`tables/H2_iNEXT3D_TD_coverage_rarefied_boot.csv`); the season estimates themselves are drawn in Figure S8b(A) (Section 5.5). Summer is the richer pooled assemblage at every order, by a factor of 1.42 at q = 0, 1.57 at q = 1 and 1.78 at q = 2.
+The summer/winter ratios of Table S8 are main-text **Fig. 5A** (Section 9.4), with an interval taken over every rarefaction draw × bootstrap replicate (`tables/H2_iNEXT3D_TD_coverage_rarefied_boot.csv`); the season estimates themselves are drawn in Figure S8b(A) (Section 5.3b). Summer is the richer pooled assemblage at every order, by a factor of 1.42 at q = 0, 1.57 at q = 1 and 1.78 at q = 2.
 
 ::::
 
@@ -1457,7 +1457,7 @@ kable(inx, digits = 2,
 
 **Figure S8**: Per-sample Hill numbers (PCR-collapsed object, size-standardised with iNEXT3D to the minimum sample depth of 12,615 reads). Winter exceeds summer at q1/q2 (Shannon/Simpson); summer has the higher mean at q0 (richness), but that difference is weak and depends on the model family (Tables S9, S9b).
 
-Figure S8b(B) (Section 5.5) redraws the same quantity annotated with the Table S9 contrasts below and stacked beneath the pooled estimates on a shared set of facet columns, and main-text **Fig. 5A** (Section 10.4) plots the Table S9 ratios themselves. Figure S8 is retained here as the plain, unannotated view.
+Figure S8b(B) (Section 5.3b) redraws the same quantity annotated with the Table S9 contrasts below and stacked beneath the pooled estimates on a shared set of facet columns, and main-text **Fig. 5A** (Section 9.4) plots the Table S9 ratios themselves. Figure S8 is retained here as the plain, unannotated view.
 
 ::::
 
@@ -1531,7 +1531,7 @@ Concretely: a summer sample's single most abundant OTU accounts for **56%** of i
 ::::
 
 :::: {.content-visible when-profile="docs"}
-### 5.4 Which OTUs dominate each Season?
+### 5.3a Which OTUs dominate each Season? (documentation only)
 
 ```{r tab-top5}
 #| echo: false
@@ -1587,7 +1587,7 @@ Summer's dominance is driven by three strongly season-skewed OTUs: **OTU1 (*Thel
 #| code-summary: "Code for Tables S10, S11 and S3 (dominance and evenness, top-5 OTUs, coprophilous screen) — the source of truth for those three tables"
 
 # ---------------------------------------------------------------------------
-# Sections 5.3-5.4 and Table S3 (Section 3.2): per-sample dominance and
+# Section 5.3 (and 5.3a, documentation build) and Table S3 (Section 3.2): per-sample dominance and
 # evenness, the top-5 OTUs of each Season, and the coprophilous-genus screen.
 #
 # This chunk is the source of truth for those three tables; there is no
@@ -1672,7 +1672,7 @@ write.csv(top5_df, file.path(tab_dir, "report_top5_otu_by_season.csv"), row.name
 # ===========================================================================
 # ONE list, used for both Table S3 and the Season test below: recognised
 # coprophilous genera, including Thelebolus and Coniochaeta, which carry the
-# seasonal signal in this dataset (Sections 5.4, 6.2, 8.2). It is the
+# seasonal signal in this dataset (Sections 5.3a, 5a.2, 7.2). It is the
 # project's single canonical list -- identical to COPRO_GENERA in scripts 6, 7,
 # 8 and 10 and in the fig2-build / figS8b-build chunks; change them together.
 COPRO_GENERA <- c("Sordaria","Podospora","Cercophora","Chaetomium","Schizothecium",
@@ -1717,16 +1717,16 @@ print(wilcox.test(copro_pct_share ~ Season, data = copro_df))
 
 
 :::: {.content-visible when-profile="docs"}
-### 5.5 Summary figure: pooled versus per-sample diversity
+### 5.3b Summary figure: pooled versus per-sample diversity (documentation only)
 
 ![](figures/S8b_richness_evenness_crossover.png)
 
 **Figure S8b**: The summer dung mycobiome holds more fungal OTUs than winter ones, yet each individual dropping is far less even. **(A)** Taxonomic diversity of each season's pooled sample set (iNEXT3D, incidence data) at Hill orders q = 0, 1 and 2 at equal sequencing depth. Points are the median estimate over 50 rarefaction draws, and bars the median 95% CI. **(B)** Per-sample Hill numbers for the same 52 samples, size-standardised to 12,615 reads. Boxes show the median and interquartile range, points are individual samples, white diamonds are season means, and the grey segment joins those means. Annotations give the year-adjusted summer/winter ratio with its p-value from the GLMs of Table S9. **(C)** Per-sample top-1-OTU read share and Pielou evenness J, both on a 0–1 scale, with symbols as in (B) and brackets giving the Wilcoxon rank-sum result (Table S10). **(D)** The identity of the dominants: the five OTUs with the highest mean within-season read share in each season, coloured by functional guild. Bar labels give that mean share and, in parentheses, the number of the season's 26 samples in which the OTU was detected at all. Taxa are named at the finest confidently assigned rank.
 
 :::: {.content-visible when-profile="docs"}
-*This was main-text Figure 4 until 2026-11; main-text Figure 5 (Section 10.4) now shows the summer/winter ratios of panels A and B and the top-1 OTU share of panel C.*
+*This was main-text Figure 4 until 2026-11; main-text Figure 5 (Section 9.4) now shows the summer/winter ratios of panels A and B and the top-1 OTU share of panel C.*
 
-**Figure S8b (full legend)**: The summer dung mycobiome is the richer assemblage when droppings are pooled, yet each individual dropping is far less even. **(A)** Taxonomic diversity of each season's pooled sample set at Hill orders q = 0, 1 and 2, at equal sequencing depth (every sample rarefied to 12,615 reads) and equal sample coverage (0.65) (iNEXT3D, incidence data); points are the median estimate over 50 rarefaction draws, bars the median 95% confidence interval, and the grey segment joins the two seasons within an order. Summer exceeds winter at every order (Table S8). **(B)** Per-sample Hill numbers for the same 52 samples, size-standardised with iNEXT3D to a common depth of 12,615 reads, drawn in the same three columns against the same season axis so that the two rows can be read against one another; boxes show the median and interquartile range, points are individual samples, white diamonds are season means, and the grey segment joins those means. The slope that rises in all three columns of (A) rises only at q = 0 here and falls at q = 1 and q = 2 — that reversal is the crossover. Annotations give the year-adjusted summer/winter ratio and its p-value from a gamma GLM fitted to the plotted per-sample values (Table S9); the q = 0 contrast depends on the model family (p = 0.026–0.29; Table S9b), the q = 1 and q = 2 contrasts do not. Both rows scale y freely within each column, because the three Hill orders differ by an order of magnitude. **(C)** The mechanism: per-sample top-1-OTU read share and Pielou evenness *J*, both on a 0–1 scale, with symbols as in (B) and brackets giving the Wilcoxon rank-sum result (Table S10). **(D)** The identity of the dominants — the five OTUs with the highest mean within-season read share in each season, coloured by functional guild under the rule of Section 8.1. Bar labels give that mean share and, in parentheses, the number of the season's 26 samples in which the OTU was detected at all. Taxa are named at the finest confidently assigned rank, so an OTU with no genus appears under its family, or as *unclassified* plus its order or class. *Candida parapsilosis* is coloured plant-associated because its compound FUNGuild string contains `Epiphyte`; the rule is applied unchanged rather than special-cased, so that main-text Figure 2, this figure and Sections 8–9 classify every OTU identically.
+**Figure S8b (full legend)**: The summer dung mycobiome is the richer assemblage when droppings are pooled, yet each individual dropping is far less even. **(A)** Taxonomic diversity of each season's pooled sample set at Hill orders q = 0, 1 and 2, at equal sequencing depth (every sample rarefied to 12,615 reads) and equal sample coverage (0.65) (iNEXT3D, incidence data); points are the median estimate over 50 rarefaction draws, bars the median 95% confidence interval, and the grey segment joins the two seasons within an order. Summer exceeds winter at every order (Table S8). **(B)** Per-sample Hill numbers for the same 52 samples, size-standardised with iNEXT3D to a common depth of 12,615 reads, drawn in the same three columns against the same season axis so that the two rows can be read against one another; boxes show the median and interquartile range, points are individual samples, white diamonds are season means, and the grey segment joins those means. The slope that rises in all three columns of (A) rises only at q = 0 here and falls at q = 1 and q = 2 — that reversal is the crossover. Annotations give the year-adjusted summer/winter ratio and its p-value from a gamma GLM fitted to the plotted per-sample values (Table S9); the q = 0 contrast depends on the model family (p = 0.026–0.29; Table S9b), the q = 1 and q = 2 contrasts do not. Both rows scale y freely within each column, because the three Hill orders differ by an order of magnitude. **(C)** The mechanism: per-sample top-1-OTU read share and Pielou evenness *J*, both on a 0–1 scale, with symbols as in (B) and brackets giving the Wilcoxon rank-sum result (Table S10). **(D)** The identity of the dominants — the five OTUs with the highest mean within-season read share in each season, coloured by functional guild under the rule of Section 7.1. Bar labels give that mean share and, in parentheses, the number of the season's 26 samples in which the OTU was detected at all. Taxa are named at the finest confidently assigned rank, so an OTU with no genus appears under its family, or as *unclassified* plus its order or class. *Candida parapsilosis* is coloured plant-associated because its compound FUNGuild string contains `Epiphyte`; the rule is applied unchanged rather than special-cased, so that main-text Figure 2, this figure and Sections 7–8 classify every OTU identically.
 
 Panels A and B put the same question to two scales and get opposite answers, and that disagreement is the result rather than a problem with it. Pooled across a season and with sequencing depth held equal, summer is the richer assemblage at every Hill order — 548 against winter's 383 OTUs at q = 0, and the gap widens under abundance weighting (412 vs 261 at q = 1; 287 vs 162 at q = 2). Within a single dropping the ordering reverses as soon as abundance enters: winter droppings are significantly more diverse at q = 1 (14.9 vs 7.4 effective OTUs; summer/winter 0.46, p = 0.001) and q = 2 (10.1 vs 4.6; 0.40, p < 0.001), whereas at q = 0 summer's higher mean (48.3 vs 31.3) is a weak, family-dependent difference carried by a few very rich summer samples (Tables S9, S9b). Panel C locates the reversal in dominance rather than in the species lists: an average summer sample gives 56% of its reads to a single OTU against 25% in winter, and Pielou evenness falls from 0.72 to 0.38 (both p \< 0.001). Summer droppings are far more top-heavy, which is precisely what depresses q = 1 and q = 2 even where a dropping's species list is as long as, or longer than, a winter one. Panel D names the taxa responsible, and they are the ones a coprophilous account predicts: *Thelebolus*, *Coniochaeta* and *Sporormiella intermedia* together take 44% of summer reads and are all dung saprotrophs, whereas winter's leading OTUs are mostly unclassified below class and carry no guild call at all — among them OTU1369, an unclassified Dothideomycete that is winter's most abundant OTU and is present in 20 of 26 winter samples, and which is taken up as a dark taxon in Section 3.4. Two caveats travel with the figure. The per-sample richness contrast in (B) is not robust to the choice of model family (Table S9b), so the crossover is firm at q = 1 and q = 2 and in the pooled estimates of (A), but not as a per-dropping richness gain. And the shares in (D) are seasonal averages, not universals — *Thelebolus* reaches its 24.9% mean while being detected in only 15 of the 26 summer droppings.
 ::::
@@ -1980,7 +1980,7 @@ pC <- ggplot(dom_long, aes(Metric, value, fill = Season)) +
   guides(fill = "none")
 
 # ============================================================================
-# Panel D -- who the dominants are (Section 5.4, Table S11), by guild
+# Panel D -- who the dominants are (Section 5.3a, Table S11), by guild
 # ============================================================================
 top5 <- do.call(rbind, lapply(levels(season_c), function(s) {
   cols   <- colnames(rel)[season_c == s]
@@ -2032,7 +2032,7 @@ top5$label <- unname(vapply(top5$OTU, otu_label, character(1)))
 stopifnot(!anyDuplicated(top5$label))
 
 # Guild rule VERBATIM from the fig2-build chunk (itself from 8_functional_guilds.R),
-# including its genus cleaning, so Figure 2, Figure S8b, Section 8 and Section 9 all
+# including its genus cleaning, so Figure 2, Figure S8b, Section 7 and Section 8 all
 # classify an OTU identically. One consequence is visible here: FUNGuild returns
 # a compound string for Candida parapsilosis containing "Epiphyte", so the
 # priority rule lands OTU136 in Plant-associated. That is an artifact of compound
@@ -2140,7 +2140,7 @@ This dark, winter-associated OTU is an **E1** dark taxon (Section 3.4) — and, 
 :::
 
 :::: {.content-visible when-profile="docs"}
-## Section 6: Lineage-specific seasonal responses — GLLVM (H1, OTU-resolved) {.page-break-before}
+## Section 5a: Lineage-specific seasonal responses — GLLVM (H1, OTU-resolved) (documentation only) {.page-break-before}
 
 Sections 4 and 5 establish that the community shifts between seasons (H1) and that summer samples gain a long rare tail while becoming more dominance-skewed (H2). This section resolves H1 to the level of individual OTUs. We fit a generalized linear latent-variable model (GLLVM, negative-binomial) of per-OTU counts as a function of Season (winter as reference), with a library-size offset and random intercepts for individual bird and PCR replicate; the model is fitted on the full-complexity, one-row-per-PCR-replicate object (`Scripts/7_gllvm.R`, objects `models/fit_nb_2.rds` and `models/fit_nb_2_2.rds`). It answers which lineages drive the turnover — each with its own model uncertainty — and, through its latent variables, describes the residual co-occurrence that remains after Season is accounted for.
 
@@ -2153,10 +2153,10 @@ Sections 4 and 5 establish that the community shifts between seasons (H1) and th
 :::
 
 ::: callout-warning
-**Read the per-OTU coefficients in this section as signs and ranks, not effect sizes.** Two limitations apply. (i) The models were fitted on the pre-depth-filter-correction object (57 samples, 114 replicate rows, 327 OTUs), not the canonical 52-sample object used elsewhere. (ii) Many Season coefficients are not estimable as finite effects: OTUs absent or nearly absent from one season push an unpooled fixed coefficient toward ±∞. 134 of the 327 OTUs are flagged for this (`separation`), and 101 of the 209 OTUs counted as significant are among them (the largest reaching β ≈ 1,295 on the log scale). Among the 193 unflagged OTUs, 106 still have \|β\| \> 10, i.e. implausible fold changes (e¹⁰ ≈ 22,000), including the *Sporormiella* and *Coniochaeta* values quoted below (β ≈ 17). The OTU-level seasonal pattern is carried by HMSC in Section 9, which is fitted on the current data with shrinkage.
+**Read the per-OTU coefficients in this section as signs and ranks, not effect sizes.** Two limitations apply. (i) The models were fitted on the pre-depth-filter-correction object (57 samples, 114 replicate rows, 327 OTUs), not the canonical 52-sample object used elsewhere. (ii) Many Season coefficients are not estimable as finite effects: OTUs absent or nearly absent from one season push an unpooled fixed coefficient toward ±∞. 134 of the 327 OTUs are flagged for this (`separation`), and 101 of the 209 OTUs counted as significant are among them (the largest reaching β ≈ 1,295 on the log scale). Among the 193 unflagged OTUs, 106 still have \|β\| \> 10, i.e. implausible fold changes (e¹⁰ ≈ 22,000), including the *Sporormiella* and *Coniochaeta* values quoted below (β ≈ 17). The OTU-level seasonal pattern is carried by HMSC in Section 8, which is fitted on the current data with shrinkage.
 :::
 
-### 6.1 Model choice
+### 5a.1 Model choice
 
 ```{r tab-gllvm-aic}
 #| echo: false
@@ -2170,7 +2170,7 @@ kable(mc[, c("model", "logLik", "AIC", "dAIC")],
 
 The negative-binomial family is strongly favoured over Poisson (the Poisson log-likelihood is worse by \~5 orders of magnitude, the signature of severe count overdispersion), and two latent variables outperform one by ΔAIC ≈ 723. We therefore report `fit_nb_2_2` (negative-binomial, two latent variables).
 
-### 6.2 Which OTUs drive the seasonal turnover
+### 5a.2 Which OTUs drive the seasonal turnover
 
 For every OTU we extract the Season coefficient (β on the GLLVM log scale; positive = higher in summer) together with the model's own Wald 95% CI, and flag significance at a Benjamini–Hochberg FDR of 5%.
 
@@ -2193,7 +2193,7 @@ kable(well %>% arrange(beta_season) %>% slice_head(n = 8) %>% fmt(),
       caption = "Table S-GLLVMb(ii). Most strongly winter-enriched well-estimated OTUs (BH q < 0.05). Full per-OTU table: tables/gllvm_perOTU_season_coef.csv.")
 ```
 
-Two results connect directly to the dominance analysis (Section 5.4). The coprophilous taxa that dominate summer read share behave differently under the model: OTU636 (*Sporormiella*, β ≈ 17.2) and OTU1225 (*Coniochaeta*, β ≈ 17.3) are both significantly summer-enriched, but OTU1 (*Thelebolus*, β ≈ 3.0) is not significant (95% CI crosses zero) — its large summer read share is carried by a few samples and high among-individual variance rather than a model-robust per-OTU shift. On the winter side, the dark taxon OTU1369 (class Dothideomycetes) is significantly winter-enriched (β ≈ −6.9): the GLLVM independently corroborates the dominance/E1 finding that winter's persistent OTU is a taxonomically unresolved lineage.
+Two results connect directly to the dominance analysis (Section 5.3a). The coprophilous taxa that dominate summer read share behave differently under the model: OTU636 (*Sporormiella*, β ≈ 17.2) and OTU1225 (*Coniochaeta*, β ≈ 17.3) are both significantly summer-enriched, but OTU1 (*Thelebolus*, β ≈ 3.0) is not significant (95% CI crosses zero) — its large summer read share is carried by a few samples and high among-individual variance rather than a model-robust per-OTU shift. On the winter side, the dark taxon OTU1369 (class Dothideomycetes) is significantly winter-enriched (β ≈ −6.9): the GLLVM independently corroborates the dominance/E1 finding that winter's persistent OTU is a taxonomically unresolved lineage.
 
 Aggregating to genus gives the broader pattern:
 
@@ -2213,12 +2213,13 @@ gt %>% transmute(Order, Genus, n_OTUs,
   kable(caption = "Table S-GLLVMc. Genus-level seasonal responses (β = summer vs winter, GLLVM log scale) for genera passing the abundance/effect-size thresholds. Full detail in models/genus_table_season.csv.")
 ```
 
-### 6.3 Residual co-occurrence beyond Season
+### 5a.3 Residual co-occurrence beyond Season
 
 ![](figures/gllvm_residual_ordination.png)
 
 **Figure S-GLLVMb**: Model-based ordination on the two latent variables of `fit_nb_2_2` — the residual OTU co-occurrence structure that remains *after* Season and the random effects are accounted for. Sites are coloured by Season; the eight strongest species loadings are labelled. This is the model-based counterpart to the unconstrained robust-Aitchison PCoA in Section 4.1: because Season is already in the model as a fixed effect, the two seasons overlap substantially here, confirming that Season captures a coherent axis of the community rather than all of its covariation. A small set of winter sites separates along the second latent variable (winter scores are \~3.4× as variable as summer ones on that axis, Fligner–Killeen p = 0.013; seven of the eight most extreme sites are winter). This is specific to that axis and is not a statement about which season is more heterogeneous overall — on the first latent variable summer is the more variable season, and Section 4.2 finds summer significantly the more dispersed in total composition (mean distance to centroid 24.8 versus 13.6, p = 0.002).
 
+::: {.content-visible when-profile="docs"}
 ```{r sec6-source}
 #| eval: false
 #| echo: !expr knitr::is_html_output()
@@ -2241,19 +2242,18 @@ gt %>% transmute(Order, Genus, n_OTUs,
 # Checked: repro/logs/2026-10-02_1250_cached/summary.md
 ```
 
-::: {.content-visible when-profile="docs"}
-#### Documentation notes — Section 6 {.unnumbered}
+#### Documentation notes — Section 5a {.unnumbered}
 
 *Documentation build only; omitted from the submitted appendix. Move any paragraph, callout or table here that belongs in the full record rather than in the supplement.*
 :::
 
 ::::
 
-## Section 7: Diet-tracking and Bayesian models — H2 and H3 {.page-break-before}
+## Section 6: Diet-tracking and Bayesian models — H2 and H3 {.page-break-before}
 
-### 7.1 Diet richness and fungal diversity — Bayesian mechanism (H2)
+### 6.1 Diet richness and fungal diversity — Bayesian mechanism (H2)
 
-Section 5 tested the seasonal part of H2. Here we test its mechanism directly, on the samples that have paired plant ITS2 diet data and pass the 10,000-read depth filter of Sections 4–5 (**n = 27** dung samples): does an individual sample's fungal diversity track the richness of its own dietary plant community? Fungal Hill diversity is modelled as a function of standardised plant (diet) richness, adjusting for Season, in a Bayesian Gamma regression with a log link (brms). H2's mechanism is supported if the plant-richness slope is positive with posterior probability P(slope \> 0) \> 0.95. Three further diet-matched winter samples (2,975–7,167 reads) are excluded here because the outcome is a per-sample diversity estimate standardised to a common depth of 12,615 reads (Section 5), and including them would force that depth down for every sample; the count models of Sections 7.2–7.3 retain them (n = 30) because they account for depth with a per-library offset instead.
+Section 5 tested the seasonal part of H2. Here we test its mechanism directly, on the samples that have paired plant ITS2 diet data and pass the 10,000-read depth filter of Sections 4–5 (**n = 27** dung samples): does an individual sample's fungal diversity track the richness of its own dietary plant community? Fungal Hill diversity is modelled as a function of standardised plant (diet) richness, adjusting for Season, in a Bayesian Gamma regression with a log link (brms). H2's mechanism is supported if the plant-richness slope is positive with posterior probability P(slope \> 0) \> 0.95. Three further diet-matched winter samples (2,975–7,167 reads) are excluded here because the outcome is a per-sample diversity estimate standardised to a common depth of 12,615 reads (Section 5), and including them would force that depth down for every sample; the count models of Section 6.2[ (and the GLLVM of Section 6.2a)]{.content-visible when-profile="docs"} retain them (n = 30) because they account for depth with a per-library offset instead.
 
 The preregistration specified Year and individual bird as random intercepts. At this matched sample size that structure is unidentifiable — the 27 samples come from 24 distinct birds, so an individual random effect cannot be separated from residual variation, and Year spans only three levels — and the random-effects model does not converge. We therefore report two complementary, cleanly-converged fixed-effect models that bracket the estimate: a **Season-adjusted** model (`plant_richness + Season + Year`, Year as a fixed effect) and a more parsimonious **drop-Year** model (`plant_richness + Season`). Both model the raw Hill number with a Gamma likelihood and log link, the same family as the per-sample Season test of Table S9, with a weakly-informative prior on the slope (Normal(0, 1) per standard deviation of plant richness, on the log scale).
 
@@ -2375,11 +2375,11 @@ kable(rb,
 # Checked: repro/logs/2026-10-02_1250_cached/summary.md
 ```
 
-### 7.2 OTU–plant covariation — Bayesian hurdle model (H3)
+### 6.2 OTU–plant covariation — Bayesian hurdle model (H3)
 
-Section 7.1 asked whether overall fungal diversity tracks overall diet richness. H3 is finer-grained and taxon-resolved: does each fungal OTU covary with particular diet-plant taxa, and — the preregistered contrast — do recognised coprophilous taxa show the diffuse, non-specific plant associations expected of dung specialists dispersed independently of any host plant, while other taxa may show the tight, single-plant covariation that would flag a likely ingested endophyte passenger? Inference is strictly forward-directional: a tight single-plant association is read as evidence of a likely ingested passenger; a diffuse or absent association is not read as evidence of gut/dung residency.
+Section 6.1 asked whether overall fungal diversity tracks overall diet richness. H3 is finer-grained and taxon-resolved: does each fungal OTU covary with particular diet-plant taxa, and — the preregistered contrast — do recognised coprophilous taxa show the diffuse, non-specific plant associations expected of dung specialists dispersed independently of any host plant, while other taxa may show the tight, single-plant covariation that would flag a likely ingested endophyte passenger? Inference is strictly forward-directional: a tight single-plant association is read as evidence of a likely ingested passenger; a diffuse or absent association is not read as evidence of gut/dung residency.
 
-**Model.** We fit a single hierarchical hurdle negative-binomial model (brms) to the diet-matched subset. To retain as many matched samples as possible we use the PCR-replicate-level, minimally depth-filtered object [(mirroring the GLLVM of Section 6) ]{.content-visible when-profile="docs"}rather than the collapsed, 10,000-read-filtered object of Sections 4–5; this recovers three additional low-depth winter dung samples that carry paired plant data, raising the matched subset to **n = 30 biological samples (60 PCR-replicate libraries; 19 winter, 11 summer)**. Forty-six OTUs present in ≥5 of the 30 samples are modelled. The hurdle model has two parts: whether an OTU is detected in a library (**occurrence**) and how abundant it is when detected (**abundance given presence**). Both parts carry Season, Year and four diet-plant predictors, each with a community-wide coefficient and a per-OTU deviation (partial pooling); the abundance part also has a per-replicate log-library-size offset and a per-OTU biological-sample random effect, so the two PCR replicates of a sample are treated as replication rather than independent samples. The preregistered "individual" random effect is replaced by the sample effect for the same reason as in Section 7.1. The diet predictors are the four plant taxa present as ≥1% of diet reads in at least seven matched samples — *Betula* (resolved only to genus), *Vaccinium myrtillus*, *V. uliginosum* and *Empetrum nigrum* — each as a centred log-ratio of its share of the diet (zero reads set to 0.1% of the diet), standardised. Occurrence slopes are reported on the detection scale: positive means the OTU is detected more often as that plant rises in the diet. Because a slope shared by every OTU is not specificity, an OTU–plant association counts as **resolved** when the OTU's own deviation from the community-wide slope has a 95% credible interval excluding zero. Per-OTU specificity is summarised, separately for each part, by a Herfindahl–Hirschman index (HHI) of the \|plant slopes\| (0.25 if spread evenly across the four plants, 1 if concentrated on one), and the preregistered contrast compares it between FUNGuild-flagged coprophilous OTUs and plant-associated (endophyte/phyllosphere/plant-saprotroph) OTUs. The model converged cleanly (no divergent transitions, maximum R̂ = 1.004, minimum bulk ESS 1,034) and reproduces the observed mean count and the per-OTU fraction of zeros (r = 0.99 between observed and predicted); its negative-binomial tail predicts occasional counts above the largest library size.
+**Model.** We fit a single hierarchical hurdle negative-binomial model (brms) to the diet-matched subset. To retain as many matched samples as possible we use the PCR-replicate-level, minimally depth-filtered object [(mirroring the GLLVM of Section 5a) ]{.content-visible when-profile="docs"}rather than the collapsed, 10,000-read-filtered object of Sections 4–5; this recovers three additional low-depth winter dung samples that carry paired plant data, raising the matched subset to **n = 30 biological samples (60 PCR-replicate libraries; 19 winter, 11 summer)**. Forty-six OTUs present in ≥5 of the 30 samples are modelled. The hurdle model has two parts: whether an OTU is detected in a library (**occurrence**) and how abundant it is when detected (**abundance given presence**). Both parts carry Season, Year and four diet-plant predictors, each with a community-wide coefficient and a per-OTU deviation (partial pooling); the abundance part also has a per-replicate log-library-size offset and a per-OTU biological-sample random effect, so the two PCR replicates of a sample are treated as replication rather than independent samples. The preregistered "individual" random effect is replaced by the sample effect for the same reason as in Section 6.1. The diet predictors are the four plant taxa present as ≥1% of diet reads in at least seven matched samples — *Betula* (resolved only to genus), *Vaccinium myrtillus*, *V. uliginosum* and *Empetrum nigrum* — each as a centred log-ratio of its share of the diet (zero reads set to 0.1% of the diet), standardised. Occurrence slopes are reported on the detection scale: positive means the OTU is detected more often as that plant rises in the diet. Because a slope shared by every OTU is not specificity, an OTU–plant association counts as **resolved** when the OTU's own deviation from the community-wide slope has a 95% credible interval excluding zero. Per-OTU specificity is summarised, separately for each part, by a Herfindahl–Hirschman index (HHI) of the \|plant slopes\| (0.25 if spread evenly across the four plants, 1 if concentrated on one), and the preregistered contrast compares it between FUNGuild-flagged coprophilous OTUs and plant-associated (endophyte/phyllosphere/plant-saprotroph) OTUs. The model converged cleanly (no divergent transitions, maximum R̂ = 1.004, minimum bulk ESS 1,034) and reproduces the observed mean count and the per-OTU fraction of zeros (r = 0.99 between observed and predicted); its negative-binomial tail predicts occasional counts above the largest library size.
 
 ::: {.content-visible when-profile="docs"}
 **What changed (2026-10-01, branch `exp/brms-refit`).** Until 2026-09 this section used a joint negative-binomial model with six plant genera transformed by `decostand("rclr")`, a single community-wide Season coefficient and one overdispersion parameter. Three problems surfaced: the rCLR imputes zeros by rank-3 matrix completion, so the six predictors were exactly rank 3 and half of each OTU's plant slopes were set by the prior; per-OTU seasonality leaked into the plant slopes (*Vaccinium* is the summer diet at this site, *Betula* the winter one); and the single negative-binomial shape (0.024) predicted mean counts about five times too high. A pilot of nine likelihood × structure variants found the hurdle model to be the only one that converged and reproduced the data (`model_development/brms_refit/README.md`). The old model's single resolved association (*Thelebolus*–*Vaccinium*) does not survive the correction.
@@ -2487,7 +2487,7 @@ kable(data.frame(Part = sg$part, Comparison = sg$comparison,
 ::: {.content-visible when-profile="docs"}
 *Pre-refit interpretation (2026-07 joint negative-binomial model with six rank-3 genus predictors; superseded — kept for reference, its Thelebolus–Vaccinium result no longer holds):*
 
-**Interpretation.** H3, as preregistered, is **not supported**: taxonomically recognised coprophilous taxa do *not* show more diffuse plant associations than other taxa — if anything the reverse. The single interpretable plant signal is a *Vaccinium*–*Thelebolus* covariation, and its ecology is the opposite of the "ingested passenger" reading H3 was built to detect: *Thelebolus* is a dung specialist, and *Vaccinium* (with *Empetrum*) is the winter browse of ptarmigan at this site. Because Season is already a covariate this is a within-season-adjusted association, but the residual gradient is short; the most parsimonious reading is that the winter-browse plants and the persistent dung-fungal core co-vary as parallel seasonal signatures of the same samples, not that *Thelebolus* is carried into the gut on *Vaccinium* tissue. This dovetails with Section 6, where *Thelebolus* (OTU1) was the one coprophile *without* a clean seasonal differential-abundance signal, and with the coprophilous-genus screen in Section 3.2.
+**Interpretation.** H3, as preregistered, is **not supported**: taxonomically recognised coprophilous taxa do *not* show more diffuse plant associations than other taxa — if anything the reverse. The single interpretable plant signal is a *Vaccinium*–*Thelebolus* covariation, and its ecology is the opposite of the "ingested passenger" reading H3 was built to detect: *Thelebolus* is a dung specialist, and *Vaccinium* (with *Empetrum*) is the winter browse of ptarmigan at this site. Because Season is already a covariate this is a within-season-adjusted association, but the residual gradient is short; the most parsimonious reading is that the winter-browse plants and the persistent dung-fungal core co-vary as parallel seasonal signatures of the same samples, not that *Thelebolus* is carried into the gut on *Vaccinium* tissue. This dovetails with Section 5a, where *Thelebolus* (OTU1) was the one coprophile *without* a clean seasonal differential-abundance signal, and with the coprophilous-genus screen in Section 3.2.
 :::
 
 **Limitation.** Even at n = 30 the diet is dominated by a few plants (*Betula* near-ubiquitous and near-pure in winter 2023–2024, then *Vaccinium* in summer and *Empetrum*), so specificity can be assessed over only four plant species, winter diet variation comes almost entirely from 2022, and the coprophilous group is small (6 OTUs). We therefore report H3 as a directional, exploratory result rather than a decisive test — and, consistent with the forward-directional inference rule, the absence of tight single-plant passenger signatures is **not** evidence that the dung mycobiome is gut-resident. A larger, more diet-even matched sample is the necessary next step.
@@ -2516,14 +2516,14 @@ kable(data.frame(Part = sg$part, Comparison = sg$comparison,
 ```
 
 :::: {.content-visible when-profile="docs"}
-### 7.3 OTU–plant covariation — GLLVM cross-check (H3)
+### 6.2a OTU–plant covariation — GLLVM cross-check (H3) (documentation only)
 
-To check that the H3 verdict of Section 7.2 is not an artefact of one modelling framework, we repeat the analysis with a generalised linear latent-variable model (GLLVM) — the same model-based framework used for the OTU-resolved H1 in Section 6, now with the diet-plant predictors added. Everything about the data is held identical to the Bayesian model: the same PCR-replicate-level matched subset (**n = 30 biological samples, 60 libraries; 46 OTUs present in ≥5 samples**), the same four standardised diet-plant predictors (Section 7.2), the same per-library log-size offset, and the same specificity index and preregistered coprophilous-vs-plant-associated contrast. Only the estimator differs.
+To check that the H3 verdict of Section 6.2 is not an artefact of one modelling framework, we repeat the analysis with a generalised linear latent-variable model (GLLVM) — the same model-based framework used for the OTU-resolved H1 in Section 5a, now with the diet-plant predictors added. Everything about the data is held identical to the Bayesian model: the same PCR-replicate-level matched subset (**n = 30 biological samples, 60 libraries; 46 OTUs present in ≥5 samples**), the same four standardised diet-plant predictors (Section 6.2), the same per-library log-size offset, and the same specificity index and preregistered coprophilous-vs-plant-associated contrast. Only the estimator differs.
 
-**Model.** Each OTU's counts are modelled with a negative-binomial GLLVM (`gllvm`), with per-OTU (species-specific) *fixed* coefficients for Season, Year and each diet plant, a biological-sample random row effect (so the two PCR replicates of a sample count as replication, not independent samples), and the log-library-size offset. `gllvm` has no hurdle family, so each slope here mixes occurrence and abundance. We fit 0, 1 and 2 residual latent variables and select by AIC; here **num.lv = 0** is preferred — beyond the sample random effect the latent variables capture no further residual co-occurrence (so, unlike Section 6, there is no residual ordination to show). One difference from the Bayesian model is forced by the software: the natural partial-pooling analog (`gllvm`'s `randomX` species-specific *random* slopes) is silently dropped on this dataset, returning no plant-slope parameters at all. We therefore estimate the plant slopes as *fixed* per-OTU coefficients with Wald standard errors — an **unpooled** frequentist estimate that brackets the Bayesian *pooled* one from the other side. Rare on/off OTUs push their fixed coefficients toward ±∞ (near-separation); as in Section 6 these are flagged (15 of 46 OTUs) and excluded from the specificity ranking, contrast and plots, leaving **31 well-estimated OTUs**. Specificity is the same Herfindahl index of the \|plant slopes\|; a *resolved single-plant association* here means the 90 % Wald interval of an OTU's strongest plant slope excludes zero.
+**Model.** Each OTU's counts are modelled with a negative-binomial GLLVM (`gllvm`), with per-OTU (species-specific) *fixed* coefficients for Season, Year and each diet plant, a biological-sample random row effect (so the two PCR replicates of a sample count as replication, not independent samples), and the log-library-size offset. `gllvm` has no hurdle family, so each slope here mixes occurrence and abundance. We fit 0, 1 and 2 residual latent variables and select by AIC; here **num.lv = 0** is preferred — beyond the sample random effect the latent variables capture no further residual co-occurrence (so, unlike Section 5a, there is no residual ordination to show). One difference from the Bayesian model is forced by the software: the natural partial-pooling analog (`gllvm`'s `randomX` species-specific *random* slopes) is silently dropped on this dataset, returning no plant-slope parameters at all. We therefore estimate the plant slopes as *fixed* per-OTU coefficients with Wald standard errors — an **unpooled** frequentist estimate that brackets the Bayesian *pooled* one from the other side. Rare on/off OTUs push their fixed coefficients toward ±∞ (near-separation); as in Section 5a these are flagged (15 of 46 OTUs) and excluded from the specificity ranking, contrast and plots, leaving **31 well-estimated OTUs**. Specificity is the same Herfindahl index of the \|plant slopes\|; a *resolved single-plant association* here means the 90 % Wald interval of an OTU's strongest plant slope excludes zero.
 
 ::: callout-warning
-**Caveat on the per-OTU slopes.** Even among the 31 retained OTUs the unpooled slopes are very large for a per-SD predictor (median \|slope\| 3.7, 90th percentile 14.0, maximum 28.8 on the log scale), because each OTU carries its own unpooled Season, Year and plant coefficients estimated from 30 samples. The count of Wald-resolved associations in this section therefore overstates what is estimable; the pooled Bayesian model of Section 7.2 resolves 10 OTU-specific associations, all in occurrence. What this section can support is the model-level verdict and the direction of the associations (Table S20b), not the individual slope sizes.
+**Caveat on the per-OTU slopes.** Even among the 31 retained OTUs the unpooled slopes are very large for a per-SD predictor (median \|slope\| 3.7, 90th percentile 14.0, maximum 28.8 on the log scale), because each OTU carries its own unpooled Season, Year and plant coefficients estimated from 30 samples. The count of Wald-resolved associations in this section therefore overstates what is estimable; the pooled Bayesian model of Section 6.2 resolves 10 OTU-specific associations, all in occurrence. What this section can support is the model-level verdict and the direction of the associations (Table S20b), not the individual slope sizes.
 :::
 
 ```{r tab-h3g-aic}
@@ -2571,7 +2571,7 @@ ag <- read.csv("tables/gllvm_H3_vs_brms_by_plant.csv", check.names = FALSE)
 kable(data.frame(`Bayesian part` = ag$part, Plant = ag$plant, `n OTUs` = ag$n_OTU,
                  `Spearman ρ` = round(ag$spearman, 2), `Sign agreement` = round(ag$sign_agreement, 2),
                  check.names = FALSE),
-      caption = "Table S20b. Agreement between the GLLVM slopes (31 well-estimated OTUs) and the Bayesian hurdle model's total slopes (Section 7.2), per plant and per part of the hurdle model.")
+      caption = "Table S20b. Agreement between the GLLVM slopes (31 well-estimated OTUs) and the Bayesian hurdle model's total slopes (Section 6.2), per plant and per part of the hurdle model.")
 rr <- read.csv("tables/gllvm_H3_vs_brms_resolved.csv", check.names = FALSE)
 rr <- rr[order(rr$plant, rr$dev_med), ]
 kable(data.frame(OTU = rr$OTU_ID, Genus = ifelse(is.na(rr$Genus), "—", rr$Genus), Plant = rr$plant,
@@ -2614,6 +2614,9 @@ kable(data.frame(
 **Interpretation.** Two independent frameworks — a partial-pooling Bayesian joint model and an unpooled frequentist GLLVM — give the same answer: recognised coprophilous taxa are **not** more diffuse in their plant associations than other taxa, so H3 as preregistered is not supported, and the one robust piece of ecology (a positive coprophile–*Vaccinium* covariation, *Thelebolus* under one model, *Sporormiella* under the other) is the reverse of the ingested-passenger signature the test was built to detect. The two models disagree only on how many single-plant slopes count as "resolved," and that gap is exactly the expected footprint of shrinkage — the pooled model is conservative, the unpooled one liberal — not an ecological disagreement. Consistent with the forward-directional inference rule, neither the sparse Bayesian resolutions nor the plentiful GLLVM ones are read as evidence about gut residency; the honest reading remains that these winter-browse plants and the persistent dung-fungal core co-vary as parallel seasonal signatures, and that a larger, more diet-even matched sample is needed to test single-taxon passenger transport directly.
 :::
 
+::::
+
+::: {.content-visible when-profile="docs"}
 ```{r sec7-3-source}
 #| eval: false
 #| echo: !expr knitr::is_html_output()
@@ -2637,27 +2640,24 @@ kable(data.frame(
 # Checked: repro/logs/2026-10-02_1250_cached/summary.md
 ```
 
-::::
-
-::: {.content-visible when-profile="docs"}
-#### Documentation notes — Section 7 {.unnumbered}
+#### Documentation notes — Section 6 {.unnumbered}
 
 *Documentation build only; omitted from the submitted appendix. Move any paragraph, callout or table here that belongs in the full record rather than in the supplement.*
 :::
 
-## Section 8: Functional guilds — FUNGuild {.page-break-before}
+## Section 7: Functional guilds — FUNGuild {.page-break-before}
 
 :::: {.content-visible when-profile="docs"}
-Sections 3–6 characterise the seasonal shift *taxonomically* — which lineages turn over between winter and summer. This section asks what that community **does**: each OTU is assigned to a functional guild, and the guild composition of the dung mycobiome is compared across seasons. It is the descriptive counterpart to Section 9, which puts the same trait → season link inside a joint species distribution model. The two are deliberately built on the **same classification rule** so their results are directly comparable, but they differ in scope: Section 8 works on read shares across **all 1129 OTUs** of the canonical 52-sample object (no prevalence filter, because this is a description of where the reads go), whereas Section 9 models the 226 OTUs that pass its prevalence threshold. All results here are produced by `Scripts/8_functional_guilds.R`.
+Sections 3–5a characterise the seasonal shift *taxonomically* — which lineages turn over between winter and summer. This section asks what that community **does**: each OTU is assigned to a functional guild, and the guild composition of the dung mycobiome is compared across seasons. It is the descriptive counterpart to Section 8, which puts the same trait → season link inside a joint species distribution model. The two are deliberately built on the **same classification rule** so their results are directly comparable, but they differ in scope: Section 7 works on read shares across **all 1129 OTUs** of the canonical 52-sample object (no prevalence filter, because this is a description of where the reads go), whereas Section 8 models the 226 OTUs that pass its prevalence threshold. All results here are produced by `Scripts/8_functional_guilds.R`.
 ::::
 
-Each OTU is assigned to a functional guild, and guild read shares are compared between seasons on all 1129 OTUs of the canonical object (no prevalence filter, since this describes where the reads go). Section 9 uses the same classification rule as a trait in the HMSC model, on the 226 OTUs that pass its prevalence filter. All results here come from `Scripts/8_functional_guilds.R`.
+Each OTU is assigned to a functional guild, and guild read shares are compared between seasons on all 1129 OTUs of the canonical object (no prevalence filter, since this describes where the reads go). Section 8 uses the same classification rule as a trait in the HMSC model, on the 226 OTUs that pass its prevalence filter. All results here come from `Scripts/8_functional_guilds.R`.
 
-### 8.1 Guild assignment and the classification rule
+### 7.1 Guild assignment and the classification rule
 
 Guild annotation uses **FUNGuild** (Nguyen et al. 2016), run through its command-line tool against each OTU's own taxonomy string, so that assignments are made at the finest rank available per OTU (species, genus, family or order) rather than by a single-rank lookup. **693 of the 1129 canonical OTUs (61.4%) receive a guild call** at a usable confidence ranking; the remaining 436 return no assignment — either because no matching taxonomy record exists in the FUNGuild database or because the match carries no ranked guild.
 
-FUNGuild returns compound guild strings rather than a single label — for example `|Dung Saprotroph|-Endophyte-Plant Saprotroph-Undefined Saprotroph`. OTUs are collapsed to a single class by a priority rule (first match wins): dung saprotroph → plant-associated → pathotroph, with anything else falling to *other assigned* or *unassigned* (no FUNGuild call at all). Coprophily takes precedence: it is the guild the study is about, and it would otherwise be absorbed into a generic saprotroph category. An OTU counts as a dung saprotroph if FUNGuild lists `Dung Saprotroph` **or** its genus is one of the fourteen recognised coprophilous genera of Section 3.2. This is the identical rule used for the Section 9 guild trait.
+FUNGuild returns compound guild strings rather than a single label — for example `|Dung Saprotroph|-Endophyte-Plant Saprotroph-Undefined Saprotroph`. OTUs are collapsed to a single class by a priority rule (first match wins): dung saprotroph → plant-associated → pathotroph, with anything else falling to *other assigned* or *unassigned* (no FUNGuild call at all). Coprophily takes precedence: it is the guild the study is about, and it would otherwise be absorbed into a generic saprotroph category. An OTU counts as a dung saprotroph if FUNGuild lists `Dung Saprotroph` **or** its genus is one of the fourteen recognised coprophilous genera of Section 3.2. This is the identical rule used for the Section 8 guild trait.
 
 ```{r tab-guild-crosswalk}
 #| echo: false
@@ -2667,23 +2667,23 @@ lv <- c("Dung saprotroph", "Plant-associated", "Pathotroph",
         "Other assigned", "Unassigned / dark")
 cw <- cw[order(match(cw$guild_display, lv)), ]
 kable(data.frame(
-  `Guild (Section 8)`      = cw$guild_display,
-  `Class (Section 9)`     = cw$guild_class,
+  `Guild (Section 7)`      = cw$guild_display,
+  `Class (Section 8)`     = cw$guild_class,
   `n OTUs`                 = cw$n_OTUs,
   Note                     = cw$note,
   check.names = FALSE),
   row.names = FALSE,
-  caption = "Table S-GUILDa. Crosswalk between the Section 8 display guilds and the Section 9 model trait, with OTU counts (1129 canonical OTUs). The two schemes are the same priority rule; they differ only in that Section 9's `other` class is split here according to whether the OTU carries a FUNGuild annotation at all.")
+  caption = "Table S-GUILDa. Crosswalk between the Section 7 display guilds and the Section 8 model trait, with OTU counts (1129 canonical OTUs). The two schemes are the same priority rule; they differ only in that Section 8's `other` class is split here according to whether the OTU carries a FUNGuild annotation at all.")
 ```
 
-### 8.2 Guild composition shifts sharply between seasons
+### 7.2 Guild composition shifts sharply between seasons
 
 :::: {.content-visible when-profile="docs"}
 ![](figures/Fig1_guild_season.png)
 
 **Figure S-GUILDa**: Functional-guild composition of the dung mycobiome. **(A)** Per-sample guild read share, one stacked bar per dung sample, faceted by season and ordered within each season by dung-saprotroph share. **(B)** Per-sample read share by guild and season; boxes show the median and interquartile range, points are individual samples, and marks give the Benjamini–Hochberg-adjusted Wilcoxon rank-sum result (\* q \< 0.05, \*\* q \< 0.01, ns = not significant). **(C)** Mean guild read share by season and year, showing that the shift recurs in all three years. Colours are the Okabe–Ito colourblind-safe palette throughout.
 
-Panel **(A)** here is the same object and rule as main-text **Fig. 2B** (Section 10.1) — the same result, not a second analysis. Panel **(B)** is the per-guild season test that the main text cites from here, and panel **(C)**, the Season × Year consistency check of Section 8.3, has no main-text counterpart.
+Panel **(A)** here is the same object and rule as main-text **Fig. 2B** (Section 9.1) — the same result, not a second analysis. Panel **(B)** is the per-guild season test that the main text cites from here, and panel **(C)**, the Season × Year consistency check of Section 7.3, has no main-text counterpart.
 
 ::::
 
@@ -2710,9 +2710,9 @@ kable(data.frame(
   caption = "Table S-GUILDb. Per-sample guild read shares by season (26 samples per season), with Wilcoxon rank-sum tests and Benjamini–Hochberg adjustment across the five guilds. 'Detected' gives the number of samples in which the guild occurs at all. The final row is a robustness check, not part of the BH family: it restricts the dung-saprotroph guild to OTUs matching a recognised coprophilous genus, discarding those assigned on the FUNGuild string alone.")
 ```
 
-**The dung-saprotroph result does not depend on how generously that guild is defined.** The rule counts an OTU as coprophilous if FUNGuild lists `Dung Saprotroph` *or* its genus is a recognised coprophilous genus. Restricting it to the genus criterion alone drops 24 of the 37 OTUs (37 across all 1129 canonical OTUs; the 14 dung saprotrophs of the Section 9 model are those of the 37 that pass its ≥ 5-replicate prevalence filter) and still gives **45.7% summer versus 8.5% winter** (p = 0.00094; final row of Table S-GUILDb).[ The signal is concentrated in a few abundant taxa — OTU1 (*Thelebolus*), OTU636 (*Sporormiella*) and OTU1225 (*Coniochaeta*) are the three largest contributors — which is consistent with the dominance analysis of Section 5.4 and with Section 9.4, where they are the three most summer-shifted OTUs of the HMSC model.]{.content-visible when-profile="docs"}
+**The dung-saprotroph result does not depend on how generously that guild is defined.** The rule counts an OTU as coprophilous if FUNGuild lists `Dung Saprotroph` *or* its genus is a recognised coprophilous genus. Restricting it to the genus criterion alone drops 24 of the 37 OTUs (37 across all 1129 canonical OTUs; the 14 dung saprotrophs of the Section 8 model are those of the 37 that pass its ≥ 5-replicate prevalence filter) and still gives **45.7% summer versus 8.5% winter** (p = 0.00094; final row of Table S-GUILDb).[ The signal is concentrated in a few abundant taxa — OTU1 (*Thelebolus*), OTU636 (*Sporormiella*) and OTU1225 (*Coniochaeta*) are the three largest contributors — which is consistent with the dominance analysis of Section 5.3a and with Section 8.4, where they are the three most summer-shifted OTUs of the HMSC model.]{.content-visible when-profile="docs"}
 
-### 8.3 The guild shift recurs in all three years
+### 7.3 The guild shift recurs in all three years
 
 ```{r tab-guild-year}
 #| echo: false
@@ -2739,7 +2739,7 @@ This is the functional-guild analogue of the H1 result in Section 4.2, and the t
 **Interpretation and caveats.**
 
 :::: {.content-visible when-profile="docs"}
-**What this adds.** The guild layer reproduces the seasonal signal independently of taxonomy and gives it a functional reading: summer dung supports an actively coprophilous community, winter dung does not. Section 9 tests the same link within a joint model and reaches a concordant conclusion — guild predicts seasonal *occurrence*, with dung saprotrophs more likely to occur in summer (posterior support 0.96) — so the descriptive and model-based views agree.
+**What this adds.** The guild layer reproduces the seasonal signal independently of taxonomy and gives it a functional reading: summer dung supports an actively coprophilous community, winter dung does not. Section 8 tests the same link within a joint model and reaches a concordant conclusion — guild predicts seasonal *occurrence*, with dung saprotrophs more likely to occur in summer (posterior support 0.96) — so the descriptive and model-based views agree.
 ::::
 
 **Relation to the dark taxa (E1).** The winter unassigned share here (51.1%) closely tracks the dark-taxa share reported in Section 3.4 (51.3% of winter reads), but the two are **not the same set**: "unassigned" here means no FUNGuild annotation (436 OTUs), while "dark" in Section 3.4 means no confident genus in the canonical taxonomy (493 OTUs). They share 390 OTUs, and 103 OTUs lack a genus yet still receive a FUNGuild call at family or order level. The definitions coincide in winter but diverge in summer (21.0% unassigned versus 31.2% dark), so the two figures should not be used interchangeably. Section 3.4 shows that much of this winter fraction is candidate-novel rather than merely unnamed; the functional consequence is that **winter guild composition is the least well characterised part of this dataset**, and its apparent depletion of coprophiles is partly a statement about annotation coverage.
@@ -2769,11 +2769,11 @@ This is the functional-guild analogue of the H1 result in Section 4.2, and the t
 ```
 
 ::: {.content-visible when-profile="docs"}
-#### Documentation notes — Section 8 {.unnumbered}
+#### Documentation notes — Section 7 {.unnumbered}
 
 *Documentation build only; omitted from the submitted appendix. Move any paragraph, callout or table here that belongs in the full record rather than in the supplement.*
 
-Section 9's residual `other` class mixes OTUs that *do* carry a FUNGuild call with 46 that have a taxonomic genus but **no** guild annotation at all; the latter carry roughly a tenth of winter reads. That conflation is harmless for a model trait but misleading in a read-share figure, so the two are separated here into **Other assigned** and folded into **Unassigned / dark** respectively. Table S-GUILDa reconciles the two schemes.
+Section 8's residual `other` class mixes OTUs that *do* carry a FUNGuild call with 46 that have a taxonomic genus but **no** guild annotation at all; the latter carry roughly a tenth of winter reads. That conflation is harmless for a model trait but misleading in a read-share figure, so the two are separated here into **Other assigned** and folded into **Unassigned / dark** respectively. Table S-GUILDa reconciles the two schemes.
 
 **Supersedes.** The preliminary guild percentages previously recorded in this section were an interim workspace check that predated the finalized script; they were not reproducible from any committed code. The values above are produced by `Scripts/8_functional_guilds.R` and are reproducible from the staged CSVs in `tables/`.
 
@@ -2782,15 +2782,15 @@ Section 9's residual `other` class mixes OTUs that *do* carry a FUNGuild call wi
 **Means and medians tell different parts of this story, and both are reported.** For the plant-associated and pathotroph guilds the seasonal *means* are nearly identical (18.0% vs 23.4%, and 4.7% vs 5.8%) while the *medians* differ several-fold (2.1% vs 18.4%, and 0.1% vs 3.8%). The rank-based tests follow the medians and are significant for both. The reason is compositional rather than ecological: because dung saprotrophs occupy so much of a typical summer sample, every other guild is compressed toward zero in most summer samples, while a small number of summer samples in which coprophiles are absent carry large plant-associated or pathotroph fractions and pull the summer means back up. These guilds are better described as **relatively displaced in summer** than as absolute winter specialists — a limitation inherent to read shares, which are constrained to sum to one.
 :::
 
-## Section 9: Joint species distribution model — HMSC (H1 synthesis) {.page-break-before}
+## Section 8: Joint species distribution model — HMSC (H1 synthesis) {.page-break-before}
 
 :::: {.content-visible when-profile="docs"}
-Sections 4–6 treat the seasonal signal one lens at a time: community dissimilarity (H1), per-sample diversity (H2), and per-OTU differential abundance (GLLVM). This section brings them into a single hierarchical model. We fit a joint species distribution model (HMSC — Hierarchical Modelling of Species Communities; `Scripts/10_hmsc.R`) that simultaneously (i) partitions each OTU's variance among Season, Year, and the nested sampling structure; (ii) asks whether an OTU's functional guild predicts how it responds to Season (the trait → environment link); (iii) recovers each OTU's seasonal niche for a like-for-like cross-check against the Section-6 GLLVM; (iv) estimates the residual co-occurrence left once Season, Year and traits are accounted for; and (v) tests for phylogenetic signal in seasonal niches. It is the model-based synthesis of the H1 story, fitted directly on the corrected canonical data (unlike the Section-6 GLLVM, which predates the depth-filter fix).
+Sections 4–5a treat the seasonal signal one lens at a time: community dissimilarity (H1), per-sample diversity (H2), and per-OTU differential abundance (GLLVM). This section brings them into a single hierarchical model. We fit a joint species distribution model (HMSC — Hierarchical Modelling of Species Communities; `Scripts/10_hmsc.R`) that simultaneously (i) partitions each OTU's variance among Season, Year, and the nested sampling structure; (ii) asks whether an OTU's functional guild predicts how it responds to Season (the trait → environment link); (iii) recovers each OTU's seasonal niche for a like-for-like cross-check against the Section-6 GLLVM; (iv) estimates the residual co-occurrence left once Season, Year and traits are accounted for; and (v) tests for phylogenetic signal in seasonal niches. It is the model-based synthesis of the H1 story, fitted directly on the corrected canonical data (unlike the Section-6 GLLVM, which predates the depth-filter fix).
 ::::
 
 This section fits a joint species distribution model (HMSC; `Scripts/10_hmsc.R`) to the corrected canonical data. It partitions each OTU's variance among Season, Year and droppings (9.2), tests whether functional guild predicts the seasonal response (9.3), estimates each OTU's seasonal niche (9.4), residual co-occurrence (9.5) and phylogenetic signal (9.6), and reports predictive performance (9.7).
 
-### 9.1 Model design and convergence
+### 8.1 Model design and convergence
 
 The models use the one-row-per-PCR-replicate object (`alldat_full$nopool`; 109 replicate rows from 55 biological dung samples), retaining the **226 OTUs present in ≥ 5 replicates** — the same prevalence rule used for the GLLVM/H3 analyses. Fixed effects are **Season** (winter as reference) **+ Year**; the species trait is the five-level functional **guild** class derived from FUNGuild (dung saprotroph, plant-associated, pathotroph, dark/unassigned, other — assigned by the priority rule in `Scripts/10_hmsc.R`, counts below). Three models are fitted:
 
@@ -2807,7 +2807,7 @@ og <- read.csv("tables/hmsc_otu_guild.csv", stringsAsFactors = FALSE)
 gt <- as.data.frame(table(factor(og$guild_class,
         levels = c("dung_saprotroph","plant_associated","pathotroph","dark_unassigned","other"))))
 kable(data.frame(`Guild group` = gt$Var1, `n OTUs` = gt$Freq, check.names = FALSE),
-      caption = "Table S-HMSCa. Functional-guild composition of the 226 modelled OTUs. FUNGuild returns a compound guild string per OTU; these are resolved to one class by the hierarchical priority rule in `Scripts/10_hmsc.R`, shared verbatim with Section 8. Dark/unassigned and 'other' together dominate the count — the modest coprophilous set (14 OTUs) nonetheless carries the strongest seasonal signal (Sections 9.3–9.4).")
+      caption = "Table S-HMSCa. Functional-guild composition of the 226 modelled OTUs. FUNGuild returns a compound guild string per OTU; these are resolved to one class by the hierarchical priority rule in `Scripts/10_hmsc.R`, shared verbatim with Section 7. Dark/unassigned and 'other' together dominate the count — the modest coprophilous set (14 OTUs) nonetheless carries the strongest seasonal signal (Sections 8.3–8.4).")
 ```
 
 An **individual-bird** random level was deliberately **not** included. Microsatellite genotyping succeeded for only a handful of repeat birds, so a bird level (with unidentified droppings entered as singletons) would have \~51 units against 55 biological samples — effectively one-to-one with the sample level, confounding the two sets of latent factors. In the three-level version this stopped the CLR community-level parameters from converging and made the variance partition unstable, so the bird level was dropped, leaving sample + PCR (mirroring the GLLVM's `(1 | Sample_ID_field)`).[ Dropping it was not by itself sufficient; see the note below Table S-HMSCb.]{.content-visible when-profile="docs"} Each model was fitted with four chains (1000 samples, thinning 50, 25,000 transient iterations).
@@ -2857,7 +2857,7 @@ With the cap, both CLR models converge on the Season effects (Table S-HMSCb). Th
 
 ::::
 
-The two models agree on what the figures report: per-OTU Season coefficients correlate at Pearson r = 0.97 (Spearman ρ = 0.89), and 56 OTUs have a 95% credible interval excluding zero in both (Table S-HMSCc4). The replicate-level model is therefore kept as the complement that carries an explicit PCR-replicate level, and the PCR-replicate variance the headline model averages away is measured directly in Section 9.2 (Table S-HMSCc2).
+The two models agree on what the figures report: per-OTU Season coefficients correlate at Pearson r = 0.97 (Spearman ρ = 0.89), and 56 OTUs have a 95% credible interval excluding zero in both (Table S-HMSCc4). The replicate-level model is therefore kept as the complement that carries an explicit PCR-replicate level, and the PCR-replicate variance the headline model averages away is measured directly in Section 8.2 (Table S-HMSCc2).
 
 :::: {.content-visible when-profile="docs"}
 
@@ -2866,7 +2866,7 @@ The **probit (occurrence)** model has low PSRFs (Beta median 1.01, 99.6% below 1
 
 ::::
 
-### 9.2 Variance partitioning
+### 8.2 Variance partitioning
 
 For every OTU the headline model decomposes the variance it explains in CLR abundance into contributions from Season, Year, and the biological-sample (dropping) random level. Averaged across OTUs, **Season accounts for 31.5% and Year for 18.5%**, with the remaining 49.9% carried by differences among droppings. These are shares of the variance the model explains, not of total variance, so they are not comparable with a PERMANOVA R².
 
@@ -2938,14 +2938,14 @@ kable(data.frame(
 ```
 
 :::: {.content-visible when-profile="docs"}
-The ecological reading is two-sided but coherent. The **seasonal axis is real and reproducible**, yet at the level of an individual OTU the largest single component is still *how much dung communities differ from one dropping to the next*. HMSC formalises what the ordination and dominance analyses already suggested: season shifts the community in a consistent direction, on top of large individual-level variability. This decomposition, broken down by guild exactly as in Table S-HMSCc, is Figure 3C of the main text (Section 10.2), for all OTUs, dung saprotrophs and unassigned / dark OTUs.
+The ecological reading is two-sided but coherent. The **seasonal axis is real and reproducible**, yet at the level of an individual OTU the largest single component is still *how much dung communities differ from one dropping to the next*. HMSC formalises what the ordination and dominance analyses already suggested: season shifts the community in a consistent direction, on top of large individual-level variability. This decomposition, broken down by guild exactly as in Table S-HMSCc, is Figure 3C of the main text (Section 9.2), for all OTUs, dung saprotrophs and unassigned / dark OTUs.
 ::::
 
 **PCR-replicate variance.** Because the headline model averages the two PCR replicates of each dropping, it has no PCR level to partition. The replicate-to-replicate variance is measured instead, outside the model, from the 54 droppings with two replicates (Table S-HMSCc2). Both replicates come from the same DNA extract, so any difference between them is measurement noise. For each OTU, half the mean squared difference between the two replicates' CLR values estimates the replicate variance; divided by the OTU's total CLR variance and averaged over OTUs, **replicate noise accounts for 32% of CLR variance** (bootstrap 95% CI 28–40%; median over OTUs 25%). The estimate does not depend on the method: dividing instead by the variance left after Season and Year gives 36%, and a per-OTU mixed model with a dropping random intercept gives 34% (per-OTU correlation with the former 0.998). Nor is it driven by unequal sequencing depth: the two replicates differ in depth by a median factor of 1.31, and the size of that difference does not predict how different the replicates look (Spearman ρ = 0.21, p = 0.13, n = 54). It is not spread evenly, however. Coprophilous dung saprotrophs are the most repeatable guild (17%, CI 11–25%) and pathotrophs the least (50%, CI 36–62%).
 
 The replicate noise is almost entirely **detection**, not abundance. Where both replicates detect an OTU, their CLR values agree closely: replicate noise is then a median 3% of variance. But in 46% of the droppings in which an OTU is found, only one of the two replicates detects it — the signature of low-abundance taxa near the detection limit, where PCR and sequencing sampling decide whether a few reads appear. Coprophiles are detected in both replicates more consistently (only one replicate detects them in 32% of cases) and, when both detect them, differ by a median 1% of variance: where *Thelebolus* or *Sporormiella* is present, both replicates see it at similar levels.[ The complementary replicate-level model, which fits PCR replicate as a random level, gives a comparable picture: 27% of its explained variance at the PCR level, 43% at the dropping level, and a Season share of 17.5% (Table S-HMSCc3). Its Season share is lower than the headline model's because replicate noise, which the headline model averages away, enters its denominator.]{.content-visible when-profile="docs"}
 
-### 9.3 Guild as a predictor of the seasonal response (trait model)
+### 8.3 Guild as a predictor of the seasonal response (trait model)
 
 The trait → environment matrix (Gamma) asks whether an OTU's guild predicts its seasonal response.[ Read from the probit occurrence model, it does. Relative to the winter reference, **dung saprotrophs are markedly more likely to occur in summer** (the reference-guild Season effect is positive with posterior support 0.96), and the yeast-rich "other" group shows the same direction (support 0.83); **pathotrophs lean the opposite way**, toward winter (support 0.85 in the negative direction). Plant-associated and dark/unassigned taxa show no clear guild-level seasonal preference.]{.content-visible when-profile="docs"}
 
@@ -2997,13 +2997,13 @@ On the abundance scale the same link can also be read from the headline model, w
 ::::
 
 :::: {.content-visible when-profile="docs"}
-This is the guild-level counterpart to the taxonomic and dominance results (Sections 3.2, 5.4): the recognised coprophilous fungi — *Sporormiella*, *Thelebolus*, *Coniochaeta* — are not a fixed cold-adapted core but a **summer-occurring dung guild**, consistent with the richer, more fungal-propagule-laden summer diet. HMSC states that pattern as a trait effect estimated across all 226 OTUs at once, rather than genus by genus.
+This is the guild-level counterpart to the taxonomic and dominance results (Sections 3.2, 5.3a): the recognised coprophilous fungi — *Sporormiella*, *Thelebolus*, *Coniochaeta* — are not a fixed cold-adapted core but a **summer-occurring dung guild**, consistent with the richer, more fungal-propagule-laden summer diet. HMSC states that pattern as a trait effect estimated across all 226 OTUs at once, rather than genus by genus.
 ::::
 
-### 9.4 Per-OTU seasonal niches
+### 8.4 Per-OTU seasonal niches
 
 :::: {.content-visible when-profile="docs"}
-Extracting each OTU's Season coefficient (Beta) from the headline CLR model recovers the same lineages at the individual level. The **three most strongly summer-shifted OTUs are the coprophilous dung saprotrophs** *Thelebolus* (OTU1), *Sporormiella* (OTU636) and *Coniochaeta* (OTU1225), each with a 95% credible interval well clear of zero — while the **most strongly winter-shifted OTUs are dark/unassigned taxa**, led by OTU1369, the same taxonomically unresolved Dothideomycete that anchors winter dominance in Sections 5.4 and the E1 dark-taxa analysis (Section 3.4).
+Extracting each OTU's Season coefficient (Beta) from the headline CLR model recovers the same lineages at the individual level. The **three most strongly summer-shifted OTUs are the coprophilous dung saprotrophs** *Thelebolus* (OTU1), *Sporormiella* (OTU636) and *Coniochaeta* (OTU1225), each with a 95% credible interval well clear of zero — while the **most strongly winter-shifted OTUs are dark/unassigned taxa**, led by OTU1369, the same taxonomically unresolved Dothideomycete that anchors winter dominance in Sections 5.3a and the E1 dark-taxa analysis (Section 3.4).
 ::::
 
 :::: {.content-visible when-profile="docs"}
@@ -3015,7 +3015,7 @@ Per-OTU Season coefficients from the headline model are ranked in Figure S-HMSCc
 :::: {.content-visible when-profile="docs"}
 ![](figures/hmsc_beta_season.png)
 
-**Figure S-HMSCc**: Per-OTU seasonal niche (HMSC CLR Beta on Season; positive = summer), for the 25 most summer- and 25 most winter-shifted OTUs, coloured by guild, with 95% credible intervals. The summer extreme is dominated by dung saprotrophs (warm) and yeasts; the winter extreme by dark/unassigned taxa. This is the same model and the same quantity as Figure S-HMSCg and main-text Figure 3A (Section 10.2), but selected differently: here the 50 most extreme OTUs are ranked by effect size, so the panel shows the community's extremes regardless of how rare they are, whereas Figure S-HMSCg restricts to the 22 OTUs holding at least 1% of modelled read share each and Figure 3A shows all 226 without intervals. Rare OTUs with large coefficients therefore appear here and not in Figure S-HMSCg.
+**Figure S-HMSCc**: Per-OTU seasonal niche (HMSC CLR Beta on Season; positive = summer), for the 25 most summer- and 25 most winter-shifted OTUs, coloured by guild, with 95% credible intervals. The summer extreme is dominated by dung saprotrophs (warm) and yeasts; the winter extreme by dark/unassigned taxa. This is the same model and the same quantity as Figure S-HMSCg and main-text Figure 3A (Section 9.2), but selected differently: here the 50 most extreme OTUs are ranked by effect size, so the panel shows the community's extremes regardless of how rare they are, whereas Figure S-HMSCg restricts to the 22 OTUs holding at least 1% of modelled read share each and Figure 3A shows all 226 without intervals. Rare OTUs with large coefficients therefore appear here and not in Figure S-HMSCg.
 
 ::::
 
@@ -3046,7 +3046,7 @@ kable(b %>% arrange(beta_season_mean) %>% slice_head(n = 6) %>% fmt(), row.names
 #| code-summary: "Build code for Figure S-HMSCg — source of truth for figures/S-HMSCg_top22_season_beta.{png,pdf}"
 
 # Figure S-HMSCg -- per-OTU Season coefficient for the 22 OTUs holding >= 1% of
-# modelled read share, plus guild means (Section 9.4). Code carried over verbatim
+# modelled read share, plus guild means (Section 8.4). Code carried over verbatim
 # from the former main-text Figure 3A (pre-2026-11-23 numbering). Every number is READ from committed
 # tables/ CSVs written by 10_hmsc.R and 9_dark_taxa_SH_matching.R.
 # Rebuild:  conda run -n r_env Rscript build_main_figure.R figS-hmscg-build
@@ -3183,7 +3183,7 @@ gm$lab <- sprintf("%s (n = %d)", as.character(gm$Guild), gm$n)
 # Drift guard against the committed per-OTU table itself -- guild sizes and
 # guild means -- which is what the panel actually draws. (These are means of
 # per-OTU posterior means in CLR units, NOT the trait-level Gamma, which is on
-# the standardised scale and reported in Section 9.3.)
+# the standardised scale and reported in Section 8.3.)
 N_EXP  <- c("Dung saprotroph" = 14L, "Plant-associated" = 50L, "Pathotroph" = 16L,
             "Other assigned" = 67L, "Unassigned / dark" = 79L)
 GM_EXP <- c("Dung saprotroph" = 1.320, "Plant-associated" = -0.095, "Pathotroph" = -0.332,
@@ -3211,7 +3211,7 @@ gm_df$lab  <- factor(gm_df$lab,  levels = lvl)
 # Convergence is checked here but PRINTED IN THE CAPTION, not on the panel: a
 # diagnostic belongs in the caption rather than on the face of a main-text
 # figure. The guard refuses to draw the figure from a fit that does not meet
-# the Section 9.1 criteria (every Beta PSRF < 1.1; chains agree on the guild
+# the Section 8.1 criteria (every Beta PSRF < 1.1; chains agree on the guild
 # means and the variance partition to within 0.05).
 conv <- read.csv(file.path(tab_dir, "hmsc_convergence_psrf.csv"), stringsAsFactors = FALSE)
 cclr <- conv[conv$model == "clr", ]
@@ -3292,10 +3292,10 @@ cat(sprintf("%d OTUs at >= %.0f%% modelled read share = %.1f%% of modelled reads
             nrow(sel), 100 * SHARE_MIN, 100 * sel_cov, n_res))
 ```
 
-The same per-OTU niche can be estimated on the **occurrence** scale, with the probit model. There, 55 of the 226 OTUs have a Season coefficient whose 95% credible interval excludes zero, against 74 in the headline abundance model. The two formulations rank the community's seasonal responses consistently (Spearman ρ = 0.76), and the probit per-OTU estimates aggregate to the guild-level Gamma of Section 9.3 to within 0.04, so nothing here contradicts the results above. What the occurrence scale does change is *which* taxa sit at the summer extreme. In abundance the coprophiles lead outright; in occurrence the shift is community-wide (157 of 226 OTUs point towards summer, median +0.70) and the extreme is occupied by cold-adapted basidiomycete yeasts — *Vishniacozyma*, *Mrakia*, *Piskurozyma*, *Phenoliferia* — with *Sporormiella* (OTU636) the only dung saprotroph in the top 25 and the mean dung-saprotroph rank falling to 125 of 226 (from 59 in abundance). The distinction is ecologically substantive rather than a modelling artefact: coprophilous fungi are what summer dung is largely *made of* in read share, but they are not the taxa that most reliably *appear* in summer. The winter extreme is unchanged and, if anything, more strongly resolved — dark/unassigned taxa and pathotrophs, with OTU1369 the most winter-shifted OTU in the community (β = −2.25, 95% CrI \[−3.53, −1.08\]).
+The same per-OTU niche can be estimated on the **occurrence** scale, with the probit model. There, 55 of the 226 OTUs have a Season coefficient whose 95% credible interval excludes zero, against 74 in the headline abundance model. The two formulations rank the community's seasonal responses consistently (Spearman ρ = 0.76), and the probit per-OTU estimates aggregate to the guild-level Gamma of Section 8.3 to within 0.04, so nothing here contradicts the results above. What the occurrence scale does change is *which* taxa sit at the summer extreme. In abundance the coprophiles lead outright; in occurrence the shift is community-wide (157 of 226 OTUs point towards summer, median +0.70) and the extreme is occupied by cold-adapted basidiomycete yeasts — *Vishniacozyma*, *Mrakia*, *Piskurozyma*, *Phenoliferia* — with *Sporormiella* (OTU636) the only dung saprotroph in the top 25 and the mean dung-saprotroph rank falling to 125 of 226 (from 59 in abundance). The distinction is ecologically substantive rather than a modelling artefact: coprophilous fungi are what summer dung is largely *made of* in read share, but they are not the taxa that most reliably *appear* in summer. The winter extreme is unchanged and, if anything, more strongly resolved — dark/unassigned taxa and pathotrophs, with OTU1369 the most winter-shifted OTU in the community (β = −2.25, 95% CrI \[−3.53, −1.08\]).
 
 :::: {.content-visible when-profile="docs"}
-Both scales are carried forward, but they are not given equal weight in the main text. Figure 3 in Section 10.2 is built entirely on the abundance formulation — the scale on which the coprophilous shift is the community's largest seasonal effect, and the scale that Figure 2 also works on — while the occurrence-scale result reported here stays supplementary, alongside Tables S-HMSCe(iii) and S-HMSCe(iv). The abundance-scale table above also remains the one comparable with the GLLVM below.
+Both scales are carried forward, but they are not given equal weight in the main text. Figure 3 in Section 9.2 is built entirely on the abundance formulation — the scale on which the coprophilous shift is the community's largest seasonal effect, and the scale that Figure 2 also works on — while the occurrence-scale result reported here stays supplementary, alongside Tables S-HMSCe(iii) and S-HMSCe(iv). The abundance-scale table above also remains the one comparable with the GLLVM below.
 ::::
 
 ```{r tab-hmsc-beta-probit}
@@ -3313,7 +3313,7 @@ kable(bp %>% arrange(beta_season_mean) %>% slice_head(n = 6) %>% fmtp(), row.nam
       caption = "Table S-HMSCe(iv). Most strongly winter-shifted OTUs, occurrence scale. Support is the posterior probability that the coefficient exceeds zero.")
 ```
 
-Because the GLLVM (Section 6) is an independent model — negative-binomial counts rather than CLR abundance, a different random-effect structure, and fitted on a different OTU snapshot — the two provide a cross-method check. Their per-OTU Season coefficients agree well.
+Because the GLLVM (Section 5a) is an independent model — negative-binomial counts rather than CLR abundance, a different random-effect structure, and fitted on a different OTU snapshot — the two provide a cross-method check. Their per-OTU Season coefficients agree well.
 
 ![](figures/hmsc_vs_gllvm_season.png)
 
@@ -3322,7 +3322,7 @@ Because the GLLVM (Section 6) is an independent model — negative-binomial coun
 ::::
 
 :::: {.content-visible when-profile="docs"}
-### 9.5 Residual co-occurrence beyond Season
+### 8.4a Residual co-occurrence beyond Season (documentation only)
 
 The biological-sample latent factors capture the co-occurrence structure that remains once Season, Year and guild are accounted for — pairs of OTUs that rise and fall together across droppings for reasons the fixed effects do not explain.
 
@@ -3332,7 +3332,7 @@ The biological-sample latent factors capture the co-occurrence structure that re
 
 ::::
 
-### 9.6 Phylogenetic signal in seasonal niches
+### 8.5 Phylogenetic signal in seasonal niches
 
 Adding the OTU phylogeny (the maximum-likelihood ITS2 tree of `Scripts/6_diversity_analyses.R`, pruned to the 226 modelled OTUs and rooted on the stem of Ascomycota, which forms a single clade in the tree) to the headline model estimates ρ: the share of the OTU-to-OTU variation in responses, left after the guild trait, that follows the phylogeny under a Brownian-motion model. The chains converge and agree on ρ (Table S-HMSCb, Table S-HMSCf), and adding the phylogeny leaves the per-OTU niches and the guild link essentially unchanged.
 
@@ -3354,7 +3354,7 @@ kable(data.frame(
 **ρ is effectively 1.** Its posterior median is 0.990 (95% CrI \[0.955, 0.995\]), and the posterior rises steadily toward the top of the grid, with a third of all draws on its highest point. That upper limit is set by the grid, not the data: ρ = 1 itself cannot be fitted, because OTUs with near-identical sequences have near-zero branch lengths and the phylogenetic covariance becomes singular. Under the model, essentially all of the variation in responses left after guild is phylogenetically structured. Note that ρ applies to an OTU's responses jointly — baseline abundance, Season and Year together.
 
 :::: {.content-visible when-profile="docs"}
-**Tree rooting corrected (2026-11-18, branch `exp/hmsc-phylo-root`).** The ML tree is unrooted. The earlier fit (2026-10-01) was meant to root it, but the rooting step never ran, so the root fell wherever the tree-building software left it: between 12 Helotiales OTUs and the other 214, with Basidiomycota nested inside Ascomycota. Because HMSC's phylogenetic correlation matrix depends on the root when the tree is not ultrametric (root-to-tip depths 0.10–2.46 here), the tree is now rooted on the Ascomycota stem: Ascomycota (144 OTUs) against the other 82 (Basidiomycota 78, one Chytridiomycota, one *Mucor* placed inside Basidiomycota, and two phylum-unassigned OTUs). The correlation matrix changes substantially (off-diagonal r = 0.15 with the old one), but the answer barely moves: ρ was 0.985 (95% CrI \[0.950, 0.995\]) with a quarter of draws on 0.995, and is now 0.990 (\[0.955, 0.995\]) with a third there; the Gamma correlation with the headline model rose from 0.87 to 0.89, and the Season Beta of the two phylogeny fits correlate at 0.994. Close to ρ = 1 the model approaches Brownian motion with an estimated mean, whose likelihood hardly depends on where the root sits, so the correction removes a methodological weakness rather than changing the result. Same data, grid, prior, MCMC length and seeds; every other table in Section 9 is unchanged. Midpoint rooting was rejected because here it roots on the two long-branched phylum-unassigned OTUs.
+**Tree rooting corrected (2026-11-18, branch `exp/hmsc-phylo-root`).** The ML tree is unrooted. The earlier fit (2026-10-01) was meant to root it, but the rooting step never ran, so the root fell wherever the tree-building software left it: between 12 Helotiales OTUs and the other 214, with Basidiomycota nested inside Ascomycota. Because HMSC's phylogenetic correlation matrix depends on the root when the tree is not ultrametric (root-to-tip depths 0.10–2.46 here), the tree is now rooted on the Ascomycota stem: Ascomycota (144 OTUs) against the other 82 (Basidiomycota 78, one Chytridiomycota, one *Mucor* placed inside Basidiomycota, and two phylum-unassigned OTUs). The correlation matrix changes substantially (off-diagonal r = 0.15 with the old one), but the answer barely moves: ρ was 0.985 (95% CrI \[0.950, 0.995\]) with a quarter of draws on 0.995, and is now 0.990 (\[0.955, 0.995\]) with a third there; the Gamma correlation with the headline model rose from 0.87 to 0.89, and the Season Beta of the two phylogeny fits correlate at 0.994. Close to ρ = 1 the model approaches Brownian motion with an estimated mean, whose likelihood hardly depends on where the root sits, so the correction removes a methodological weakness rather than changing the result. Same data, grid, prior, MCMC length and seeds; every other table in Section 8 is unchanged. Midpoint rooting was rejected because here it roots on the two long-branched phylum-unassigned OTUs.
 ::::
 
 A single ρ does not say at which scale relatives resemble each other, and it does not isolate Season. Table S-HMSCf2 therefore correlates the Season responses of every pair of OTUs, binned by their distance in the tree. It uses the headline model's coefficients, which contain no phylogeny, so the comparison is not circular.
@@ -3428,7 +3428,7 @@ Seasonal niches are **phylogenetically conserved**, most clearly at the genus-to
 This dovetails with the guild result — because guild is itself partly phylogenetically structured, the coprophilous summer signature is echoed as a broader phylogenetic pattern.
 ::::
 
-### 9.7 Predictive performance
+### 8.6 Predictive performance
 
 Finally, HMSC quantifies how much of the community it actually explains, in-sample versus out-of-sample (two-fold cross-validation, with folds split by biological sample so PCR replicates never leak across folds).
 
@@ -3476,7 +3476,7 @@ A ptarmigan's dung mycobiome is shaped by season in a reproducible way, yet rema
 # Source : Scripts/10_hmsc.R, Sections 1-7 (three HMSC models, phylogeny variant, PCR-replicate variance)
 # Input  : eco_analysis.RData: alldat_full$nopool (226 OTUs present in >= 5 replicates)
 #          tree.rds (ML ITS2 tree, Scripts/6_diversity_analyses.R Section 4)
-#          models/gllvm_perOTU_season_coef.csv (Section 6, for the cross-check)
+#          models/gllvm_perOTU_season_coef.csv (Section 5a, documentation build; for the cross-check)
 #          fits cached as models/hmsc_{clr,rep,pa,clr_phylo}_fit.rds
 # Output : figures/hmsc_R2_explanatory_vs_cv.png
 #          figures/hmsc_beta_season.png
@@ -3511,6 +3511,7 @@ A ptarmigan's dung mycobiome is shaped by season in a reproducible way, yet rema
 # Checked: repro/logs/2026-10-02_1250_cached/summary.md
 ```
 
+::: {.content-visible when-profile="docs"}
 ```{r sec9-v1-source}
 #| eval: false
 #| echo: !expr knitr::is_html_output()
@@ -3526,16 +3527,15 @@ A ptarmigan's dung mycobiome is shaped by season in a reproducible way, yet rema
 # Checked: repro/logs/2026-10-02_1250_cached/summary.md
 ```
 
-::: {.content-visible when-profile="docs"}
-#### Documentation notes — Section 9 {.unnumbered}
+#### Documentation notes — Section 8 {.unnumbered}
 
 *Documentation build only; omitted from the submitted appendix. Move any paragraph, callout or table here that belongs in the full record rather than in the supplement.*
 :::
 
-## Section 10: Main-text figures {.page-break-before}
+## Section 9: Main-text figures {.page-break-before}
 
 ::: {.content-visible when-profile="docs"}
-Sections 2–9 document the analyses in full. This section collects the figures that appear in the **main manuscript**, which present a deliberately reduced selection of those results for a general readership. It exists so that every main-text figure has exactly one authoritative definition.
+Sections 2–8 document the analyses in full. This section collects the figures that appear in the **main manuscript**, which present a deliberately reduced selection of those results for a general readership. It exists so that every main-text figure has exactly one authoritative definition.
 
 **How this section works.**
 
@@ -3553,23 +3553,23 @@ conda run -n r_env Rscript build_main_figure.R fig2-build
 
 **Numbering.** Main-text Figure 1 (study-area map and design schematic, in the Introduction) is not built here, so this section starts at Figure 2: subsections 10.1–10.4 hold Figures 2–5. References in this appendix to a "former" or "previous" figure number use the numbering before 2026-11-23.
 
-**File-naming rule.** Supplementary figure files begin with `S`; main-text figure files are `Fig<N>_<slug>` and live in `figures/main/`. (One legacy exception is pending: `figures/Fig1_guild_season.png` is the *supplementary* Figure S-GUILDa of Section 8 and is scheduled for renaming.)
+**File-naming rule.** Supplementary figure files begin with `S`; main-text figure files are `Fig<N>_<slug>` and live in `figures/main/`. (One legacy exception is pending: `figures/Fig1_guild_season.png` is the *supplementary* Figure S-GUILDa of Section 7 and is scheduled for renaming.)
 :::
 
-### 10.1 Figure 2 — Composition and function of the dung mycobiome
+### 9.1 Figure 2 — Composition and function of the dung mycobiome
 
 :::: {.content-visible when-profile="docs"}
-*Provenance: Fig. 2A uses the genus-level composition of Section 3.1 and Fig. 2B the guild assignments of Section 8.2, both on the canonical 52-sample object (`alldat$nopool`) and on one shared sample axis. The season test once drawn as panel C is Figure S-GUILDa(B) of Section 8.2 (same rule, same test; the build chunk re-checks its q-values against `tables/guild_season_readshare.csv`).*
+*Provenance: Fig. 2A uses the genus-level composition of Section 3.1 and Fig. 2B the guild assignments of Section 7.2, both on the canonical 52-sample object (`alldat$nopool`) and on one shared sample axis. The season test once drawn as panel C is Figure S-GUILDa(B) of Section 7.2 (same rule, same test; the build chunk re-checks its q-values against `tables/guild_season_readshare.csv`).*
 ::::
 
 ![](figures/main/Fig2_composition_function.png)
 
-**Figure 2**: Composition and function of the willow ptarmigan dung mycobiome in winter and summer. **(A)** Per-dropping read share of the nine most abundant genera, all other named genera (*Other genera*) and reads on OTUs with no confident genus assignment (*No genus: dark taxa*), for 26 winter and 26 summer droppings; the right-hand bar of each season is the mean over its droppings, labelled in % for segments of at least 8%. **(B)** Per-dropping read share of five functional guilds for the same droppings in the same order (within each season, descending dung-saprotroph share). Each genus in (A) is drawn in a shade of its guild's colour in (B), as the key shows; thin white borders separate the segments. The seasonal test of each guild is in Table S-GUILDb (Appendix Section 8.2).
+**Figure 2**: Composition and function of the willow ptarmigan dung mycobiome in winter and summer. **(A)** Per-dropping read share of the nine most abundant genera, all other named genera (*Other genera*) and reads on OTUs with no confident genus assignment (*No genus: dark taxa*), for 26 winter and 26 summer droppings; the right-hand bar of each season is the mean over its droppings, labelled in % for segments of at least 8%. **(B)** Per-dropping read share of five functional guilds for the same droppings in the same order (within each season, descending dung-saprotroph share). Each genus in (A) is drawn in a shade of its guild's colour in (B), as the key shows; thin white borders separate the segments. The seasonal test of each guild is in Table S-GUILDb (Appendix Section 7.2).
 
 :::: {.content-visible when-profile="docs"}
 *Narrative carried over from the previous Figure 1 (pre-2026-11-23 numbering), whose panel C was the guild × season boxplot now cited as Figure S-GUILDa(B); to be rewritten for the new figure.*
 
-Read down a column and the two descriptions line up: the summer samples that are almost entirely dung saprotrophs in (B) are the samples dominated end-to-end by *Thelebolus*, *Sporormiella* and *Coniochaeta* in (A), while winter samples are a patchwork of many low-abundance genera sitting under a large unassigned fraction. The seasonal contrast is therefore the same result seen taxonomically and functionally: dung saprotrophs rise from 13.6% of winter reads to 51.5% in summer, and the unassigned fraction falls from 51.1% to 21.0% (panel C; Section 8.2). Panel A also makes the interpretive limit visible — roughly half of a typical winter sample is reads that carry no genus at all, which is the subject of the dark-taxa analysis in Section 3.4.
+Read down a column and the two descriptions line up: the summer samples that are almost entirely dung saprotrophs in (B) are the samples dominated end-to-end by *Thelebolus*, *Sporormiella* and *Coniochaeta* in (A), while winter samples are a patchwork of many low-abundance genera sitting under a large unassigned fraction. The seasonal contrast is therefore the same result seen taxonomically and functionally: dung saprotrophs rise from 13.6% of winter reads to 51.5% in summer, and the unassigned fraction falls from 51.1% to 21.0% (panel C; Section 7.2). Panel A also makes the interpretive limit visible — roughly half of a typical winter sample is reads that carry no genus at all, which is the subject of the dark-taxa analysis in Section 3.4.
 ::::
 
 ```{r fig2-build}
@@ -3631,7 +3631,7 @@ stopifnot(all(abs(rowSums(gen_share) - 1) < 1e-10))
 
 # ---- panel B categories: FUNGuild guilds -----------------------------------
 # Rule verbatim from 8_functional_guilds.R (itself from 10_hmsc.R), so Figure 2,
-# appendix Section 8 and Section 9 classify OTUs identically.
+# appendix Section 7 and Section 8 classify OTUs identically.
 COPRO_GENERA <- c("Sordaria","Podospora","Cercophora","Chaetomium","Schizothecium",
                   "Preussia","Delitschia","Pilobolus","Ascobolus","Saccobolus",
                   "Sporormiella","Coprinopsis","Thelebolus","Coniochaeta")
@@ -3791,7 +3791,7 @@ bars <- function(share, levels) {
 }
 genD <- bars(gen_share, GEN_ORDER); guiD <- bars(guild_share, GUILD_LEVELS)
 
-# Guards: per-season means = the committed Section 8 table (guild_season_readshare.csv)
+# Guards: per-season means = the committed Section 7 table (guild_season_readshare.csv)
 gsr <- read.csv(file.path(if (dir.exists("tables")) "tables" else
                 "/home/daniel/Ptarmigan/Scripts_server/Supplementary/tables",
                 "guild_season_readshare.csv"), check.names = FALSE)
@@ -3801,7 +3801,7 @@ for (g in GUILD_LEVELS) for (s in c("Winter", "Summer")) {
   stopifnot(length(got) == 1L, abs(got - ref) < 1e-9)
 }
 # The season test once drawn as panel C now lives in Figure S-GUILDa(B)
-# (Section 8.2). It is recomputed here only as a drift guard: same rule, same
+# (Section 7.2). It is recomputed here only as a drift guard: same rule, same
 # BH-adjusted Wilcoxon, so the q-values must equal the committed table.
 season_stats <- do.call(rbind, lapply(GUILD_LEVELS, function(g) {
   wt <- suppressWarnings(wilcox.test(guild_share[Season == "Summer", g],
@@ -3910,21 +3910,21 @@ print(round(100 * colMeans(gen_share), 2))
 cat("Genus -> guild:\n"); print(genus_guild)
 ```
 
-### 10.2 Figure 3 — Seasonal niche across OTUs, lineages and guilds (HMSC)
+### 9.2 Figure 3 — Seasonal niche across OTUs, lineages and guilds (HMSC)
 
 :::: {.content-visible when-profile="docs"}
-*Provenance: all three panels read committed tables of Section 9 (headline abundance model): Fig. 3A `tables/hmsc_beta_season.csv` (Section 9.4; the 22 most abundant OTUs with intervals are Figure S-HMSCg), Fig. 3B Tables S-HMSCf3 and S-HMSCf4 and `tables/hmsc_rho_phylo.csv` (Section 9.6), Fig. 3C Tables S-HMSCc and S-HMSCc2 (Section 9.2). The former main-text Figure 2 (H1 ordination and centroid distance) is now Figures S6 and S6b of Section 4.*
+*Provenance: all three panels read committed tables of Section 8 (headline abundance model): Fig. 3A `tables/hmsc_beta_season.csv` (Section 8.4; the 22 most abundant OTUs with intervals are Figure S-HMSCg), Fig. 3B Tables S-HMSCf3 and S-HMSCf4 and `tables/hmsc_rho_phylo.csv` (Section 8.5), Fig. 3C Tables S-HMSCc and S-HMSCc2 (Section 8.2). The former main-text Figure 2 (H1 ordination and centroid distance) is now Figures S6 and S6b of Section 4.*
 ::::
 
 ![](figures/main/Fig3_hmsc_season_niche.png)
 
-**Figure 3**: Seasonal niche of the dung mycobiome across OTUs, lineages and guilds. All panels come from one abundance (CLR) HMSC model of 226 OTUs in 55 droppings, with each dropping's two PCR replicates averaged, Season and Year as fixed effects and the dropping as random level. **(A)** Posterior mean Season coefficient of every OTU (positive = more abundant in summer). Coloured points have a 95% credible interval excluding zero (44 winter-shifted, 30 summer-shifted); grey points do not. Below: mean (triangle) and interquartile range of the per-OTU coefficients within each guild. **(B)** Percentage of OTUs in each fungal class with a positive Season coefficient (filled points), and the same after adding each dropping's log library depth as a covariate (open points; both in Table S-HMSCf4); brackets give the phylum values. Stars give a permutation test of the class's mean standardised coefficient against random groups of the same size (\* p \< 0.05, \*\* p \< 0.01, \*\*\* p \< 0.001). The box gives the phylogenetic signal ρ of the Season responses, with 95% credible interval, from the HMSC phylogeny variant (Appendix Section 9.6). **(C)** Mean share of per-OTU explained variance attributed to Season, Year and the dropping, for all OTUs, dung saprotrophs and unassigned / dark OTUs; *Season + Year* is the fixed-effect total. The italic column (*) is the share of total CLR variance lying between the two PCR replicates of a dropping, estimated outside the model (Table S-HMSCc2). Guilds are the model's five-level trait, which places 46 OTUs with a genus but no FUNGuild call in *Other assigned* rather than *Unassigned / dark* as in Figure 2 (Appendix Section 8.1).
+**Figure 3**: Seasonal niche of the dung mycobiome across OTUs, lineages and guilds. All panels come from one abundance (CLR) HMSC model of 226 OTUs in 55 droppings, with each dropping's two PCR replicates averaged, Season and Year as fixed effects and the dropping as random level. **(A)** Posterior mean Season coefficient of every OTU (positive = more abundant in summer). Coloured points have a 95% credible interval excluding zero (44 winter-shifted, 30 summer-shifted); grey points do not. Below: mean (triangle) and interquartile range of the per-OTU coefficients within each guild. **(B)** Percentage of OTUs in each fungal class with a positive Season coefficient (filled points), and the same after adding each dropping's log library depth as a covariate (open points; both in Table S-HMSCf4); brackets give the phylum values. Stars give a permutation test of the class's mean standardised coefficient against random groups of the same size (\* p \< 0.05, \*\* p \< 0.01, \*\*\* p \< 0.001). The box gives the phylogenetic signal ρ of the Season responses, with 95% credible interval, from the HMSC phylogeny variant (Appendix Section 8.5). **(C)** Mean share of per-OTU explained variance attributed to Season, Year and the dropping, for all OTUs, dung saprotrophs and unassigned / dark OTUs; *Season + Year* is the fixed-effect total. The italic column (*) is the share of total CLR variance lying between the two PCR replicates of a dropping, estimated outside the model (Table S-HMSCc2). Guilds are the model's five-level trait, which places 46 OTUs with a genus but no FUNGuild call in *Other assigned* rather than *Unassigned / dark* as in Figure 2 (Appendix Section 7.1).
 
 :::: {.content-visible when-profile="docs"}
 *Narrative carried over from the former Figure 3 (pre-2026-11-23 numbering), whose panel A is now Figure S-HMSCg and whose panel B is panel C here; to be rewritten for the new figure.*
 
 Panel A makes the seasonal signal concrete at the level of individual lineages, and it does so among the taxa that actually constitute the community: the 22 OTUs plotted are every OTU holding at least 1% of modelled read share, and they carry 73% of the modelled reads between them.
-Read from the top, the panel is the study's taxonomic result in one column. The summer end is an unbroken block of coprophilous dung saprotrophs — *Thelebolus* (OTU1, β = +4.17), *Sporormiella* (OTU636, +3.52), *Coniochaeta* (OTU1225, +3.44) and two further Sporormiaceae and Coniochaetaceae lineages — every one of them resolved. The winter end is a block dominated by dark, taxonomically unresolved taxa, ending at OTU1369 (−5.00), the unclassified Dothideomycete that dominates winter read share in Figure 4. Plant-associated taxa straddle zero between them. The guild means below make the same statement over all 226 OTUs rather than the 22 shown. Dung saprotrophs (+1.32) have by far the most summer-shifted mean; dark/unassigned taxa (−0.31) and pathotrophs (−0.33) lean winter; and the yeast-rich "other" group is weakly positive (+0.22). The model's trait-level estimate agrees: the dung-saprotroph guild's Season effect is positive with posterior support 0.994, and dark/unassigned, pathotroph and plant-associated OTUs respond clearly less summer-ward (Section 9.3). Panel B sizes these effects. Season accounts for 31.5% of the variance the model explains and Year for 18.5%, while half (49.9%) sits among droppings — one dropping to the next. The Season share is largest for dung saprotrophs (49.8%): coprophiles are the taxa whose abundance season determines most. Measured separately, a further 32% of total CLR variance is replicate-to-replicate noise within a dropping, most of it whether rare taxa are detected at all; coprophiles are the most repeatable guild (17%). Taken together the panels state the central quantitative claim in one place: seasonal turnover is real, directional and consistent across methods, yet it sits beside large idiosyncrasy among individual droppings — which is why the model explains the samples it has seen (R² ≈ 0.29) but predicts held-out droppings far less well (cross-validated R² ≈ 0.03; Section 9.7).
+Read from the top, the panel is the study's taxonomic result in one column. The summer end is an unbroken block of coprophilous dung saprotrophs — *Thelebolus* (OTU1, β = +4.17), *Sporormiella* (OTU636, +3.52), *Coniochaeta* (OTU1225, +3.44) and two further Sporormiaceae and Coniochaetaceae lineages — every one of them resolved. The winter end is a block dominated by dark, taxonomically unresolved taxa, ending at OTU1369 (−5.00), the unclassified Dothideomycete that dominates winter read share in Figure 4. Plant-associated taxa straddle zero between them. The guild means below make the same statement over all 226 OTUs rather than the 22 shown. Dung saprotrophs (+1.32) have by far the most summer-shifted mean; dark/unassigned taxa (−0.31) and pathotrophs (−0.33) lean winter; and the yeast-rich "other" group is weakly positive (+0.22). The model's trait-level estimate agrees: the dung-saprotroph guild's Season effect is positive with posterior support 0.994, and dark/unassigned, pathotroph and plant-associated OTUs respond clearly less summer-ward (Section 8.3). Panel B sizes these effects. Season accounts for 31.5% of the variance the model explains and Year for 18.5%, while half (49.9%) sits among droppings — one dropping to the next. The Season share is largest for dung saprotrophs (49.8%): coprophiles are the taxa whose abundance season determines most. Measured separately, a further 32% of total CLR variance is replicate-to-replicate noise within a dropping, most of it whether rare taxa are detected at all; coprophiles are the most repeatable guild (17%). Taken together the panels state the central quantitative claim in one place: seasonal turnover is real, directional and consistent across methods, yet it sits beside large idiosyncrasy among individual droppings — which is why the model explains the samples it has seen (R² ≈ 0.29) but predicts held-out droppings far less well (cross-validated R² ≈ 0.03; Section 8.6).
 ::::
 
 ```{r fig3-build}
@@ -3940,11 +3940,11 @@ Read from the top, the panel is the study's taxonomic result in one column. The 
 #   A  tables/hmsc_beta_season.csv               per-OTU Season beta (CLR), all 226 OTUs
 #   B  tables/hmsc_season_by_lineage.csv          Table S-HMSCf3 (share summer-positive)
 #      tables/hmsc_season_by_lineage_depth.csv    Table S-HMSCf4 (same, read depth controlled)
-#      tables/hmsc_rho_phylo.csv                  phylogenetic signal rho (Section 9.6)
+#      tables/hmsc_rho_phylo.csv                  phylogenetic signal rho (Section 8.5)
 #   C  tables/hmsc_variance_partition.csv         per-OTU variance components (CLR)
 #      tables/hmsc_pcr_replicate_variance.csv     model-free PCR-replicate share
 # All panels use the headline ABUNDANCE (CLR) model: CLR averaged over each
-# dropping's two PCR replicates, dropping as random level (Section 9.1).
+# dropping's two PCR replicates, dropping as random level (Section 8.1).
 # Colour grammar shared with Figure 2: ORANGE = summer and the coprophilous dung
 # saprotrophs, BLUE = winter and the unassigned / dark taxa, greys = the rest.
 # Rebuild:  conda run -n r_env Rscript build_main_figure.R fig3-build
@@ -4044,7 +4044,7 @@ stopifnot(nrow(b) == 226L, !anyNA(b$beta), setequal(b$guild, names(guild_map)),
           sum(b$res) == 74L, sum(b$res & b$beta < 0) == 44L, sum(b$res & b$beta > 0) == 30L)
 b$Guild <- factor(unname(guild_map[b$guild]), levels = guild_map)
 
-# Drift guards: the four labelled OTUs (Section 9.4) and the guild means (Section 9.3).
+# Drift guards: the four labelled OTUs (Section 8.4) and the guild means (Section 8.3).
 flag <- c(OTU1 = 4.166, OTU636 = 3.515, OTU1225 = 3.443, OTU1369 = -5.004)
 stopifnot(isTRUE(all.equal(b$beta[match(names(flag), b$OTU_ID)], unname(flag))),
           identical(b$Genus[match(c("OTU1", "OTU636", "OTU1225"), b$OTU_ID)],
@@ -4189,7 +4189,7 @@ stopifnot(nrow(ln) == 11L, sum(ln$rank == "Class") == 9L,
           isTRUE(all.equal(ln$pct_summer_positive, dp$pct_pos_hmsc)),
           abs(ln$pct_summer_positive[ln$lineage == "Basidiomycota"] - 71.8) < 0.05,
           abs(ln$pct_summer_positive[ln$lineage == "Ascomycota"] - 43.1) < 0.05,
-          # Section 9.6 / Table S-HMSCf4 numbers
+          # Section 8.5 / Table S-HMSCf4 numbers
           abs(dp$pct_pos_lm_logdepth[dp$lineage == "Basidiomycota"] - 83.33) < 0.01,
           abs(dp$pct_pos_lm_logdepth[dp$lineage == "Ascomycota"] - 54.17) < 0.01,
           nrow(rho) == 1L, rho$param == "rho", rho$median == 0.99, rho$psrf < 1.01)
@@ -4241,7 +4241,7 @@ pB <- ggplot(cls, aes(y = y)) +
                 inherit.aes = FALSE, hjust = 0, vjust = 0.5, colour = ph$col, size = PT(7),
                 family = FONT, lineheight = 1.15, fill = NA, label.colour = NA,
                 label.padding = unit(0, "mm")) +
-  # phylogenetic signal of the same Season responses (Section 9.6), in the
+  # phylogenetic signal of the same Season responses (Section 8.5), in the
   # margin directly under the Ascomycota bracket
   annotate("richtext", x = XB + 1.5, y = ph$ybot[ph$grp == "Ascomycota"] - 0.15, label = rho_txt,
            hjust = 0, vjust = 1, size = PT(7), family = FONT, colour = INK, lineheight = 1.2,
@@ -4387,7 +4387,7 @@ print(data.frame(group = vpm$grp, n = vpm$n, round(100 * vpm[, VP_LEVELS], 1),
                  pcr = round(100 * vpm$pcr), check.names = FALSE), row.names = FALSE)
 ```
 
-### 10.3 Figure 4 — Dark, largely novel lineages dominate winter dung (E1)
+### 9.3 Figure 4 — Dark, largely novel lineages dominate winter dung (E1)
 
 :::: {.content-visible when-profile="docs"}
 *Provenance: both panels come from Section 3.4. Fig. 4A is built from `tables/E1_SH_readshare_by_sample.csv`, written by `9_dark_taxa_SH_matching.R` Section 4b, in Figure 2's sample order (read from `tables/guild_composition_per_sample.csv`; fig2-build asserts the two orders agree); its mean bars are the former Fig. 5B (pre-2026-11-23 numbering). Fig. 4B plots Table S-E1b (the former Fig. 5C). The OTU counts in the key are those of Figure S-E1b (the former Fig. 5A), with the last two categories merged. Every value is read from committed `tables/` CSVs; nothing is recomputed from sequence data, because the Species Hypothesis assignment is an external pipeline step.*
@@ -4703,15 +4703,15 @@ print(data.frame(lab[, c("OTU_ID", "taxon", "winter_occ")], winter_pct = round(l
                  summer_pct = round(lab$s_pct, 2)), row.names = FALSE)
 ```
 
-### 10.4 Figure 5 — Pooled versus per-dropping diversity (H2)
+### 9.4 Figure 5 — Pooled versus per-dropping diversity (H2)
 
 :::: {.content-visible when-profile="docs"}
-*Provenance: Fig. 5A reads `tables/H2_iNEXT3D_TD_coverage_rarefied_boot.csv` (every rarefaction draw × bootstrap replicate behind Table S8, written by `Scripts/6_diversity_analyses.R` Section 1, which replays iNEXT3D's own bootstrap and checks it against the committed per-draw s.e.) and Table S9 (`tables/H2_season_effect_per_sample.csv`); Fig. 5B reads Table S10's per-sample table (`tables/report_dominance_per_sample.csv`, written by `sec5-build`). Every printed ratio and p is drift-guarded in the chunk. The former four-panel figure, with its full legend and narrative, is Figure S8b (Section 5.5).*
+*Provenance: Fig. 5A reads `tables/H2_iNEXT3D_TD_coverage_rarefied_boot.csv` (every rarefaction draw × bootstrap replicate behind Table S8, written by `Scripts/6_diversity_analyses.R` Section 1, which replays iNEXT3D's own bootstrap and checks it against the committed per-draw s.e.) and Table S9 (`tables/H2_season_effect_per_sample.csv`); Fig. 5B reads Table S10's per-sample table (`tables/report_dominance_per_sample.csv`, written by `sec5-build`). Every printed ratio and p is drift-guarded in the chunk. The former four-panel figure, with its full legend and narrative, is Figure S8b (Section 5.3b).*
 ::::
 
 ![](figures/main/Fig5_richness_evenness_crossover.png)
 
-**Figure 5**: Pooled across droppings, summer is the richer season at every Hill order; within a single dropping, winter is the more diverse one once abundance is weighted. **(A)** Summer/winter ratio of taxonomic Hill diversity at orders q = 0, 1 and 2 (log scale; the dashed line marks equal diversity). *Pooled season*: iNEXT3D estimates from incidence data, every dropping rarefied to 12,615 reads and both seasons standardised to sample coverage 0.65; points give the median ratio over 50 rarefaction draws (Table S8), and bars the 2.5–97.5% range of the ratio formed within each of the 50 draws × 100 bootstrap replicates. *Single dropping*: year-adjusted summer/winter ratio from a gamma GLM (log link) of the size-standardised per-dropping Hill number on Season + Year (n = 52), with its 95% confidence interval (Table S9). **(B)** Read share of each dropping's single most abundant OTU, by season. Boxes show the median and interquartile range, points are individual droppings, white diamonds are season means, and the bracket gives the Wilcoxon rank-sum test (Table S10).
+**Figure 5**: Pooled across droppings, summer is the richer season at every Hill order; within a single dropping, winter is the more diverse one once abundance is weighted. **(A)** Summer/winter ratio of taxonomic Hill diversity at orders q = 0, 1 and 2 (log scale; the dashed line marks equal diversity). *Pooled season*: iNEXT3D estimates from incidence data, every dropping rarefied to 12,615 reads and both seasons standardised to sample coverage 0.65; points give the median ratio over 50 rarefaction draws (Table S8), and bars the 2.5–97.5% range of the ratio formed within each of the 50 draws × 100 bootstrap replicates. *Single dropping*: year-adjusted summer/winter ratio from a gamma GLM (log link) of the size-standardised per-dropping Hill number on Season + Year (n = 52), with its 95% confidence interval (Table S9). **(B)** Read share of each dropping's single most abundant OTU, by season. Boxes show the median and interquartile range, points are individual droppings, white diamonds are season means, and the bracket gives the Wilcoxon rank-sum test (Table S10).[ The former four-panel version of this figure is Figure S8b (Section 5.3b).]{.content-visible when-profile="docs"}
 
 :::: {.content-visible when-profile="docs"}
 [To be written — Daniel]
@@ -4948,7 +4948,7 @@ cat(sprintf("Top-1 OTU share: winter %.1f%% vs summer %.1f%%, Wilcoxon p = %.2g\
 
 
 ::: {.content-visible when-profile="docs"}
-#### Documentation notes — Section 10 {.unnumbered}
+#### Documentation notes — Section 9 {.unnumbered}
 
 *Documentation build only; omitted from the submitted appendix. Move any paragraph, callout or table here that belongs in the full record rather than in the supplement.*
 :::

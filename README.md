@@ -24,14 +24,14 @@ behind each one (in collapsible blocks). Its source is
 
 Click a thumbnail for the full-resolution PNG. Vector PDFs and 600-dpi JPGs sit next to it in
 [`Supplementary/figures/main/`](Supplementary/figures/main/). The code that builds each figure
-is in appendix Section 10.
+is in appendix Section 9.
 
 | | Figure | Appendix |
 |---|---|---|
-| <a href="Supplementary/figures/main/Fig2_composition_function.png"><img src="Supplementary/figures/main/Fig2_composition_function.png" width="240"></a> | **Figure 2.** Composition and function of the dung mycobiome | §10.1 |
-| <a href="Supplementary/figures/main/Fig3_hmsc_season_niche.png"><img src="Supplementary/figures/main/Fig3_hmsc_season_niche.png" width="240"></a> | **Figure 3.** Seasonal niche across OTUs, lineages and guilds (HMSC) | §10.2 |
-| <a href="Supplementary/figures/main/Fig4_dark_taxa_SH.png"><img src="Supplementary/figures/main/Fig4_dark_taxa_SH.png" width="240"></a> | **Figure 4.** Dark, largely novel lineages dominate winter dung (E1) | §10.3 |
-| <a href="Supplementary/figures/main/Fig5_richness_evenness_crossover.png"><img src="Supplementary/figures/main/Fig5_richness_evenness_crossover.png" width="240"></a> | **Figure 5.** Pooled versus per-dropping diversity (H2) | §10.4 |
+| <a href="Supplementary/figures/main/Fig2_composition_function.png"><img src="Supplementary/figures/main/Fig2_composition_function.png" width="240"></a> | **Figure 2.** Composition and function of the dung mycobiome | §9.1 |
+| <a href="Supplementary/figures/main/Fig3_hmsc_season_niche.png"><img src="Supplementary/figures/main/Fig3_hmsc_season_niche.png" width="240"></a> | **Figure 3.** Seasonal niche across OTUs, lineages and guilds (HMSC) | §9.2 |
+| <a href="Supplementary/figures/main/Fig4_dark_taxa_SH.png"><img src="Supplementary/figures/main/Fig4_dark_taxa_SH.png" width="240"></a> | **Figure 4.** Dark, largely novel lineages dominate winter dung (E1) | §9.3 |
+| <a href="Supplementary/figures/main/Fig5_richness_evenness_crossover.png"><img src="Supplementary/figures/main/Fig5_richness_evenness_crossover.png" width="240"></a> | **Figure 5.** Pooled versus per-dropping diversity (H2) | §9.4 |
 
 ## Where to find what
 
@@ -53,11 +53,11 @@ is in appendix Section 10.
 | [`3_taxonomic_assignment.R`](Scripts/3_taxonomic_assignment.R) | UNITE naive-Bayes taxonomy (minBoot 80) |
 | [`4_data_prep.R`](Scripts/4_data_prep.R) | Non-fungal removal, depth filter, PCR-replicate collapsing: builds the analysis objects |
 | [`5_community_composition.R`](Scripts/5_community_composition.R) | Ordinations and taxonomic composition (appendix §3.1) |
-| [`6_diversity_analyses.R`](Scripts/6_diversity_analyses.R) | Hill-number diversity (H2), the diet-richness model (H2) and plant–fungus covariation (H3) (appendix §5, §7) |
-| [`7_gllvm.R`](Scripts/7_gllvm.R) | GLLVM: per-OTU seasonal responses (H1) and the H3 cross-check (appendix §6, §7.3) |
-| [`8_functional_guilds.R`](Scripts/8_functional_guilds.R) | FUNGuild functional guilds by season (appendix §8) |
+| [`6_diversity_analyses.R`](Scripts/6_diversity_analyses.R) | Hill-number diversity (H2), the diet-richness model (H2) and plant–fungus covariation (H3) (appendix §5, §6) |
+| [`7_gllvm.R`](Scripts/7_gllvm.R) | GLLVM: per-OTU seasonal responses (H1) and the H3 cross-check (appendix §5a, §6.2a; documentation build only) |
+| [`8_functional_guilds.R`](Scripts/8_functional_guilds.R) | FUNGuild functional guilds by season (appendix §7) |
 | [`9_setup_sh_matching.sh`](Scripts/9_setup_sh_matching.sh), [`9_dark_taxa_SH_matching.R`](Scripts/9_dark_taxa_SH_matching.R) | UNITE Species Hypothesis matching of dark taxa (E1, appendix §3.4) |
-| [`10_hmsc.R`](Scripts/10_hmsc.R) | HMSC joint species distribution model (appendix §9) |
+| [`10_hmsc.R`](Scripts/10_hmsc.R) | HMSC joint species distribution model (appendix §8) |
 
 ## Reproducing the analyses
 
