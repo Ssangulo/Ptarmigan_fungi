@@ -268,9 +268,12 @@ kable(trk_out,
 dep <- read.csv("tables/sample_depth_canonical.csv")   # written by figS2-build (Section 3.1)
 fdep <- function(x) format(round(x), big.mark = ",")
 qd <- quantile(dep$reads, c(0, 0.25, 0.5, 0.75, 1))
+rar <- read.csv("tables/rarefaction_per_dropping.csv")   # written by sec2-build below
+rs  <- function(season, col) median(rar[[col]][rar$Season == season])
+fpc <- function(x) sprintf("%.0f%%", 100 * x)
 ```
 
-**Figure S1**: Per-sample sequencing depth after non-fungal OTU removal, before the depth filter (57 samples). Five samples (four winter, one summer) fall below the 10,000-read cutoff and are excluded from the analysis-ready dataset (52 samples), whose median depth is `r fdep(qd[3])` reads per dropping (IQR `r fdep(qd[2])`–`r fdep(qd[4])`; range `r fdep(qd[1])`–`r fdep(qd[5])`).
+**Figure S1**: Sequencing depth and per-dropping rarefaction. **(A)** Per-sample sequencing depth after non-fungal OTU removal, before the depth filter (57 samples). Five samples (four winter, one summer) fall below the 10,000-read cutoff and are excluded from the analysis-ready dataset (52 samples), whose median depth is `r fdep(qd[3])` reads per dropping (IQR `r fdep(qd[2])`–`r fdep(qd[4])`; range `r fdep(qd[1])`–`r fdep(qd[5])`). **(B)** Rarefaction curve (expected number of OTUs, q = 0) of each of the 52 analysed droppings, coloured by season; points mark full depth and the dashed line the minimum depth of `r fdep(min(rar$depth))` reads, to which per-dropping Hill numbers are size-standardised (Section 5.2). Summer curves rise more steeply and are less saturated at that depth: a summer dropping keeps a median `r fpc(rs("summer", "share_of_observed_at_min_depth"))` of its observed OTUs at `r fdep(min(rar$depth))` reads (`r sprintf("%.2f", rs("summer", "new_OTUs_per_1000_reads_at_min_depth"))` new OTUs per further 1,000 reads), a winter dropping `r fpc(rs("winter", "share_of_observed_at_min_depth"))` (`r sprintf("%.2f", rs("winter", "new_OTUs_per_1000_reads_at_min_depth"))`). Standardising to that depth therefore removes more summer than winter OTUs, which works against the summer richness advantage, not for it. Per-dropping values are in `tables/rarefaction_per_dropping.csv`.
 
 ![](figures/report_library_depth.png)
 
@@ -397,7 +400,61 @@ p_depth <- ggplot(depth_df, aes(reorder(sample, depth), depth, fill = status)) +
   theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 6),
         legend.position = "top")
 
-save_png(p_depth, "report_library_depth.png", width = 10, height = 5)
+# ---- Figure S1B: per-dropping rarefaction curves (canonical object) --------
+# Expected OTU richness (q = 0) of each of the 52 analysed droppings as a
+# function of reads drawn, by the exact (Hurlbert) rarefaction formula --
+# vegan::rarefy(), i.e. what vegan::rarecurve() draws, evaluated on a log grid.
+# Answers "how far does subsampling to the minimum depth (12,615 reads, the
+# per-dropping standardisation of Section 5.2) cut each curve?". The per-dropping
+# summary behind the caption goes to tables/rarefaction_per_dropping.csv.
+ps_can <- alldat$nopool
+m_can  <- as(otu_table(ps_can), "matrix")
+if (taxa_are_rows(ps_can)) m_can <- t(m_can)
+sd_can  <- data.frame(sample_data(ps_can))
+dep_can <- rowSums(m_can)
+n_min   <- min(dep_can)                                   # 12,615
+
+rare_long <- dplyr::bind_rows(lapply(rownames(m_can), function(s) {
+  x    <- m_can[s, m_can[s, ] > 0]
+  grid <- unique(round(c(10^seq(2, log10(sum(x)), length.out = 120), n_min, sum(x))))
+  grid <- grid[grid <= sum(x)]
+  data.frame(sample = s, reads = grid,
+             S = as.numeric(vegan::rarefy(matrix(x, nrow = 1), sample = grid)))
+}))
+rare_long$Season <- factor(sd_can[rare_long$sample, "Season"], levels = c("winter", "summer"),
+                           labels = c("Winter", "Summer"))
+
+rare_tab <- data.frame(
+  sample  = rownames(m_can),
+  Season  = sd_can[rownames(m_can), "Season"],
+  Year    = sd_can[rownames(m_can), "Year"],
+  depth   = dep_can,
+  S_obs   = rowSums(m_can > 0),
+  S_at_min_depth = as.numeric(vegan::rarefy(m_can, sample = n_min)),
+  new_OTUs_per_1000_reads_at_min_depth =
+    as.numeric(vegan::rarefy(m_can, sample = n_min + 1000) - vegan::rarefy(m_can, sample = n_min)),
+  row.names = NULL)
+rare_tab$share_of_observed_at_min_depth <- rare_tab$S_at_min_depth / rare_tab$S_obs
+write.csv(rare_tab, file.path(tab_dir, "rarefaction_per_dropping.csv"), row.names = FALSE)
+
+season_cols <- c(Winter = "#0072B2", Summer = "#D55E00")
+p_rare <- ggplot(rare_long, aes(reads, S, group = sample, colour = Season)) +
+  geom_line(linewidth = 0.4, alpha = 0.8) +
+  geom_point(data = dplyr::slice_max(dplyr::group_by(rare_long, sample), reads, n = 1),
+             size = 1.2) +
+  geom_vline(xintercept = n_min, linetype = "dashed") +
+  annotate("text", x = n_min, y = Inf, vjust = 1.5, hjust = 1.05, size = 3.2,
+           label = paste0(format(n_min, big.mark = ","), " reads")) +
+  scale_x_log10(labels = scales::comma) +
+  scale_colour_manual(values = season_cols) +
+  labs(x = "Reads drawn (log scale)", y = "Expected OTUs (q = 0)", colour = NULL,
+       title = "Rarefaction curve per analysed dropping (52; points = full depth)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top")
+
+p_s1 <- patchwork::wrap_plots(p_depth, p_rare, ncol = 1, heights = c(1, 1.1)) +
+  patchwork::plot_annotation(tag_levels = "A")
+save_png(p_s1, "report_library_depth.png", width = 10, height = 10)
 
 cat(sprintf("%d samples, %d dropped (<10,000 reads): %s\n",
             nrow(depth_df), sum(depth_df$status != "kept (>= 10,000 reads)"),
@@ -767,9 +824,17 @@ kable(e1_tab, align = c("l", rep("r", 4)),
 
 Table S-E1a combines two matching runs: the local UNITE reference, then the larger PlutoF live database for the sequences the first run left unplaced, which moved 19 dark OTUs from candidate-novel to an existing named SH. In all, 318 of the 493 dark OTUs (65%) fall within no existing named SH, and a further 13 were removed by quality control before matching. Placeable OTUs link to their SH pages (`https://unite.ut.ee/sh/<code>`). Best-hit similarity is bimodal (Figure S-E1a): a spike near 100% (OTUs withheld a genus only by the conservative `minBoot = 80` threshold) and a tail of divergent lineages.
 
+
+```{r fig-se1a-median}
+#| echo: false
+sh_all <- read.csv("tables/dark_taxa_SH_matching.csv")
+sim_novel <- median(sh_all$similarity_percentage[sh_all$is_dark & sh_all$SH_class == "novel_new_SH"], na.rm = TRUE)
+sim_place <- median(sh_all$similarity_percentage[sh_all$is_dark & sh_all$SH_class == "placeable_existing_SH"], na.rm = TRUE)
+```
+
 ![](figures/E1_SH_similarity_hist.png)
 
-**Figure S-E1a**: Best-hit similarity to the nearest UNITE Species Hypothesis, dark (no confident genus, red) versus named (grey) OTUs.
+**Figure S-E1a**: Best-hit similarity to the nearest UNITE Species Hypothesis, dark (no confident genus, red) versus named (grey) OTUs. Dark OTUs placed in an existing named SH sit at a median `r sprintf("%.1f", sim_place)`% identity, dark OTUs forming a candidate new SH at a median `r sprintf("%.1f", sim_novel)`%, well beyond the divergence expected of PCR or sequencing error.
 
 :::: {.content-visible when-profile="docs"}
 ![](figures/E1_dark_taxa_novel_vs_placeable.png)
@@ -1406,12 +1471,18 @@ Per-sample Hill numbers are size-standardised to a common depth of 12,615 reads 
 
 Incidence (presence in a dropping) depends on read depth, and summer libraries are about 2.6 times deeper than winter ones (median 551,236 vs 209,602 reads). The pooled comparison is therefore made with depth held equal: every sample is rarefied to the canonical minimum of 12,615 reads before the incidence matrices are built, both Seasons are compared at one common sample coverage (0.65), and the whole procedure is repeated over 50 independent rarefaction draws. Table S8 reports the median over draws of each estimate and of its bootstrap 95% CI. Asymptotic (extrapolated) estimates are not used for inference, because with 26 droppings per Season they extrapolate to roughly twice the observed richness.
 
-:::: {.content-visible when-profile="docs"}
+```{r fig-s7-ratios}
+#| echo: false
+cs7 <- read.csv("tables/H2_iNEXT3D_TD_coverage_standardised.csv")
+raw_ratio <- sapply(0:2, function(q) cs7$qTD[cs7$Assemblage == "summer" & cs7$Order.q == q] /
+                                     cs7$qTD[cs7$Assemblage == "winter" & cs7$Order.q == q])
+```
+
+![](figures/H2_iNEXT_TD_by_Season.png)
+
 ![](figures/H2_iNEXT_TD_by_Season_rarefied.png)
 
-**Figure S7**: iNEXT3D coverage-based rarefaction/extrapolation of taxonomic Hill numbers (q = 0, 1, 2), samples pooled within each Season (incidence data, nboot = 200), after rarefying every sample to 12,615 reads. The curves are drawn for the one rarefaction draw whose summer/winter ratio at q = 0 is closest to the median over 50 draws. Summer exceeds winter at every q.
-
-::::
+**Figure S7**: iNEXT3D rarefaction/extrapolation curves of taxonomic Hill numbers (q = 0, 1, 2), droppings pooled within each season (incidence data, droppings as sampling units; solid = interpolated, dashed = extrapolated). **Upper:** raw incidence at full sequencing depth. **Lower:** after rarefying every dropping to 12,615 reads, drawn for the one rarefaction draw whose summer/winter ratio at q = 0 is closest to the median over 50 draws (nboot = 200). Summer exceeds winter at every q in both. The seasonal gap is larger without rarefying (coverage-standardised summer/winter ratios `r sprintf("%.2f", raw_ratio[1])`, `r sprintf("%.2f", raw_ratio[2])` and `r sprintf("%.2f", raw_ratio[3])`; `tables/H2_iNEXT3D_TD_coverage_standardised.csv`) than with it (Table S8), so equalising depth narrows the summer advantage rather than creating it. Per-dropping curves are in Figure S1B.
 
 ```{r tab-inext}
 #| echo: false
@@ -1438,8 +1509,6 @@ The summer/winter ratios of Table S8 are main-text **Fig. 5A** (Section 9.4), wi
 
 :::: {.content-visible when-profile="docs"}
 **Raw-count and asymptotic versions (superseded as the primary result).** Without rarefying first, the same coverage-standardised comparison gives summer/winter ratios of 1.73, 1.96 and 2.28 (`tables/H2_iNEXT3D_TD_coverage_standardised.csv`), i.e. about a fifth of the raw summer advantage is the depth difference. The asymptotic estimates below were the Table S8 of earlier drafts; they carry the same depth confound and extrapolate to about twice the observed richness (summer 1,708 vs 864 observed; winter 1,046 vs 436), which is the regime in which asymptotic richness is least reliable.
-
-![](figures/H2_iNEXT_TD_by_Season.png)
 
 ```{r tab-inext-asy}
 #| echo: false
