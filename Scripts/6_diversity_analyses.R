@@ -191,6 +191,9 @@ out_TD <- iNEXT3D(data=inc_by_season_TD, diversity="TD", q=c(0,1,2),
 # Relabel Seasons for plotting
 labs_map  <- c(winter="Winter", summer="Summer")
 lvl_order <- c("Winter","Summer")
+# Season colours match the main-text grammar (orange = summer, blue = winter);
+# ggiNEXT3D's default palette would otherwise colour winter orange.
+season_cols <- c(Winter = "#0072B2", Summer = "#D55E00")
 
 .relabel <- function(df){
   if (!("Assemblage" %in% names(df))) return(df)
@@ -206,7 +209,8 @@ write.csv(as.data.frame(out_TD$TDAsyEst), file.path(out_dir, "H2_iNEXT3D_TD_asym
           row.names=FALSE)
 
 p_TD_1 <- ggiNEXT3D(out_TD, type=1, facet.var="Order.q") +
-  labs(x="Sampling units") +
+  scale_colour_manual(values=season_cols) + scale_fill_manual(values=season_cols) +
+  labs(x="Sampling units (droppings)") +
   theme_minimal(base_size=14) +
   theme(plot.title=element_blank(), legend.title=element_blank())
 
@@ -349,6 +353,7 @@ out_rep <- iNEXT3D(data = rar_draws[[k_rep]], diversity = "TD", q = c(0, 1, 2),
 if (!is.null(out_rep$TDiNextEst))
   out_rep$TDiNextEst <- lapply(out_rep$TDiNextEst, function(d) .relabel(as.data.frame(d)))
 p_TD_rar <- ggiNEXT3D(out_rep, type = 1, facet.var = "Order.q") +
+  scale_colour_manual(values = season_cols) + scale_fill_manual(values = season_cols) +
   labs(x = "Sampling units (droppings)") + theme_minimal(base_size = 14) +
   theme(plot.title = element_blank(), legend.title = element_blank())
 save_png(p_TD_rar, "H2_iNEXT_TD_by_Season_rarefied.png", width = 10, height = 6, dpi = 800)
