@@ -228,7 +228,7 @@ cat(sprintf("Random levels: %d biological samples, %d PCR replicates (bird level
 # (0.53) -- unlike the CLR models, the occurrence chains disagree on the common,
 # strongly seasonal OTUs. Every refit gave the same conclusions (per-OTU Season
 # Beta r >= 0.99 with the cached fit, same guild directions), so the cached fit
-# is kept and appendix Section 9.1 reports probit magnitudes as approximate.
+# is kept and appendix Section 8.1 reports probit magnitudes as approximate.
 rL_sample <- HmscRandomLevel(units = levels(studyDesign$sample))
 rL_pcr    <- HmscRandomLevel(units = levels(studyDesign$pcr))
 ranLevels <- list(sample = rL_sample, pcr = rL_pcr)

@@ -778,7 +778,7 @@ dev.off()
 # SECTION 3b -- H2-MECHANISM: SECOND MODEL, FAMILY CHOICE, SENSITIVITY,
 # ROBUSTNESS, STAGING
 # The H2 mechanism is reported as two complementary Gamma(log) models,
-# documented side by side in appendix Section 7.1:
+# documented side by side in appendix Section 6.1:
 #   (1) b_h2        : Season-adjusted, Year fixed -- primary (fitted above)
 #   (2) b_h2_noyear : Season only (Year dropped)  -- less-conservative variant
 # plus a small family-choice table recording why Gamma replaced the Gaussian
@@ -1000,7 +1000,7 @@ p_slope <- ggplot(slope_df, aes(slope, fill=model, colour=model)) +
   theme_bw(base_size=12)
 save_png(p_slope, "H2_mechanism_slope_posterior.png", width=7.5, height=5, dpi=800)
 
-# ---- Stage H2-mechanism outputs for the Quarto appendix (Section 7.1) --------
+# ---- Stage H2-mechanism outputs for the Quarto appendix (Section 6.1) --------
 # Same convention as 9_dark_taxa_SH_matching.R Section 7: the appendix reads
 # committed copies from Supplementary/figures|tables via relative paths.
 supp_fig <- file.path(SUPP_DIR, "figures")
@@ -1453,7 +1453,7 @@ p_spec <- ggplot(spec_plot, aes(guild_group, hhi, colour=guild_group)) +
   theme_bw(base_size=12)
 save_png(p_spec, "H3_specificity_contrast.png", width=9, height=5.5, dpi=800)
 
-# ---- Stage H3 outputs for the Quarto appendix (Section 7.2) -----------------
+# ---- Stage H3 outputs for the Quarto appendix (Section 6.2) -----------------
 invisible(file.copy(file.path(plot_dir, c("H3_perOTU_plant_coef.png",
                                           "H3_specificity_contrast.png")),
                     supp_fig, overwrite=TRUE))

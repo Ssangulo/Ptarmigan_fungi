@@ -64,7 +64,7 @@ start unless `Supplementary/`, `Scripts/` and `model_development/` are committed
   section, the appendix section and the role (`shown`, `input` = read only by a build
   chunk, `unused`, `deliverable`). A non-empty `exception` marks a documented
   reproducibility exception (reported as EXCEPTION rather than FAIL when the file
-  is not regenerated). Section 6's rows carry one; see below.
+  is not regenerated). Section 5a's rows carry one; see below.
 - **`claims.csv`**: one row per quoted number. `expr` is R evaluated with the table
   bound to `d` (`tab("tables/x.csv")` reads a second one); `digits` and `quoted` are
   the rounding and the number as printed; `snippet` is a verbatim piece of the
@@ -86,9 +86,9 @@ Edit `STUBS` in `make_stubs.py`, not the chunks themselves.
 
 ## Known, documented exceptions
 
-- **Section 6 (H1 GLLVM)** reproduces from the saved 2026-07-02 fits and the
+- **Section 5a (H1 GLLVM)** reproduces from the saved 2026-07-02 fits and the
   pre-depth-fix backup object, not from the canonical data. The check confirms that
-  script 7 regenerates every Section 6 table from those fits exactly; it does not
+  script 7 regenerates every Section 5a table from those fits exactly; it does not
   refit them.
 - **`hmsc_v1_chain_disagreement.csv`** is read from the saved diagnostics of the
   superseded 2026-07-20 HMSC fit (historical record).

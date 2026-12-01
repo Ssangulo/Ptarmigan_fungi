@@ -5,7 +5,7 @@ Published version: <https://ssangulo.github.io/Ptarmigan_fungi/>
 | File / folder | What it is |
 |---|---|
 | `Supplementary_Appendix.qmd` | The appendix source. Every table and figure in it reads a committed file from `figures/` or `tables/`, using relative paths. |
-| `figures/main/` | **Main-text Figures 2–5** (Figure 1, the introductory map and design schematic, is not built here), saved as PNG and JPG at 600 dpi plus a vector PDF. Their build code is the `fig<N>-build` chunk in appendix Section 10. There is no separate script for them. |
+| `figures/main/` | **Main-text Figures 2–5** (Figure 1, the introductory map and design schematic, is not built here), saved as PNG and JPG at 600 dpi plus a vector PDF. Their build code is the `fig<N>-build` chunk in appendix Section 9. There is no separate script for them. |
 | `figures/` | Supplementary figures (PNG). Each is written ("staged") here by the numbered script that produces it. |
 | `tables/` | Result tables (CSV) shown or cited in the appendix, staged the same way. [`repro/manifest.csv`](../repro/manifest.csv) names the producer of every file in `figures/` and `tables/`. |
 | `build_main_figure.R` | Runs one build chunk of the `.qmd` by its label, e.g. `fig2-build`. |
