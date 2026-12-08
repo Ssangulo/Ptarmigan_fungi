@@ -1645,7 +1645,7 @@ Summer's dominance is driven by three strongly season-skewed OTUs: **OTU1 (*Thel
 #          tables/H2_season_effect_family_sensitivity.csv
 #          tables/H2_season_effect_per_sample.csv
 # Run    : (from the repository root) S6_STOP_AFTER=H2 conda run -n r_env Rscript Scripts/6_diversity_analyses.R
-#          ~5 min (S6_STOP_AFTER=H2 stops after Section 2; the full script incl. Part B takes ~45 min)
+#          ~5 min (S6_STOP_AFTER=H2 stops after Section 2; full-script time not re-measured since Part B was removed 2026-12-08)
 # Checked: repro/logs/2026-10-02_1250_cached/summary.md
 ```
 

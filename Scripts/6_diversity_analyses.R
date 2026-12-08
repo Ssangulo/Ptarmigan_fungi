@@ -8,10 +8,10 @@
 #   frequentist (mixed model, Season + (1|Year) + (1|indivID)); diet-richness
 #   mechanism tested on the plant-matched subset, Bayesian (brms).
 #
-# PART B -- Phylogenetic diversity & community structure (supplementary; not
-#   part of the core H2 preregistration -- kept for completeness/possible
-#   later use): ML tree construction, iNEXT3D meanPD, NRI/NTI, beta-NTI, and
-#   UniFrac PERMANOVA.
+# PART B (phylogenetic diversity & community structure: ML tree, iNEXT3D
+#   meanPD, NRI/NTI, beta-NTI, UniFrac PERMANOVA) was REMOVED 2026-12-08: no
+#   appendix table, figure or quoted number used it. Last version with it:
+#   git show aa30910:Scripts/6_diversity_analyses.R
 #
 # Requires objects from 4_data_prep.R (eco_analysis.RData):
 #   alldat, alldat.rfy, alldat_full  (each: list nopool/pool/pspool)
@@ -26,19 +26,22 @@
 # root study with a forest/subparamo/paramo habitat gradient across 3 sites.
 # This study has no habitat/site gradient; the design is Season (winter/
 # summer) x Year (2022-2024) x indivID (repeated individuals) -- see H1/H2 in
-# project notes. Reference `habitat`/`site` groupings are mapped onto
-# Season/Year in Part B below, same mapping used in scripts 5 and 8.
+# project notes. Reference `habitat`/`site` groupings were mapped onto
+# Season/Year in the removed Part B, same mapping used in scripts 5 and 8.
 # =============================================================================
 
 library(phyloseq)
+# DECIPHER was only needed by the removed Part B. It is still attached because it
+# brings Biostrings/IRanges/S4Vectors, whose S4 generics mask ~40 base/stats
+# functions Part A calls (median, sd, paste, merge, ...): dropping it would change
+# the environment the committed results were produced in. Remove it only together
+# with a re-run showing identical outputs. (phangorn, picante and ape were dropped
+# 2026-12-08: checked to change no function resolution in Part A.)
 library(DECIPHER)
-library(phangorn)
 library(iNEXT.3D)
 library(lme4)
 library(lmerTest)
-library(picante)
 library(vegan)
-library(ape)
 library(dplyr)
 library(tidyr)
 library(tibble)
@@ -1472,263 +1475,3 @@ invisible(file.copy(file.path(out_dir, c("H3_specificity_index.csv",
 cat("Staged H3 figures/tables into Supplementary/figures|tables\n")
 
 if (Sys.getenv("S6_STOP_AFTER") == "H3") quit(save = "no", status = 0)
-
-# #############################################################################
-# PART B -- PHYLOGENETIC DIVERSITY & COMMUNITY STRUCTURE (supplementary)
-# May not be used in the final analysis; kept for completeness. Adapted only
-# to current object names/paths and the Season/Year design -- internal logic
-# preserved from the reference script.
-# #############################################################################
-
-# =============================================================================
-# SECTION 4 -- PHYLOGENETIC TREE CONSTRUCTION
-# Build a maximum-likelihood ITS phylogeny from the full-complexity, no-rg2
-# object (alldat_full$nopool -- widest taxon universe available). Already run
-# once (see tree.rds); re-runs only if the cached tree is missing.
-# =============================================================================
-
-tree_path <- "tree.rds"
-
-if (!file.exists(tree_path)) {
-  ps <- alldat_full$nopool
-
-  # ---- Align sequences --------------------------------------------------------
-  align <- AlignSeqs(DNAStringSet(refseq(ps)), anchor=NA)
-
-  # ---- Build NJ starting tree, then optimise GTR + Gamma + Invariant sites ---
-  phang_align <- phyDat(as(align, "matrix"), type="DNA")
-  dm     <- dist.ml(phang_align)
-  treeNJ <- NJ(dm)
-  fit    <- pml(treeNJ, data=phang_align)
-  fitGTR <- update(fit, k=4, inv=0.2)
-  fit    <- optim.pml(fitGTR, model="GTR", optInv=TRUE, optGamma=TRUE,
-                      optNni=FALSE, optBf=TRUE, optQ=TRUE, optEdge=TRUE,
-                      optRooted=FALSE, rearrangement="stochastic",
-                      control=pml.control(trace=0))
-
-  tree_data <- merge_phyloseq(ps, fit$tree)
-  saveRDS(tree_data, tree_path)
-} else {
-  cat("Loading precomputed ML tree from", tree_path, "\n")
-  tree_data <- readRDS(tree_path)
-}
-
-# =============================================================================
-# SECTION 5 -- iNEXT3D: PHYLOGENETIC DIVERSITY (meanPD)
-# =============================================================================
-
-ps <- tree_data    # phyloseq object with phylogenetic tree (full-complexity)
-
-sd <- as.data.frame(sample_data(ps))
-sd$Season <- factor(sd$Season, levels=c("winter","summer"))
-sample_data(ps)$Season <- sd$Season
-
-print(table(sample_data(ps)$Season, useNA="ifany"))
-
-OTU <- as(otu_table(ps), "matrix");  if (taxa_are_rows(ps)) OTU <- t(OTU)
-sd  <- as.data.frame(sample_data(ps))
-
-inc_by_season_PD <- lapply(split(seq_len(nrow(OTU)), sd$Season), function(i){
-  M  <- t(OTU[i,, drop=FALSE]);  M[] <- as.integer(M > 0)
-  M[rowSums(M) > 0,, drop=FALSE]
-})
-inc_by_season_PD <- inc_by_season_PD[vapply(inc_by_season_PD, function(M) nrow(M)>0 & ncol(M)>0, TRUE)]
-
-# Prepare tree: prune, deduplicate labels, root
-tr    <- phy_tree(ps)
-keep  <- intersect(tr$tip.label, unique(unlist(lapply(inc_by_season_PD, rownames))))
-stopifnot(length(keep) >= 2)
-tr2   <- keep.tip(tr, keep)
-if (any(duplicated(tr2$tip.label))) tr2 <- drop.tip(tr2, which(duplicated(tr2$tip.label)))
-tr2$node.label <- NULL
-if (!is.rooted(tr2)) tr2 <- midpoint(tr2)
-
-tipset          <- tr2$tip.label
-inc_by_season_PD <- lapply(inc_by_season_PD, function(M) M[rownames(M) %in% tipset,, drop=FALSE])
-inc_by_season_PD <- inc_by_season_PD[vapply(inc_by_season_PD, function(M) nrow(M)>0 & ncol(M)>0, TRUE)]
-
-set.seed(1)
-out_PD <- iNEXT3D(data=inc_by_season_PD, diversity="PD", q=c(0,1,2),
-                  datatype="incidence_raw", nboot=500,
-                  PDtree=tr2, PDtype="meanPD")
-
-write.csv(as.data.frame(out_PD$PDAsyEst), file.path(out_dir, "PhyloSupp_iNEXT3D_PD_asymptotic.csv"),
-          row.names=FALSE)
-
-# =============================================================================
-# SECTION 6 -- COMMUNITY PHYLOGENETIC STRUCTURE: NRI / NTI
-# Standardised effect sizes for MPD (NRI) and MNTD (NTI) via tip shuffling.
-# Canonical object per 4_data_prep.R design: alldat (non-rarefied, PCR-
-# collapsed) for NRI/NTI.
-# =============================================================================
-
-ps <- alldat$nopool
-
-# Attach pruned tree from tree_data (built in Section 4)
-tr_full   <- phy_tree(tree_data)
-tx_ps     <- taxa_names(ps)
-tr_pruned <- keep.tip(tr_full, intersect(tx_ps, tr_full$tip.label))
-if (!is.rooted(tr_pruned)) tr_pruned <- midpoint(tr_pruned)
-ps <- prune_taxa(taxa_names(ps) %in% tr_pruned$tip.label, ps)
-phy_tree(ps) <- tr_pruned
-
-# Samples x taxa matrix aligned to tree
-tr2  <- phy_tree(ps)
-comm <- as(otu_table(ps), "matrix");  if (taxa_are_rows(ps)) comm <- t(comm)
-keep_taxa <- intersect(colnames(comm), tr2$tip.label)
-comm <- comm[, keep_taxa, drop=FALSE];  tr2 <- ape::keep.tip(tr2, keep_taxa)
-
-# Drop ultra-rare taxa to stabilise null distributions
-keep_taxa2 <- colSums(comm) >= 200
-comm <- comm[, keep_taxa2, drop=FALSE];  tr2 <- ape::keep.tip(tr2, colnames(comm))
-
-md <- as(sample_data(ps), "data.frame") %>%
-  mutate(Season=factor(Season, levels=c("winter","summer")), Year=factor(Year))
-
-dist_phy <- cophenetic(tr2)
-
-set.seed(1)
-mpd_aw  <- ses.mpd (comm, dist_phy, null.model="taxa.labels", runs=999, abundance.weighted=TRUE)
-mntd_aw <- ses.mntd(comm, dist_phy, null.model="taxa.labels", runs=999, abundance.weighted=TRUE)
-comm_pa <- 1 * (comm > 0)
-mpd_pa  <- ses.mpd (comm_pa, dist_phy, null.model="taxa.labels", runs=999, abundance.weighted=FALSE)
-mntd_pa <- ses.mntd(comm_pa, dist_phy, null.model="taxa.labels", runs=999, abundance.weighted=FALSE)
-
-# Compile results
-md <- as.data.frame(md)[rownames(comm),, drop=FALSE]
-out <- data.frame(
-  sample  = rownames(comm),
-  NRI_aw  = -mpd_aw$mpd.obs.z,  NTI_aw  = -mntd_aw$mntd.obs.z,
-  NRI_pa  = -mpd_pa$mpd.obs.z,  NTI_pa  = -mntd_pa$mntd.obs.z,
-  stringsAsFactors=FALSE
-)
-rownames(out) <- out$sample
-out <- cbind(out, md[rownames(out), c("Season","Year"), drop=FALSE])
-out <- out[complete.cases(out[, c("NRI_aw","NTI_aw","NRI_pa","NTI_pa")]),]
-out$Season <- droplevels(factor(out$Season))
-out$Year   <- droplevels(factor(out$Year))
-
-print(table(out$Season, useNA="ifany"))
-
-# Season-level summaries
-sum_season <- out %>% group_by(Season) %>%
-  summarize(n=n(),
-            NRI_aw_med=median(NRI_aw,na.rm=TRUE), NRI_aw_IQR=IQR(NRI_aw,na.rm=TRUE),
-            NTI_aw_med=median(NTI_aw,na.rm=TRUE), NTI_aw_IQR=IQR(NTI_aw,na.rm=TRUE),
-            NRI_pa_med=median(NRI_pa,na.rm=TRUE),  NRI_pa_IQR=IQR(NRI_pa,na.rm=TRUE),
-            NTI_pa_med=median(NTI_pa,na.rm=TRUE),  NTI_pa_IQR=IQR(NTI_pa,na.rm=TRUE),
-            .groups="drop")
-print(sum_season)
-write.csv(sum_season, file.path(out_dir, "PhyloSupp_NRI_NTI_season_summary.csv"), row.names=FALSE)
-
-# Linear models: abundance-weighted NRI and NTI
-m_NRI_aw <- lm(NRI_aw ~ Season + Year, data=out)
-m_NTI_aw <- lm(NTI_aw ~ Season + Year, data=out)
-anova(m_NRI_aw);  anova(m_NTI_aw)
-
-# Residual diagnostics
-png(file.path(plot_dir, "PhyloSupp_NTI_aw_residuals.png"), width=1800, height=1600, res=200)
-par(mfrow=c(2,2), mar=c(4,4,2,1));  plot(m_NTI_aw);  par(mfrow=c(1,1))
-dev.off()
-
-# =============================================================================
-# SECTION 7 -- BETA-NTI (pairwise phylogenetic turnover)
-# =============================================================================
-
-stopifnot(all(rownames(comm) %in% rownames(md)))
-
-compute_betaNTI <- function(comm_mat, tree, abundance_weighted=TRUE, nperm=999, seed=1) {
-  set.seed(seed)
-  Dphy <- cophenetic(tree)
-  beta_mntd_obs  <- comdistnt(comm_mat, Dphy, abundance.weighted=abundance_weighted)
-  null_fun <- function(i) {
-    tr_null <- tipShuffle(tree)
-    comdistnt(comm_mat, cophenetic(tr_null), abundance.weighted=abundance_weighted)
-  }
-  null_list <- lapply(seq_len(nperm), null_fun)
-  mu  <- Reduce(`+`, null_list) / nperm
-  mu2 <- Reduce(`+`, lapply(null_list, function(m) m*m)) / nperm
-  sdv <- sqrt(pmax(0, mu2 - mu*mu))
-  (beta_mntd_obs - mu) / sdv
-}
-
-betaNTI_aw <- compute_betaNTI(comm,    tr2, abundance_weighted=TRUE,  nperm=999, seed=1)
-betaNTI_pa <- compute_betaNTI(comm_pa, tr2, abundance_weighted=FALSE, nperm=999, seed=1)
-
-# Tidy long format
-# comdistnt() returns a "dist" object, not a plain matrix -- row()/col()/
-# upper.tri() below require a matrix, so coerce first (as.matrix.dist keeps
-# the Labels as dimnames). md_df's native `sample` column already equals its
-# rownames (unlike the reference study), so join on it directly instead of
-# rownames_to_column("sample"), which would collide with the existing column.
-to_long <- function(mat, md_df) {
-  mat <- as.matrix(mat)
-  nms <- rownames(mat)
-  utx <- upper.tri(mat)
-  tibble(
-    sample_i = nms[row(mat)[utx]],
-    sample_j = nms[col(mat)[utx]],
-    betaNTI  = mat[utx]
-  ) %>%
-    left_join(md_df %>% select(sample, Season, Year),
-              by=c("sample_i"="sample")) %>%
-    left_join(md_df %>% select(sample, Season, Year),
-              by=c("sample_j"="sample"), suffix=c("_i","_j")) %>%
-    mutate(
-      same_Season = Season_i == Season_j,
-      same_Year   = Year_i == Year_j,
-      season_pair = paste(pmin(as.character(Season_i), as.character(Season_j)),
-                          pmax(as.character(Season_i), as.character(Season_j)), sep="-")
-    )
-}
-
-betaNTI_aw_long <- to_long(betaNTI_aw, md)
-
-sum_beta <- betaNTI_aw_long %>%
-  mutate(group=ifelse(same_Season,"within","between")) %>%
-  group_by(group) %>%
-  summarize(n_pairs=n(), median=median(betaNTI,na.rm=TRUE), IQR=IQR(betaNTI,na.rm=TRUE),
-            prop_gt2=mean(betaNTI>2,na.rm=TRUE), prop_lt2=mean(betaNTI<(-2),na.rm=TRUE),
-            prop_abs_lt2=mean(abs(betaNTI)<2,na.rm=TRUE), .groups="drop")
-print(sum_beta)
-write.csv(sum_beta, file.path(out_dir, "PhyloSupp_betaNTI_summary.csv"), row.names=FALSE)
-
-# =============================================================================
-# SECTION 8 -- UNIFRAC PERMANOVA ON PHYLOGENETIC BETA-DIVERSITY
-# Canonical object per 4_data_prep.R design: alldat.rfy (rarefied) for
-# UniFrac -- rebuilt here with the tree attached rather than reusing
-# ps/tr2 from Sections 6-7 (those are deliberately on the non-rarefied
-# `alldat` object).
-# =============================================================================
-
-ps_rfy <- alldat.rfy$nopool
-tr_full_rfy   <- phy_tree(tree_data)
-tr_pruned_rfy <- keep.tip(tr_full_rfy, intersect(taxa_names(ps_rfy), tr_full_rfy$tip.label))
-if (!is.rooted(tr_pruned_rfy)) tr_pruned_rfy <- midpoint(tr_pruned_rfy)
-
-ps_u <- prune_taxa(taxa_names(ps_rfy) %in% tr_pruned_rfy$tip.label, ps_rfy)
-tr_pruned_rfy <- keep.tip(tr_pruned_rfy, taxa_names(ps_u))
-phy_tree(ps_u) <- tr_pruned_rfy
-stopifnot(!is.null(phy_tree(ps_u))); stopifnot(is.rooted(phy_tree(ps_u)))
-
-UFw  <- UniFrac(ps_u, weighted=TRUE,  normalized=TRUE, parallel=FALSE, fast=TRUE)
-UFuw <- UniFrac(ps_u, weighted=FALSE, normalized=TRUE, parallel=FALSE, fast=TRUE)
-md_u <- as(sample_data(ps_u), "data.frame")
-md_u$Season <- factor(md_u$Season, levels=c("winter","summer"))
-md_u$Year   <- factor(md_u$Year)
-
-set.seed(1)
-per_w  <- adonis2(as.dist(UFw)  ~ Season * Year, by="terms", data=md_u, permutations=9999)
-per_uw <- adonis2(as.dist(UFuw) ~ Season * Year, by="terms", data=md_u, permutations=9999)
-
-bd_w_season  <- betadisper(as.dist(UFw),  md_u$Season);  bdw_season_a  <- anova(bd_w_season)
-bd_uw_season <- betadisper(as.dist(UFuw), md_u$Season);  bduw_season_a <- anova(bd_uw_season)
-bd_w_year    <- betadisper(as.dist(UFw),  md_u$Year);    bdw_year_a    <- anova(bd_w_year)
-bd_uw_year   <- betadisper(as.dist(UFuw), md_u$Year);    bduw_year_a   <- anova(bd_uw_year)
-
-per_w;  per_uw
-bdw_season_a;  bduw_season_a
-bdw_year_a;   bduw_year_a
-
-write.csv(as.data.frame(per_w),  file.path(out_dir, "PhyloSupp_UniFrac_weighted_permanova.csv"))
-write.csv(as.data.frame(per_uw), file.path(out_dir, "PhyloSupp_UniFrac_unweighted_permanova.csv"))

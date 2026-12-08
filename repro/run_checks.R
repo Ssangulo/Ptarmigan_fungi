@@ -37,7 +37,7 @@ tbl <- function(d) {
 env <- readLines(file.path(log, "env.txt"), warn = FALSE)
 ok_out  <- c("identical", "same_values", "same_pixels", "same_content", "within_tol", "NO_CANONICAL")
 # The verdict rests on the appendix set. Script outputs the appendix never shows
-# (e.g. script 6 Part B's PhyloSupp_* tables) are compared with the canonical
+# (e.g. the PhyloSupp_* tables of script 6 Part B, removed 2026-12-08) are compared with the canonical
 # models/ copies for information only: those copies can be legitimately stale.
 bad_out  <- cmp[!cmp$status %in% ok_out & cmp$set != "sandbox_vs_canonical", ]
 info_out <- cmp[!cmp$status %in% ok_out & cmp$set == "sandbox_vs_canonical", ]

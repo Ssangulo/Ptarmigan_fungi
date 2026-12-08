@@ -61,7 +61,7 @@ STUBS = [
          inputs=["eco_analysis.RData: alldat$nopool (52 samples) and alldat_full$nopool",
                  "size-standardised Hill numbers: verbatim copy of Supplementary/hill_size_helper.R"],
          run="S6_STOP_AFTER=H2 conda run -n r_env Rscript Scripts/6_diversity_analyses.R",
-         runtime="~5 min (S6_STOP_AFTER=H2 stops after Section 2; the full script incl. Part B takes ~45 min)",
+         runtime="~5 min (S6_STOP_AFTER=H2 stops after Section 2; full-script time not re-measured since Part B was removed 2026-12-08)",
          anchor="```{r sec5-build}", section_filter=r"^5(?!a)"),
     dict(id="sec6", source="Scripts/7_gllvm.R",
          summary="Source: Scripts/7_gllvm.R (Sections 1-7) -- inputs, outputs, how to re-run",
