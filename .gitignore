@@ -6,3 +6,5 @@ Supplementary/*.html
 TODO_before_submission.md
 Supplementary/index.qmd
 Supplementary/index_files/
+# Claude's private notes: symlinks into ~/Ptarmigan/claude_notes (never shipped)
+CLAUDE.md
