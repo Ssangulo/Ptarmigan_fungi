@@ -28,7 +28,7 @@ is in appendix Section 9; the Figure 1 map is built by [`Scripts/fig1_site_map.R
 
 | | Figure | Appendix |
 |---|---|---|
-| <a href="Supplementary/figures/main/Fig1_study_site.png"><img src="Supplementary/figures/main/Fig1_study_site.png" width="240"></a> | **Figure 1.** Study site and seasonal diet (A: sampling map, built by [`fig1_site_map.R`](Scripts/fig1_site_map.R); B: schematic) | — |
+| <a href="Supplementary/figures/main/Fig1_study_site.png"><img src="Supplementary/figures/main/Fig1_study_site.png" width="240"></a> | **Figure 1.** Study site and seasonal diet (A: sampling map, built by [`fig1_site_map.R`](Scripts/fig1_site_map.R); B: schematic) | §9 (unnumbered, first) |
 | <a href="Supplementary/figures/main/Fig2_composition_function.png"><img src="Supplementary/figures/main/Fig2_composition_function.png" width="240"></a> | **Figure 2.** Composition and function of the dung mycobiome | §9.1 |
 | <a href="Supplementary/figures/main/Fig3_hmsc_season_niche.png"><img src="Supplementary/figures/main/Fig3_hmsc_season_niche.png" width="240"></a> | **Figure 3.** Seasonal niche across OTUs, lineages and guilds (HMSC) | §9.2 |
 | <a href="Supplementary/figures/main/Fig4_dark_taxa_SH.png"><img src="Supplementary/figures/main/Fig4_dark_taxa_SH.png" width="240"></a> | **Figure 4.** Dark, largely novel lineages dominate winter dung (E1) | §9.3 |

@@ -3620,10 +3620,20 @@ conda run -n r_env Rscript build_main_figure.R fig2-build
 -   Each figure carries a one-line **provenance cross-reference** naming the thematic sections its inputs come from.
 -   The thematic sections keep their own supplementary version of a plot only where it is genuinely different (a different object, more ranks, unfiltered); where it would be the same object, they cross-reference here instead.
 
-**Numbering.** Main-text Figure 1 (study-area map and design schematic, in the Introduction) is not built here, so this section starts at Figure 2: subsections 10.1–10.4 hold Figures 2–5. References in this appendix to a "former" or "previous" figure number use the numbering before 2026-11-23.
+**Numbering.** Main-text Figure 1 (study-site map and seasonal diet schematic) is shown first but is not built here: its map (panel A) comes from `Scripts/fig1_site_map.R` and panel B is a drawn schematic, so it has no build chunk and no subsection number. Subsections 9.1–9.4 hold Figures 2–5. References in this appendix to a "former" or "previous" figure number use the numbering before 2026-11-23.
 
 **File-naming rule.** Supplementary figure files begin with `S`; main-text figure files are `Fig<N>_<slug>` and live in `figures/main/`. (One legacy exception is pending: `figures/Fig1_guild_season.png` is the *supplementary* Figure S-GUILDa of Section 7 and is scheduled for renaming.)
 :::
+
+### Figure 1 — Study site and seasonal diet {.unnumbered}
+
+:::: {.content-visible when-profile="docs"}
+*Provenance: panel A is drawn by `Scripts/fig1_site_map.R` from the droppings' GPS records (52 analysed droppings, canonical `alldat$nopool`); panel B is a drawn schematic. The two are stacked at 174 mm and 600 dpi outside this repository, so the figure has no build chunk. The JPG is embedded here because the photographic map makes the PNG twice as large.*
+::::
+
+![](figures/main/Fig1_study_site.jpg)
+
+**Figure 1**: Study site and seasonal diet of willow ptarmigan. **(A)** Lifjellet, Lierne, central Norway, with the 52 analysed droppings collected in winter (March, n = 26) and summer (June, n = 26) across 2022–2024 in seven sampling plots (P1–P7); the inset locates the site in Fennoscandia relative to the Arctic Circle. Droppings without their own GPS fix are drawn around their plot centroid, so those positions are schematic. Basemap: Topografisk norgeskart © Kartverket (CC BY 4.0); hillshade from Kartverket's 1 m digital terrain model. **(B)** Seasonal diet: in winter, birch buds and twigs above the snow, with the ground layer buried; in summer, leaves and flowers of the ground layer.
 
 ### 9.1 Figure 2 — Composition and function of the dung mycobiome
 
