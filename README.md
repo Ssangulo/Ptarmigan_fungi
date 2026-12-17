@@ -22,12 +22,13 @@ behind each one (in collapsible blocks). Its source is
 
 ## Main-text figures
 
-Click a thumbnail for the full-resolution PNG. Vector PDFs and 600-dpi JPGs sit next to it in
-[`Supplementary/figures/main/`](Supplementary/figures/main/). The code that builds each figure
-is in appendix Section 9.
+Click a thumbnail for the full-resolution PNG. Vector PDFs (Figures 2–5) and 600-dpi JPGs sit next to it in
+[`Supplementary/figures/main/`](Supplementary/figures/main/). The code that builds Figures 2–5
+is in appendix Section 9; the Figure 1 map is built by [`Scripts/fig1_site_map.R`](Scripts/fig1_site_map.R).
 
 | | Figure | Appendix |
 |---|---|---|
+| <a href="Supplementary/figures/main/Fig1_study_site.png"><img src="Supplementary/figures/main/Fig1_study_site.png" width="240"></a> | **Figure 1.** Study site and seasonal diet (A: sampling map, built by [`fig1_site_map.R`](Scripts/fig1_site_map.R); B: schematic) | — |
 | <a href="Supplementary/figures/main/Fig2_composition_function.png"><img src="Supplementary/figures/main/Fig2_composition_function.png" width="240"></a> | **Figure 2.** Composition and function of the dung mycobiome | §9.1 |
 | <a href="Supplementary/figures/main/Fig3_hmsc_season_niche.png"><img src="Supplementary/figures/main/Fig3_hmsc_season_niche.png" width="240"></a> | **Figure 3.** Seasonal niche across OTUs, lineages and guilds (HMSC) | §9.2 |
 | <a href="Supplementary/figures/main/Fig4_dark_taxa_SH.png"><img src="Supplementary/figures/main/Fig4_dark_taxa_SH.png" width="240"></a> | **Figure 4.** Dark, largely novel lineages dominate winter dung (E1) | §9.3 |
@@ -37,9 +38,9 @@ is in appendix Section 9.
 
 | Folder | What it holds |
 |---|---|
-| [`Scripts/`](Scripts/) | The analysis pipeline, numbered in run order (table below). |
+| [`Scripts/`](Scripts/) | The analysis pipeline, numbered in run order, plus the unnumbered Figure 1 map script (table below). |
 | [`Supplementary/`](Supplementary/) | Appendix source (`.qmd`), the figures and tables it shows, and its build and publish helpers. See its [README](Supplementary/README.md). |
-| [`Supplementary/figures/main/`](Supplementary/figures/main/) | Main-text Figures 2–5 (Figure 1, the introductory map and design schematic, is not built here). |
+| [`Supplementary/figures/main/`](Supplementary/figures/main/) | Main-text Figures 1–5. |
 | [`Supplementary/figures/`](Supplementary/figures/), [`Supplementary/tables/`](Supplementary/tables/) | Supplementary figures (PNG) and result tables (CSV). |
 | [`model_development/`](model_development/) | Two model-checking studies that led to the current H2/H3 (brms) and HMSC models. The appendix cites them. |
 | [`repro/`](repro/) | Reproducibility harness: regenerates every appendix table and figure and checks the numbers quoted in the text. See its [README](repro/README.md). |
@@ -58,6 +59,7 @@ is in appendix Section 9.
 | [`8_functional_guilds.R`](Scripts/8_functional_guilds.R) | FUNGuild functional guilds by season (appendix §7) |
 | [`9_setup_sh_matching.sh`](Scripts/9_setup_sh_matching.sh), [`9_dark_taxa_SH_matching.R`](Scripts/9_dark_taxa_SH_matching.R) | UNITE Species Hypothesis matching of dark taxa (E1, appendix §3.4) |
 | [`10_hmsc.R`](Scripts/10_hmsc.R) | HMSC joint species distribution model (appendix §8) |
+| [`fig1_site_map.R`](Scripts/fig1_site_map.R) | Unnumbered, outside the pipeline: Figure 1A study-site map (sampling locations on Kartverket topographic map and hillshade, Fennoscandia inset) |
 
 ## Reproducing the analyses
 
