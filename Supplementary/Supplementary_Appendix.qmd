@@ -2418,10 +2418,6 @@ kable(data.frame(Part = sg$part, Comparison = sg$comparison,
 ```
 ::::
 
-:::: {.content-visible when-profile="docs"}
-**Interpretation.** *\[To be written for the 2026-10 refit — Daniel.\]*
-::::
-
 **Limitation.** Even at n = 30 the diet is dominated by a few plants (*Betula* near-ubiquitous and near-pure in winter 2023–2024, then *Vaccinium* in summer and *Empetrum*), so specificity can be assessed over only four plant species, winter diet variation comes almost entirely from 2022, and the coprophilous group is small (6 OTUs). We therefore report H3 as a directional, exploratory result rather than a decisive test — and, consistent with the forward-directional inference rule, the absence of tight single-plant passenger signatures is **not** evidence that the dung mycobiome is gut-resident. A larger, more diet-even matched sample is the necessary next step.
 
 ```{r sec7-2-source}
@@ -2535,10 +2531,6 @@ kable(data.frame(
   check.names = FALSE),
   caption = "Table S20. GLLVM coprophilous-vs-plant-associated specificity contrast (FUNGuild primary; COPRO_GENERA genus list as sensitivity), the frequentist counterpart of Table S16. Neither grouping supports the predicted 'coprophilous more diffuse' direction. The full per-OTU × plant coefficient table (with Wald z, p and BH-q) is provided as tables/gllvm_H3_perOTU_plant_coef.csv.")
 ```
-
-:::: {.content-visible when-profile="docs"}
-**Interpretation.** *\[To be written for the 2026-10 refit — Daniel.\]*
-::::
 
 ::::
 
@@ -4621,10 +4613,6 @@ print(data.frame(lab[, c("OTU_ID", "taxon", "winter_occ")], winter_pct = round(l
 ![](figures/main/Fig5_richness_evenness_crossover.png)
 
 **Figure 5**: Pooled across droppings, summer is the richer season at every Hill order; within a single dropping, winter is the more diverse one once abundance is weighted. **(A)** Summer/winter ratio of taxonomic Hill diversity at orders q = 0, 1 and 2 (log scale; the dashed line marks equal diversity). *Pooled season*: iNEXT3D estimates from incidence data, every dropping rarefied to 12,615 reads and both seasons standardised to sample coverage 0.65; points give the median ratio over 50 rarefaction draws (Table S8), and bars the 2.5–97.5% range of the ratio formed within each of the 50 draws × 100 bootstrap replicates. *Single dropping*: year-adjusted summer/winter ratio from a gamma GLM (log link) of the size-standardised per-dropping Hill number on Season + Year (n = 52), with its 95% confidence interval (Table S9). **(B)** Read share of each dropping's single most abundant OTU, by season. Boxes show the median and interquartile range, points are individual droppings, white diamonds are season means, and the bracket gives the Wilcoxon rank-sum test (Table S10).[ The former four-panel version of this figure is Figure S8b (Section 5.3b).]{.content-visible when-profile="docs"}
-
-:::: {.content-visible when-profile="docs"}
-[To be written — Daniel]
-::::
 
 ```{r fig5-build}
 #| eval: false
