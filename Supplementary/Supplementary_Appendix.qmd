@@ -898,7 +898,7 @@ section 3.4, no-hits OTUs: sh_matching is designed to cluster sequences with no 
 
 ## Section 4: Community composition — H1 {.page-break-before}
 
-H1 predicts seasonal compositional turnover of the dung mycobiome that is reproducible across years. Ordination and tests use **robust Aitchison distance** on the canonical depth-filtered object (`alldat$nopool`, 52 samples), as implemented in `vegan` 2.7.2, which completes the robust CLR matrix with a rank-3 OptSpace approximation before computing distances; Table S7b repeats the tests on four full-rank distances. Four complementary analyses are reported: an unconstrained PCoA (visualization), a PERMANOVA with beta-dispersion check (Season × Year), a per-year breakdown of the seasonal contrast, and a distance-to-Season-centroid linear model (does within-season heterogeneity itself depend on year?).
+H1 predicts seasonal compositional turnover of the dung mycobiome that is reproducible across years. Ordination and tests use **robust Aitchison distance** on the canonical depth-filtered object (`alldat$nopool`, 52 samples), as implemented in `vegan` 2.7.2, which completes the robust CLR matrix with a rank-3 OptSpace approximation before computing distances; Table S7b repeats the tests on four full-rank distances. Three complementary analyses are reported: an unconstrained PCoA (visualization), a PERMANOVA with beta-dispersion check (Season × Year), and a per-year breakdown of the seasonal contrast.
 
 ### 4.1 Ordination
 
@@ -1580,7 +1580,7 @@ names(dom) <- c("Season", "n", "Mean richness (q0, 12,615 reads)", "Mean top-1 O
                 "Mean Pielou J", "Wilcoxon p (richness)",
                 "Wilcoxon p (top-1 share)", "Wilcoxon p (evenness J)")
 kable(dom, digits = 3,
-      caption = "Table S10. Per-sample richness, top-1-OTU dominance, and Pielou evenness by Season, with Wilcoxon tests (canonical object, 52 samples). Richness is size-standardised to 12,615 reads (the q0 of Figure S8), because summer libraries are about 2.6 times deeper; top-1 share is a proportion and does not depend on depth, and Pielou J agrees with a size-standardised evenness, ln(q1)/ln(q0), at r = 0.995.")
+      caption = "Table S10. Per-sample richness, top-1-OTU dominance, and Pielou evenness by Season, with Wilcoxon tests (canonical object, 52 samples). Richness is size-standardised to 12,615 reads (the q0 of Table S9), because summer libraries are about 2.6 times deeper; top-1 share is a proportion and does not depend on depth, and Pielou J agrees with a size-standardised evenness, ln(q1)/ln(q0), at r = 0.995.")
 ```
 
 :::: {.content-visible when-profile="docs"}
@@ -2481,10 +2481,12 @@ kable(w[order(w$Part, w$Plant), ], row.names = FALSE,
 ::::
 
 :::: {.content-visible when-profile="docs"}
-**Result.** No OTU differs resolvably from the others in how its abundance (given presence) tracks any diet plant: all 184 abundance-part deviations have credible intervals spanning zero, and the spread of OTU deviations is small for every plant (Table S15b). The plant signal lies in occurrence. There, OTUs differ most in their association with *Betula* (SD of OTU deviations 0.91) and *Empetrum nigrum* (0.46), and least with the two *Vaccinium* species (0.25 and 0.13). Ten occurrence associations are resolved (Table S15). Eight involve *Betula*: the coprophilous OTU636 (*Sporormiella*), OTU1225 (*Coniochaeta*) and OTU1305, the plant-associated OTU758 (*Meristemomyces*), OTU483 and OTU554 (*Exobasidium*), and OTU97 are detected less often the more *Betula* dominates the diet, while the dark Dothideomycete OTU1369 is detected more often. Two involve *Empetrum*: OTU45 (*Coleophoma*, plant-associated) and OTU2 (Myriangiales) are detected more often when *Empetrum* is in the diet. [At the community level, a higher share of *V. myrtillus* in the diet goes with fewer OTUs being detected (−0.58 \[−0.89, −0.29\]), and *Empetrum* with more (+0.32 \[0.11, 0.53\]). The preregistered contrast is not supported in either part: the coprophilous group is not more diffuse than the plant-associated group (abundance: median HHI 0.35 vs 0.36, one-sided Wilcoxon p = 0.45, P(coprophilous more diffuse) = 0.48; occurrence: 0.35 vs 0.33, p = 0.72, P = 0.37; Table S16). Fitting the same model with the three plant genera instead of four species gives the same *Betula* and *Empetrum* slopes (r = 0.98–0.996 across OTUs) and the same two *Empetrum* associations.
+**Result.** No OTU differs resolvably from the others in how its abundance (given presence) tracks any diet plant: all 184 abundance-part deviations have credible intervals spanning zero, and the spread of OTU deviations is small for every plant (Table S15b). The plant signal lies in occurrence. There, OTUs differ most in their association with *Betula* (SD of OTU deviations 0.91) and *Empetrum nigrum* (0.46), and least with the two *Vaccinium* species (0.25 and 0.13). Ten occurrence associations are resolved (Table S15). Eight involve *Betula*: the coprophilous OTU636 (*Sporormiella*), OTU1225 (*Coniochaeta*) and OTU1305, the plant-associated OTU758 (*Meristemomyces*), OTU483 and OTU554 (*Exobasidium*), and OTU97 are detected less often the more *Betula* dominates the diet, while the dark Dothideomycete OTU1369 is detected more often. Two involve *Empetrum*: OTU45 (*Coleophoma*, plant-associated) and OTU2 (Myriangiales) are detected more often when *Empetrum* is in the diet. At the community level, a higher share of *V. myrtillus* in the diet goes with fewer OTUs being detected (−0.58 \[−0.89, −0.29\]), and *Empetrum* with more (+0.32 \[0.11, 0.53\]). The preregistered contrast is not supported in either part: the coprophilous group is not more diffuse than the plant-associated group (abundance: median HHI 0.35 vs 0.36, one-sided Wilcoxon p = 0.45, P(coprophilous more diffuse) = 0.48; occurrence: 0.35 vs 0.33, p = 0.72, P = 0.37; Table S16). Fitting the same model with the three plant genera instead of four species gives the same *Betula* and *Empetrum* slopes (r = 0.98–0.996 across OTUs) and the same two *Empetrum* associations.
 ::::
 
-**Result.** All 184 abundance-part deviations have credible intervals spanning zero; the ten resolved associations are all in the occurrence part (Table S15). There, OTUs differ most in their association with *Betula* (SD of OTU deviations 0.91) and *Empetrum nigrum* (0.46), and least with the two *Vaccinium* species (0.25 and 0.13). At the community level, a higher share of *V. myrtillus* in the diet goes with fewer OTUs being detected (−0.58 \[−0.89, −0.29\]) and *Empetrum* with more (+0.32 \[0.11, 0.53\]) (Table S15b). ]{.content-visible when-profile="docs"}The preregistered contrast is null in both parts (abundance: median HHI 0.35 vs 0.36, one-sided Wilcoxon p = 0.45, P(coprophilous more diffuse) = 0.48; occurrence: 0.35 vs 0.33, p = 0.72, P = 0.37; Table S16). Fitting the same model with the three plant genera instead of four species gives the same *Betula* and *Empetrum* slopes (r = 0.98–0.996 across OTUs) and the same two *Empetrum* associations.
+:::: {.content-hidden when-profile="docs"}
+**Result.** All 184 abundance-part deviations have credible intervals spanning zero; the ten resolved associations are all in the occurrence part (Table S15). There, OTUs differ most in their association with *Betula* (SD of OTU deviations 0.91) and *Empetrum nigrum* (0.46), and least with the two *Vaccinium* species (0.25 and 0.13). At the community level, a higher share of *V. myrtillus* in the diet goes with fewer OTUs being detected (−0.58 \[−0.89, −0.29\]) and *Empetrum* with more (+0.32 \[0.11, 0.53\]). The preregistered contrast is null in both parts (abundance: median HHI 0.35 vs 0.36, one-sided Wilcoxon p = 0.45, P(coprophilous more diffuse) = 0.48; occurrence: 0.35 vs 0.33, p = 0.72, P = 0.37; Table S16). Fitting the same model with the three plant genera instead of four species gives the same *Betula* and *Empetrum* slopes (r = 0.98–0.996 across OTUs) and the same two *Empetrum* associations.
+::::
 
 :::: {.content-visible when-profile="docs"}
 ![](figures/H3_specificity_contrast.png)
@@ -2849,7 +2851,7 @@ This section fits a joint species distribution model (HMSC; `Scripts/10_hmsc.R`)
 
 ### 8.1 Model design and convergence
 
-The models use the one-row-per-PCR-replicate object (`alldat_full$nopool`; 109 replicate rows from 55 biological dung samples), retaining the **226 OTUs present in ≥ 5 replicates** — the same prevalence rule used for the GLLVM/H3 analyses. Fixed effects are **Season** (winter as reference) **+ Year**; the species trait is the five-level functional **guild** class derived from FUNGuild (dung saprotroph, plant-associated, pathotroph, dark/unassigned, other — assigned by the priority rule in `Scripts/10_hmsc.R`, counts below). Three models are fitted:
+The models use the one-row-per-PCR-replicate object (`alldat_full$nopool`; 109 replicate rows from 55 biological dung samples), retaining the **226 OTUs present in ≥ 5 replicates**. Fixed effects are **Season** (winter as reference) **+ Year**; the species trait is the five-level functional **guild** class derived from FUNGuild (dung saprotroph, plant-associated, pathotroph, dark/unassigned, other — assigned by the priority rule in `Scripts/10_hmsc.R`, counts below). Three models are fitted:
 
 - **Headline — CLR abundance, replicates averaged.** Each PCR replicate is CLR-transformed (the compositional normalisation that stands in for a library-size offset), and the two replicates of a dropping are then averaged, giving one row per dropping (55 rows). The random level is the **biological sample** (the dropping), with two latent factors. This model carries the abundance results of this section and all three panels of Figure 3.
 - **Complement — CLR abundance, replicate level.** The same CLR response with both replicates kept as rows (109 rows), and **two random levels**: biological sample (two latent factors) and **PCR replicate** (one latent factor).
@@ -2867,7 +2869,7 @@ kable(data.frame(`Guild group` = gt$Var1, `n OTUs` = gt$Freq, check.names = FALS
       caption = "Table S-HMSCa. Functional-guild composition of the 226 modelled OTUs. FUNGuild returns a compound guild string per OTU; these are resolved to one class by the hierarchical priority rule in `Scripts/10_hmsc.R`, shared verbatim with Section 7. Dark/unassigned and 'other' together dominate the count — the modest coprophilous set (14 OTUs) nonetheless carries the strongest seasonal signal (Sections 8.3–8.4).")
 ```
 
-An **individual-bird** random level was deliberately **not** included. Microsatellite genotyping succeeded for only a handful of repeat birds, so a bird level (with unidentified droppings entered as singletons) would have \~51 units against 55 biological samples — effectively one-to-one with the sample level, confounding the two sets of latent factors. In the three-level version this stopped the CLR community-level parameters from converging and made the variance partition unstable, so the bird level was dropped, leaving sample + PCR (mirroring the GLLVM's `(1 | Sample_ID_field)`).[ Dropping it was not by itself sufficient; see the note below Table S-HMSCb.]{.content-visible when-profile="docs"} Each model was fitted with four chains (1000 samples, thinning 50, 25,000 transient iterations).
+An **individual-bird** random level was deliberately **not** included. Microsatellite genotyping succeeded for only a handful of repeat birds, so a bird level (with unidentified droppings entered as singletons) would have \~51 units against 55 biological samples — effectively one-to-one with the sample level, confounding the two sets of latent factors. In the three-level version this stopped the CLR community-level parameters from converging and made the variance partition unstable, so the bird level was dropped, leaving sample + PCR.[ Dropping it was not by itself sufficient; see the note below Table S-HMSCb.]{.content-visible when-profile="docs"} Each model was fitted with four chains (1000 samples, thinning 50, 25,000 transient iterations).
 
 ```{r tab-hmsc-conv}
 #| echo: false
@@ -2906,6 +2908,7 @@ kable(v1, row.names = FALSE,
 ::: callout-note
 **Why the latent factors are capped, and why the replicate-averaged model is the headline.** A CLR model at the replicate level with an uncapped number of latent factors (seven at the sample level, five at the PCR level) does not converge to one answer: its four chains settle in four different solutions (Table S-HMSCb2): the *Thelebolus* Season coefficient was 0.36, 3.03, 0.69 and −0.03 in the four chains, and the Season share of variance between 5% and 28%. The PSRF understated the problem because each chain mixed well within its own solution. The cause is structural. Season is constant within a dropping, so enough sample-level latent factors can reproduce the Season contrast themselves, and each chain divided the seasonal signal differently between the Season coefficients and the latent factors. Longer chains do not cure this; capping the number of latent factors does, and both CLR models reported here are capped.
 
+:::
 ::::
 
 :::: {.content-visible when-profile="docs"}
@@ -2919,7 +2922,6 @@ The two models agree on what the figures report: per-OTU Season coefficients cor
 :::: {.content-visible when-profile="docs"}
 
 The **probit (occurrence)** model has low PSRFs (Beta median 1.01, 99.6% below 1.1), but compared chain by chain its guild means differ by up to 0.24 on the probit scale — the same qualitative answer in every chain, with looser agreement than the CLR models. That agreement is also partly a property of this particular fit: refitted from scratch, and again with its latent factors capped as in the CLR models, the same model mixes less well, with chains up to about 0.6 apart on a guild mean, chiefly for the common, strongly seasonal OTUs. Every refit returns the same answers — per-OTU Season coefficients correlate at r ≥ 0.99 with the fit reported here, and every guild-level direction is unchanged — so the probit results below should be read for their direction and ranking, not their exact size.
-:::
 
 ::::
 
@@ -3044,7 +3046,7 @@ kable(data.frame(
   `Support P(>0)` = round(g$support, 3),
   check.names = FALSE),
   row.names = FALSE,
-  caption = "Table S-HMSCd2. Abundance Gamma — guild trait → Season effect on CLR abundance, from the headline model, on the standardised scale (each OTU's response scaled to unit variance before fitting). Read as for Table S-HMSCd.")
+  caption = "Table S-HMSCd2. Abundance Gamma — guild trait → Season effect on CLR abundance, from the headline model, on the standardised scale (each OTU's response scaled to unit variance before fitting). The reference row is the dung-saprotroph guild's own Season effect; the other rows are deviations from it. Support is the posterior probability that the coefficient exceeds zero (values near 1 = summer, near 0 = winter).")
 ```
 
 :::: {.content-visible when-profile="docs"}
