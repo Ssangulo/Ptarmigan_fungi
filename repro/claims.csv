@@ -216,6 +216,8 @@ S9_clr_chain_agree,8.1,tables/hmsc_convergence_psrf.csv,"max(d$guild_mean_chain_
 S9_rep_pearson,8.1,tables/hmsc_rep_vs_main.csv,d$pearson,2,0.97,"correlate at Pearson r = 0.97 (Spearman ρ = 0.89), and 56 OTUs"
 S9_rep_spearman,8.1,tables/hmsc_rep_vs_main.csv,d$spearman,2,0.89,"correlate at Pearson r = 0.97 (Spearman ρ = 0.89), and 56 OTUs"
 S9_rep_both,8.1,tables/hmsc_rep_vs_main.csv,d$resolved95_both,0,56,"correlate at Pearson r = 0.97 (Spearman ρ = 0.89), and 56 OTUs"
+S9_clr_beta_psrf,8.1,tables/hmsc_convergence_psrf.csv,"d$beta_psrf_max[d$model == ""clr""]",2,1.01,all its Beta and Gamma PSRFs are ≤ 1.01
+S9_clr_chain_sub,8.1,tables/hmsc_convergence_psrf.csv,"max(d$guild_mean_chain_range_max[d$model == ""clr""], d$vp_chain_range_max[d$model == ""clr""])",3,0.003,its four chains agree to within 0.003 on every guild mean and variance component
 S9_pa_psrf_med,8.1,tables/hmsc_convergence_psrf.csv,"d$beta_psrf_med[d$model == ""pa""]",2,1.01,"has low PSRFs (Beta median 1.01, 99.6% below 1.1)"
 S9_pa_psrf_pct,8.1,tables/hmsc_convergence_psrf.csv,"d$beta_pct_below_1.1[d$model == ""pa""]",1,99.6,"has low PSRFs (Beta median 1.01, 99.6% below 1.1)"
 S9_pa_chain_guild,8.1,tables/hmsc_convergence_psrf.csv,"d$guild_mean_chain_range_max[d$model == ""pa""]",2,0.24,its guild means differ by up to 0.24 on the probit scale
