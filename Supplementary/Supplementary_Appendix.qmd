@@ -2573,6 +2573,7 @@ Guild annotation uses **FUNGuild** (Nguyen et al. 2016), run through its command
 
 FUNGuild returns compound guild strings rather than a single label — for example `|Dung Saprotroph|-Endophyte-Plant Saprotroph-Undefined Saprotroph`. OTUs are collapsed to a single class by a priority rule (first match wins): dung saprotroph → plant-associated → pathotroph, with anything else falling to *other assigned* or *unassigned* (no FUNGuild call at all). Coprophily takes precedence: it is the guild the study is about, and it would otherwise be absorbed into a generic saprotroph category. An OTU counts as a dung saprotroph if FUNGuild lists `Dung Saprotroph` **or** its genus is one of the fourteen recognised coprophilous genera of Section 3.2. This is the identical rule used for the Section 8 guild trait.
 
+:::: {.content-visible when-profile="docs"}
 ```{r tab-guild-crosswalk}
 #| echo: false
 library(knitr)
@@ -2589,6 +2590,7 @@ kable(data.frame(
   row.names = FALSE,
   caption = "Table S-GUILDa. Crosswalk between the Section 7 display guilds and the Section 8 model trait, with OTU counts (1129 canonical OTUs). The two schemes are the same priority rule; they differ only in that Section 8's `other` class is split here according to whether the OTU carries a FUNGuild annotation at all.")
 ```
+::::
 
 ### 7.2 Guild composition shifts sharply between seasons
 
@@ -2700,7 +2702,7 @@ This section fits a joint species distribution model (HMSC; `Scripts/10_hmsc.R`)
 
 ### 8.1 Model design and convergence
 
-The models use the one-row-per-PCR-replicate object (`alldat_full$nopool`; 109 replicate rows from 55 biological dung samples), retaining the **226 OTUs present in ≥ 5 replicates**. Fixed effects are **Season** (winter as reference) **+ Year**; the species trait is the five-level functional **guild** class derived from FUNGuild (dung saprotroph, plant-associated, pathotroph, dark/unassigned, other — assigned by the priority rule in `Scripts/10_hmsc.R`, counts below). Three models are fitted:
+The models use the one-row-per-PCR-replicate object (`alldat_full$nopool`; 109 replicate rows from 55 biological dung samples), retaining the **226 OTUs present in ≥ 5 replicates**. Fixed effects are **Season** (winter as reference) **+ Year**; the species trait is the five-level functional **guild** class derived from FUNGuild (dung saprotroph, plant-associated, pathotroph, dark/unassigned, other — assigned by the priority rule in `Scripts/10_hmsc.R`[, counts below]{.content-visible when-profile="docs"}). Three models are fitted:
 
 - **Headline — CLR abundance, replicates averaged.** Each PCR replicate is CLR-transformed (the compositional normalisation that stands in for a library-size offset), and the two replicates of a dropping are then averaged, giving one row per dropping (55 rows). The random level is the **biological sample** (the dropping), with two latent factors. This model carries the abundance results of this section and all three panels of Figure 3.
 - **Complement — CLR abundance, replicate level.** The same CLR response with both replicates kept as rows (109 rows), and **two random levels**: biological sample (two latent factors) and **PCR replicate** (one latent factor).
@@ -2708,6 +2710,7 @@ The models use the one-row-per-PCR-replicate object (`alldat_full$nopool`; 109 r
 
 Both CLR models scale each OTU's response to unit variance before fitting and cap the number of latent factors. Without the cap the chains do not agree: Season is constant within a dropping, so enough dropping-level latent factors can reproduce the seasonal contrast themselves, and each chain splits the seasonal signal differently between the Season coefficients and the latent factors (in an uncapped replicate-level fit, the *Thelebolus* Season coefficient ranged from −0.03 to 3.03 across the four chains). Capping the latent factors removes this; longer chains do not.[ The choice of headline model is explained below Table S-HMSCb.]{.content-visible when-profile="docs"}
 
+:::: {.content-visible when-profile="docs"}
 ```{r tab-hmsc-guild}
 #| echo: false
 library(knitr)
@@ -2717,6 +2720,7 @@ gt <- as.data.frame(table(factor(og$guild_class,
 kable(data.frame(`Guild group` = gt$Var1, `n OTUs` = gt$Freq, check.names = FALSE),
       caption = "Table S-HMSCa. Functional-guild composition of the 226 modelled OTUs. FUNGuild returns a compound guild string per OTU; these are resolved to one class by the hierarchical priority rule in `Scripts/10_hmsc.R`, shared verbatim with Section 7. Dark/unassigned and 'other' together dominate the count — the modest coprophilous set (14 OTUs) nonetheless carries the strongest seasonal signal (Sections 8.3–8.4).")
 ```
+::::
 
 An **individual-bird** random level was deliberately **not** included. Microsatellite genotyping succeeded for only a handful of repeat birds, so a bird level (with unidentified droppings entered as singletons) would have \~51 units against 55 biological samples — effectively one-to-one with the sample level, confounding the two sets of latent factors. In the three-level version this stopped the CLR community-level parameters from converging and made the variance partition unstable, so the bird level was dropped, leaving sample + PCR.[ Dropping it was not by itself sufficient; see the note below Table S-HMSCb.]{.content-visible when-profile="docs"} Each model was fitted with four chains (1000 samples, thinning 50, 25,000 transient iterations).
 
