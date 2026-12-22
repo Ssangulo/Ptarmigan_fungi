@@ -324,3 +324,12 @@ S9_n_dung_hmsc,7.2,tables/hmsc_otu_guild.csv,"sum(d$guild_class == ""dung_saprot
 S3_E1_dark_read_pct,3.4,tables/dark_taxa_SH_matching.csv,"{g <- tab(""tables/guild_otu_assignment.csv""); m <- merge(d, g[, c(""OTU_ID"", ""total_reads"")]); 100 * sum(m$total_reads[m$is_dark]) / sum(m$total_reads)}",1,35.4,and 35.4% of all reads
 S3_3_dark_from_S4,3.3,tables/tax_assignment_by_rank.csv,"round(d$otus_assigned[d$rank == ""Genus""] / (d$pct_otus_assigned[d$rank == ""Genus""] / 100)) - d$otus_assigned[d$rank == ""Genus""]",0,493,(493 of 1129 OTUs without a confident genus)
 S3_3_n_otus,3.3,tables/tax_assignment_by_rank.csv,"round(d$otus_assigned[d$rank == ""Genus""] / (d$pct_otus_assigned[d$rank == ""Genus""] / 100))",0,1129,(493 of 1129 OTUs without a confident genus)
+S3_E1_no_named_sh,3.4,tables/E1_SH_assignment_summary.csv,d$novel_new_SH + d$no_SH_match,0,318,318 of the 493 dark OTUs (65%) fall within no existing named SH
+S3_E1_no_named_sh_n,3.4,tables/E1_SH_assignment_summary.csv,d$n_dark,0,493,318 of the 493 dark OTUs (65%) fall within no existing named SH
+S3_E1_no_named_sh_pct,3.4,tables/E1_SH_assignment_summary.csv,100 * (d$novel_new_SH + d$no_SH_match) / d$n_dark,0,65,318 of the 493 dark OTUs (65%) fall within no existing named SH
+S3_E1_excluded_qc,3.4,tables/E1_SH_assignment_summary.csv,d$excluded_nonITS,0,13,a further 13 were removed by quality control before matching
+S5_depth_median_summer,5.1,tables/sample_depth_canonical.csv,"median(d$reads[d$Season == ""Summer""])",0,551236,"(median 551,236 vs 209,602 reads)"
+S5_depth_median_winter,5.1,tables/sample_depth_canonical.csv,"median(d$reads[d$Season == ""Winter""])",0,209602,"(median 551,236 vs 209,602 reads)"
+S5_depth_ratio,5.1,tables/sample_depth_canonical.csv,"median(d$reads[d$Season == ""Summer""]) / median(d$reads[d$Season == ""Winter""])",1,2.6,summer libraries are about 2.6 times deeper than winter ones
+S5_evenness_agreement,5.3,tables/report_dominance_per_sample.csv,"cor(d$pielou_J, d$evenness_size_std)",3,0.995,"ln(q1)/ln(q0), at r = 0.995"
+S8_pcr_methods_r,8.2,tables/hmsc_pcr_replicate_variance_perOTU.csv,"cor(d$share_resid, d$share_lme4)",3,0.998,(per-OTU correlation with the former 0.998)
