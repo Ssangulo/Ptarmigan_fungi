@@ -128,7 +128,7 @@ fi
 
 # -- 2-4. analysis scripts ------------------------------------------------------
 SUPP="$REPO/Supplementary"
-step 05_script5 env S5_OUT_ROOT="$SANDBOX" S5_SUPP_DIR="$SUPP" "${RSCRIPT[@]}" "$S/5_community_composition.R"
+step 05_script5 env S5_OUT_ROOT="$SANDBOX" "${RSCRIPT[@]}" "$S/5_community_composition.R"
 step 08_script8 env S8_OUT_ROOT="$SANDBOX" S8_SUPP_DIR="$SUPP" "${RSCRIPT[@]}" "$S/8_functional_guilds.R"
 step 09_script9 env S9_OUT_ROOT="$SANDBOX" S9_SUPP_DIR="$SUPP" "${RSCRIPT[@]}" "$S/9_dark_taxa_SH_matching.R"
 step 06_script6 env S6_OUT_ROOT="$SANDBOX" S6_SUPP_DIR="$SUPP" "${RSCRIPT[@]}" "$S/6_diversity_analyses.R"

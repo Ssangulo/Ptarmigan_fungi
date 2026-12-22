@@ -53,7 +53,7 @@ is in appendix Section 9; the Figure 1 map is built by [`Scripts/fig1_site_map.R
 | [`2_DADA2_lulu.R`](Scripts/2_DADA2_lulu.R) | DADA2 (non-pooled) inference, LULU curation, negative-control decontamination, phyloseq objects |
 | [`3_taxonomic_assignment.R`](Scripts/3_taxonomic_assignment.R) | UNITE naive-Bayes taxonomy (minBoot 80) |
 | [`4_data_prep.R`](Scripts/4_data_prep.R) | Non-fungal removal, depth filter, PCR-replicate collapsing: builds the analysis objects |
-| [`5_community_composition.R`](Scripts/5_community_composition.R) | Ordinations and taxonomic composition (appendix §3.1) |
+| [`5_community_composition.R`](Scripts/5_community_composition.R) | Exploratory ordinations and taxonomic bar plots; the appendix versions (§3.1, §4) are built in the `.qmd` |
 | [`6_diversity_analyses.R`](Scripts/6_diversity_analyses.R) | Hill-number diversity (H2), the diet-richness model (H2) and plant–fungus covariation (H3) (appendix §5, §6) |
 | [`7_gllvm.R`](Scripts/7_gllvm.R) | GLLVM: per-OTU seasonal responses (H1) and the H3 cross-check (appendix §5a, §6.2a; documentation build only) |
 | [`8_functional_guilds.R`](Scripts/8_functional_guilds.R) | FUNGuild functional guilds by season (appendix §7) |
