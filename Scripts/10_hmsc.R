@@ -51,6 +51,8 @@
 # Requires objects from 4_data_prep.R: alldat_full (list nopool/pool/pspool),
 #       alldat (for the tax_table), funguild_otu (guild trait; a script-4 re-run
 #       WIPES it -- re-run 8_functional_guilds.R to rebuild it if missing).
+# Requires tree.rds from 10a_phylogenetic_tree.R (phylogeny variant and the
+#       Section 6.6b correlogram).
 #
 # Reference: no reference-script counterpart -- this is a new JSDM step with no
 # equivalent in Root_fungi_DADA2 @ 65fbffa. It reuses this study's own
@@ -318,7 +320,7 @@ m_pa  <- mk_hmsc(Ypa,      ~Season + Year, XData,      "probit")
 
 # Phylo variant (secondary, off by default): prune the tree to the retained
 # OTUs, root it, and attach it to the HEADLINE structure.
-# ROOTING (revised 2026-11-18). The ML tree from 6_diversity_analyses.R is
+# ROOTING (revised 2026-11-18). The ML tree from 10a_phylogenetic_tree.R is
 # unrooted, and HMSC's phylogenetic covariance (vcv(tree, corr = TRUE)) depends
 # on where the root is. The earlier code called multi2di() first, which marks
 # the tree as rooted at an arbitrary node, so its root() fallback never ran
@@ -811,7 +813,7 @@ if (!is.null(m_phy)) {
 # SECTION 6.6b -- WHERE in the tree the seasonal similarity sits (correlogram)
 # rho is one number for the whole tree. This asks at which phylogenetic scale
 # related OTUs respond alike to Season: pairs of OTUs are binned by patristic
-# distance (ML GTR+I+G tree from 6_diversity_analyses.R, expected substitutions
+# distance (ML GTR+I+G tree from 10a_phylogenetic_tree.R, expected substitutions
 # per site) and, within each bin, the two OTUs' Season responses are
 # correlated. It uses the HEADLINE model's standardised Season Beta, which
 # contains no phylogeny, so it is not circular with rho. Null: OTU labels

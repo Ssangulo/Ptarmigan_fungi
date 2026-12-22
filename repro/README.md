@@ -28,7 +28,9 @@ run's PID is in `repro/logs/<RUN_ID>/run.pid` (`kill -- -<PID>` stops it and its
 
 1. Records the environment (`env.txt`) and checksums the upstream inputs
    (`inputs.sha256`). Scripts 1-3 (demultiplexing, DADA2/LULU, taxonomy) are
-   **not** re-run; their outputs are pinned by these checksums instead.
+   **not** re-run; their outputs are pinned by these checksums instead. So is the OTU tree
+   (`tree.rds`), which script 10 reads: `Scripts/10a_phylogenetic_tree.R` shows how it was built,
+   but its search is stochastic and the saved tree was unseeded, so a rebuild is not identical.
 2. Runs `4_data_prep.R` into a sandbox and compares the rebuilt workspace with
    the canonical `eco_analysis.RData`, object by object. **Gate:** if `alldat`,
    `alldat.rfy`, `alldat_full` or `alldat_rg2_sensitivity` differ, the run stops,
@@ -93,3 +95,4 @@ Edit `STUBS` in `make_stubs.py`, not the chunks themselves.
 - **`hmsc_v1_chain_disagreement.csv`** is read from the saved diagnostics of the
   superseded 2026-07-20 HMSC fit (historical record).
 - **Scripts 1-3** are pinned by checksum, not re-run (~2 days from raw FASTQ).
+- **The OTU tree** (`tree.rds`, `Scripts/10a_phylogenetic_tree.R`) is pinned by checksum, not rebuilt.

@@ -3246,7 +3246,7 @@ The biological-sample latent factors capture the co-occurrence structure that re
 
 ### 8.5 Phylogenetic signal in seasonal niches
 
-Adding the OTU phylogeny (the maximum-likelihood ITS2 tree of `Scripts/6_diversity_analyses.R`, pruned to the 226 modelled OTUs and rooted on the stem of Ascomycota, which forms a single clade in the tree) to the headline model estimates ρ: the share of the OTU-to-OTU variation in responses, left after the guild trait, that follows the phylogeny under a Brownian-motion model. The chains converge and agree on ρ (Table S-HMSCb, Table S-HMSCf), and adding the phylogeny leaves the per-OTU niches and the guild link essentially unchanged.
+Adding the OTU phylogeny (the maximum-likelihood ITS2 tree of `Scripts/10a_phylogenetic_tree.R`, pruned to the 226 modelled OTUs and rooted on the stem of Ascomycota, which forms a single clade in the tree) to the headline model estimates ρ: the share of the OTU-to-OTU variation in responses, left after the guild trait, that follows the phylogeny under a Brownian-motion model. The chains converge and agree on ρ (Table S-HMSCb, Table S-HMSCf), and adding the phylogeny leaves the per-OTU niches and the guild link essentially unchanged.
 
 ```{r tab-hmsc-rho}
 #| echo: false
@@ -3387,7 +3387,7 @@ A ptarmigan's dung mycobiome is shaped by season in a reproducible way, yet rema
 
 # Source : Scripts/10_hmsc.R, Sections 1-7 (three HMSC models, phylogeny variant, PCR-replicate variance)
 # Input  : eco_analysis.RData: alldat_full$nopool (226 OTUs present in >= 5 replicates)
-#          tree.rds (ML ITS2 tree, Scripts/6_diversity_analyses.R Section 4)
+#          tree.rds (ML ITS2 tree, Scripts/10a_phylogenetic_tree.R; pinned, not rebuilt)
 #          models/gllvm_perOTU_season_coef.csv (Section 5a, documentation build; for the cross-check)
 #          fits cached as models/hmsc_{clr,rep,pa,clr_phylo}_fit.rds
 # Output : figures/hmsc_R2_explanatory_vs_cv.png

@@ -103,7 +103,7 @@ STUBS = [
          summary="Source: Scripts/10_hmsc.R -- inputs, outputs, how to re-run",
          what="Sections 1-7 (three HMSC models, phylogeny variant, PCR-replicate variance)",
          inputs=["eco_analysis.RData: alldat_full$nopool (226 OTUs present in >= 5 replicates)",
-                 "tree.rds (ML ITS2 tree, Scripts/6_diversity_analyses.R Section 4)",
+                 "tree.rds (ML ITS2 tree, Scripts/10a_phylogenetic_tree.R; pinned, not rebuilt)",
                  "models/gllvm_perOTU_season_coef.csv (Section 5a, documentation build; for the cross-check)",
                  "fits cached as models/hmsc_{clr,rep,pa,clr_phylo}_fit.rds"],
          run="OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 HMSC_BLAS_THREADS=4 HMSC_NPARALLEL=4 \\\n#          HMSC_RUN_PHYLO=1 HMSC_RUN_CV=0 conda run -n r_env Rscript Scripts/10_hmsc.R",

@@ -12,6 +12,8 @@
 #   meanPD, NRI/NTI, beta-NTI, UniFrac PERMANOVA) was REMOVED 2026-12-08: no
 #   appendix table, figure or quoted number used it. Last version with it:
 #   git show aa30910:Scripts/6_diversity_analyses.R
+#   Its tree-building step (Section 4) is now 10a_phylogenetic_tree.R, because
+#   10_hmsc.R reads that tree.
 #
 # Requires objects from 4_data_prep.R (eco_analysis.RData):
 #   alldat, alldat.rfy, alldat_full  (each: list nopool/pool/pspool)

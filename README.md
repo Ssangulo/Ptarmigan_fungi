@@ -58,6 +58,7 @@ is in appendix Section 9; the Figure 1 map is built by [`Scripts/fig1_site_map.R
 | [`7_gllvm.R`](Scripts/7_gllvm.R) | GLLVM: per-OTU seasonal responses (H1) and the H3 cross-check (appendix §5a, §6.2a; documentation build only) |
 | [`8_functional_guilds.R`](Scripts/8_functional_guilds.R) | FUNGuild functional guilds by season (appendix §7) |
 | [`9_setup_sh_matching.sh`](Scripts/9_setup_sh_matching.sh), [`9_dark_taxa_SH_matching.R`](Scripts/9_dark_taxa_SH_matching.R) | UNITE Species Hypothesis matching of dark taxa (E1, appendix §3.4) |
+| [`10a_phylogenetic_tree.R`](Scripts/10a_phylogenetic_tree.R) | Maximum-likelihood ITS2 tree of the OTUs; run before `10_hmsc.R`, which reads it (appendix §8.5) |
 | [`10_hmsc.R`](Scripts/10_hmsc.R) | HMSC joint species distribution model (appendix §8) |
 | [`fig1_site_map.R`](Scripts/fig1_site_map.R) | Unnumbered, outside the pipeline: Figure 1A study-site map (sampling locations on Kartverket topographic map and hillshade, Fennoscandia inset) |
 
