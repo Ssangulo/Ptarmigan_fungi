@@ -2389,7 +2389,7 @@ kable(data.frame(
   `Wilcoxon p (copro<plant)`  = round(ct$wilcox_p_copro_lower, 2),
   `P(copro more diffuse)`     = round(ct$P_copro_lower, 2),
   check.names = FALSE),
-  caption = "Table S16. Preregistered coprophilous-vs-plant-associated specificity contrast, for each part of the hurdle model (FUNGuild primary grouping; COPRO_GENERA genus list as sensitivity). Neither grouping supports the predicted 'coprophilous more diffuse' direction in either part. The last two rows give the same contrast from an independent negative-binomial GLLVM on the same data and predictors (31 well-estimated OTUs; unpooled per-OTU slopes, so occurrence and abundance are not separated), which reaches the same verdict. The full per-OTU × plant table (total slope and OTU deviation, both parts) is provided as tables/H3_perOTU_plant_coef.csv (Table S17).")
+  caption = "Table S16. Preregistered coprophilous-vs-plant-associated specificity contrast, for each part of the hurdle model (FUNGuild primary grouping; COPRO_GENERA genus list as sensitivity). Neither grouping supports the predicted 'coprophilous more diffuse' direction in either part. The last two rows give the same contrast from an independent negative-binomial GLLVM on the same data and predictors (31 well-estimated OTUs; unpooled per-OTU slopes, so occurrence and abundance are not separated), which reaches the same verdict. The full per-OTU × plant table (total slope and OTU deviation, both parts) is provided as `tables/H3_perOTU_plant_coef.csv`.")
 ```
 
 :::: {.content-visible when-profile="docs"}
