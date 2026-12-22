@@ -1,0 +1,210 @@
+# 31_render_docs
+# cmd: bash -c cd '/home/daniel/Ptarmigan/Scripts_server/.worktrees/repro-submission/Supplementary' && conda run --no-capture-output -n r_env quarto render Supplementary_Appendix.qmd --to html --profile docs --output Appendix_documentation.html
+# started 2026-12-22T16:28:10+01:00
+[31m
+
+processing file: Supplementary_Appendix.qmd
+[39m1/167                          
+2/167 [unnamed-chunk-1]        
+3/167                          
+4/167 [setup]                  
+5/167                          
+6/167 [sec1-source]            
+7/167                          
+8/167 [load-objects]           
+9/167                          
+10/167 [tab-design]             
+11/167                          
+12/167 [tab-tracking]           
+13/167                          
+14/167 [fig-s1-depth]           
+15/167                          
+16/167 [sec2-build]             
+17/167                          
+18/167 [fig-s2-caption]         
+19/167                          
+20/167 [figS2-build]            
+21/167                          
+22/167 [tab-copro]              
+23/167                          
+24/167 [tab-taxassign]          
+25/167                          
+26/167 [sec3-build]             
+27/167                          
+28/167 [tab-e1-summary]         
+29/167                          
+30/167 [fig-se1a-median]        
+31/167                          
+32/167 [tab-e1-winter]          
+33/167                          
+34/167 [sec3-4-source]          
+35/167                          
+36/167 [tab-permanova]          
+37/167                          
+38/167 [tab-permanova-by-year]  
+39/167                          
+40/167 [tab-betadisper]         
+41/167                          
+42/167 [tab-permanova-sens]     
+43/167                          
+44/167 [tab-centroid]           
+45/167                          
+46/167 [figS6b-build]           
+47/167                          
+48/167 [tab-permanova-sens-year]
+49/167                          
+50/167 [tab-occupancy]          
+51/167                          
+52/167 [sec4-build]             
+53/167                          
+54/167 [fig-s7-ratios]          
+55/167                          
+56/167 [tab-inext]              
+57/167                          
+58/167 [tab-inext-asy]          
+59/167                          
+60/167 [tab-lmm]                
+61/167                          
+62/167 [tab-lmm-family]         
+63/167                          
+64/167 [tab-lmm-pcr]            
+65/167                          
+66/167 [tab-dominance]          
+67/167                          
+68/167 [tab-top5]               
+69/167                          
+70/167 [sec5-source]            
+71/167                          
+72/167 [sec5-build]             
+73/167                          
+74/167 [figS8b-build]           
+75/167                          
+76/167 [tab-gllvm-aic]          
+77/167                          
+78/167 [tab-gllvm-otu]          
+79/167                          
+80/167 [tab-gllvm-genus]        
+81/167                          
+82/167 [sec6-source]            
+83/167                          
+84/167 [tab-h2mech-compare]     
+85/167                          
+86/167 [tab-h2mech-family]      
+87/167                          
+88/167 [tab-h2mech-sens]        
+89/167                          
+90/167 [tab-h2mech-robust]      
+91/167                          
+92/167 [sec7-1-source]          
+93/167                          
+94/167 [tab-h3-spec]            
+95/167                          
+96/167 [tab-h3-community]       
+97/167                          
+98/167 [tab-h3-contrast]        
+99/167                          
+100/167 [tab-h3-checks]          
+101/167                          
+102/167 [sec7-2-source]          
+103/167                          
+104/167 [tab-h3g-aic]            
+105/167                          
+106/167 [tab-h3g-spec]           
+107/167                          
+108/167 [tab-h3g-agree]          
+109/167                          
+110/167 [tab-h3g-contrast]       
+111/167                          
+112/167 [sec7-3-source]          
+113/167                          
+114/167 [tab-guild-crosswalk]    
+115/167                          
+116/167 [tab-guild-season]       
+117/167                          
+118/167 [tab-guild-year]         
+119/167                          
+120/167 [sec8-source]            
+121/167                          
+122/167 [tab-hmsc-guild]         
+123/167                          
+124/167 [tab-hmsc-conv]          
+125/167                          
+126/167 [tab-hmsc-v1]            
+127/167                          
+128/167 [tab-hmsc-vp]            
+129/167                          
+130/167 [tab-hmsc-pcr]           
+131/167                          
+132/167 [tab-hmsc-rep]           
+133/167                          
+134/167 [tab-hmsc-rep2]          
+135/167                          
+136/167 [tab-hmsc-gamma]         
+137/167                          
+138/167 [tab-hmsc-gamma-clr]     
+139/167                          
+140/167 [tab-hmsc-beta]          
+141/167                          
+142/167 [figS-hmscg-build]       
+143/167                          
+144/167 [tab-hmsc-beta-probit]   
+145/167                          
+146/167 [tab-hmsc-rho]           
+147/167                          
+148/167 [tab-hmsc-correlogram]   
+149/167                          
+150/167 [tab-hmsc-lineage]       
+151/167                          
+152/167 [tab-hmsc-lineage-depth] 
+153/167                          
+154/167 [tab-hmsc-r2]            
+155/167                          
+156/167 [sec9-source]            
+157/167                          
+158/167 [sec9-v1-source]         
+159/167                          
+160/167 [fig2-build]             
+161/167                          
+162/167 [fig3-build]             
+163/167                          
+164/167 [fig4-build]             
+165/167                          
+166/167 [fig5-build]             
+167/167                          
+[31moutput file: Supplementary_Appendix.knit.md
+
+[39m[1mpandoc --output Appendix_documentation.html[22m
+  to: html
+  output-file: Appendix_HTML.html
+  standalone: true
+  embed-resources: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  toc-depth: 3
+  number-sections: false
+  variables: {}
+  
+[1mmetadata[22m
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  engines:
+    - path: /home/daniel/.local/opt/quarto-1.9.38/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  title: Supplementary Analysis Appendix
+  subtitle: 'Seasonal restructuring of the willow ptarmigan (*Lagopus lagopus*) dung mycobiome: an ITS2 metabarcoding study'
+  header-includes:
+    - \usepackage{fvextra}
+    - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+  editor: visual
+  theme: cosmo
+  smooth-scroll: true
+  anchor-sections: true
+  toc-title: Contents
+  toc-location: left
+  
+Output created: Appendix_documentation.html
+

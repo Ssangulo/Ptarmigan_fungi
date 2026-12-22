@@ -1,5 +1,6 @@
 # repro/check_claims.R -- do the numbers QUOTED in the appendix prose still
-# match the tables they come from?  Sourced by run_checks.R.
+# match the tables they come from?  Sourced by run_checks.R and check_numbers.R
+# (after scope.R).
 #
 # (1) Registry. claims.csv, one row per headline number:
 #   id        short unique id (S4_permanova_season_R2)
@@ -13,15 +14,20 @@
 #   snippet   a verbatim piece of the qmd containing that number
 # A claim PASSES when round(value, digits) equals `quoted` AND the snippet is
 # still in the qmd -- so it fails whether the data moved or the prose was edited.
+# Its scope is "docs" when the snippet is visible only in the documentation build,
+# else "submission" (a snippet found nowhere counts as submission, so it is not
+# overlooked).
 #
 # (2) Sweep. Every other number in the prose and captions is matched against
 # the tables at the precision it is quoted to; the leftovers go to
-# unmatched_numbers.csv for a human to triage (most are sample sizes,
+# unverified_numbers.csv for a human to triage (most are sample sizes,
 # thresholds or literature values that need no table).
 
 check_registry <- function(repo) {
-  qmd <- paste(readLines(file.path(repo, "Supplementary/Supplementary_Appendix.qmd"), warn = FALSE),
-               collapse = "\n")
+  lines <- readLines(file.path(repo, "Supplementary/Supplementary_Appendix.qmd"), warn = FALSE,
+                     encoding = "UTF-8")
+  qmd <- paste(lines, collapse = "\n")
+  sub_qmd <- paste(submission_view(lines), collapse = "\n")
   cl <- utils::read.csv(file.path(repo, "repro/claims.csv"), stringsAsFactors = FALSE,
                         na.strings = "", colClasses = "character")
   cache <- list()
@@ -47,7 +53,8 @@ check_registry <- function(repo) {
     value_ok <- !is.na(val) && isTRUE(abs(val - q) <= 10^(-dg) / 2 + 1e-9)
     tie <- value_ok && isTRUE(abs(abs(val - q) - 10^(-dg) / 2) < 1e-9)
     snip_ok  <- !is.na(r$snippet) && grepl(r$snippet, qmd, fixed = TRUE)
-    data.frame(id = r$id, section = r$section, file = r$file, quoted = r$quoted,
+    scope <- if (snip_ok && !grepl(r$snippet, sub_qmd, fixed = TRUE)) "docs" else "submission"
+    data.frame(scope = scope, id = r$id, section = r$section, file = r$file, quoted = r$quoted,
                value = if (is.na(val)) NA_character_ else format(signif(val, 8)),
                value_ok = value_ok, snippet_ok = snip_ok,
                status = if (value_ok && snip_ok) "PASS" else "FAIL",
@@ -87,7 +94,8 @@ prose_units <- function(lines) {
 }
 
 extract_numbers <- function(txt) {
-  t <- gsub("`[^`]*`", " ", txt)                                  # inline code / filenames
+  t <- gsub("#[0-9A-Fa-f]{6}|&#[0-9]+;", " ", txt)                 # HTML colours / entities
+  t <- gsub("`[^`]*`", " ", t)                                    # inline code / filenames
   t <- gsub("\\]\\([^)]*\\)", "]", t)                              # link targets
   t <- gsub("(Sections?|§|Tables?|Figures?|Figs?\\.|Fig|Data|OTU|PC|PCoA|q|S|H|E|R|SH|lv|v)\\s?[0-9][0-9A-Za-z.–-]*", " ", t, perl = TRUE)
   t <- gsub("\\b(19|20)[0-9]{2}(-[0-9]{2}-[0-9]{2})?\\b", " ", t, perl = TRUE)  # years / dates
@@ -120,6 +128,7 @@ SWEEP_CONVENTION <- c("95", "0.95", "0.05", "2.5", "97.5", "50", "100", "0.5", "
 
 sweep_numbers <- function(repo, registry) {
   lines <- readLines(file.path(repo, "Supplementary/Supplementary_Appendix.qmd"), warn = FALSE)
+  view  <- submission_view(lines)
   pu <- prose_units(lines)
   top <- sub("\\..*$", "", pu$section)
   sec_files <- tapply(seq_len(nrow(pu)), top, function(ix) {
@@ -144,11 +153,14 @@ sweep_numbers <- function(repo, registry) {
              if (s %in% SWEEP_CONSTANTS) "design_constant" else
              if (s %in% SWEEP_CONVENTION) "convention" else "UNVERIFIED"
       pos <- regexpr(s, pu$text[k], fixed = TRUE)
-      rows[[length(rows) + 1]] <- data.frame(line = pu$line[k], section = pu$section[k],
+      rows[[length(rows) + 1]] <- data.frame(
+        scope = if (s %in% extract_numbers(view[pu$line[k]])) "submission" else "docs",
+        line = pu$line[k], section = pu$section[k],
         kind = pu$kind[k], number = s, category = cat,
         hint = if (cat == "UNVERIFIED" && hint) "a summary table of this section holds this value" else "",
         context = substr(gsub("\\s+", " ", pu$text[k]), max(1, pos - 70), pos + 70))
     }
   }
-  do.call(rbind, rows)
+  out <- do.call(rbind, rows)
+  out[order(out$scope != "submission", out$line), ]
 }

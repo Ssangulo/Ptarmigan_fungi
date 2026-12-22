@@ -1,8 +1,0 @@
-# 20_figS-hmscg-build
-# cmd: bash -c cd '/home/daniel/Ptarmigan/Scripts_server/Supplementary' && conda run --no-capture-output -n r_env Rscript build_main_figure.R figS-hmscg-build
-# started 2026-12-22T12:13:33+01:00
-Running chunk 'figS-hmscg-build' (246 lines) from Supplementary_Appendix.qmd
-
-22 OTUs at >= 1% modelled read share = 73.2% of modelled reads; 16 resolved.
-
-Done.

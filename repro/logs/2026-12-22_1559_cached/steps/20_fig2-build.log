@@ -1,0 +1,24 @@
+# 20_fig2-build
+# cmd: bash -c cd '/home/daniel/Ptarmigan/Scripts_server/.worktrees/repro-submission/Supplementary' && conda run --no-capture-output -n r_env Rscript build_main_figure.R fig2-build
+# started 2026-12-22T16:27:23+01:00
+Running chunk 'fig2-build' (331 lines) from Supplementary_Appendix.qmd
+
+Palette min pairwise dE -- genera: normal 18.3, deutan 18.4, protan 17.3, tritan 7.8 | guilds: normal 44.2, deutan 24.6, protan 17.0, tritan 11.9
+Top 9 genera (mean per-sample read share, %):
+             Thelebolus            Sporormiella             Coniochaeta 
+                  15.08                    6.88                    5.16 
+             Coleophoma                 Candida Myriangiales (unclass.) 
+                   4.01                    3.19                    2.93 
+  Mrakiaceae (unclass.)              Bergerella                Venturia 
+                   1.98                    1.85                    1.30 
+           Other genera   Unassigned (no genus) 
+                  16.35                   41.26 
+Genus -> guild:
+             Thelebolus            Sporormiella             Coniochaeta 
+      "Dung saprotroph"       "Dung saprotroph"       "Dung saprotroph" 
+             Coleophoma                 Candida Myriangiales (unclass.) 
+     "Plant-associated"      "Plant-associated"     "Unassigned / dark" 
+  Mrakiaceae (unclass.)              Bergerella                Venturia 
+    "Unassigned / dark"            "Pathotroph"      "Plant-associated" 
+
+Done.

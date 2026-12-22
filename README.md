@@ -80,8 +80,10 @@ is in appendix Section 9; the Figure 1 map is built by [`Scripts/fig1_site_map.R
     --output Appendix_documentation.html                                   # full documentation version
   ```
 
-- **Check reproducibility:** `./repro/run_repro.sh cached` regenerates every appendix table and
-  figure and compares them with the committed copies. See [`repro/README.md`](repro/README.md).
+- **Check reproducibility:** `Rscript repro/check_numbers.R` tests the numbers quoted in the appendix
+  against the committed tables and needs only this repository. `./repro/run_repro.sh cached`
+  regenerates the appendix tables and figures on the analysis server and compares them with the
+  committed copies. See [`repro/README.md`](repro/README.md).
 
 ## Data availability
 

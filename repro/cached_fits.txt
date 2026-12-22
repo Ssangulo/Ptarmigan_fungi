@@ -5,7 +5,7 @@
 # script itself falls back to the canonical copies read-only (HMSC_NO_REUSE=1
 # turns that off for cold mode).
 # Script 7's H1 fits (fit_nb_2*.rds, fit_poisson.rds) are always read from the
-# canonical models/ -- they are the documented Section 6 exception.
+# canonical models/ -- they are the documented Section 5a exception.
 H2_brms_diet_richness_gamma.rds
 H2_brms_diet_richness_gamma_noyear.rds
 H3_brms_hurdle_species.rds

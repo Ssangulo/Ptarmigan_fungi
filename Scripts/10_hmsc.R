@@ -224,7 +224,7 @@ cat(sprintf("Random levels: %d biological samples, %d PCR replicates (bird level
 
 # Default (uncapped) random levels -- used ONLY by the probit, whose
 # specification is unchanged from the 2026-07-21 fit so its cache stays valid.
-# Tested 2026-10-04 (repro/logs/2026-10-02_1509_cold/findings.md): a fresh fit
+# Tested 2026-10-04 (cold refit; see repro/README.md, documented exceptions): a fresh fit
 # of this specification mixes worse than the cached one (chains up to 0.60
 # apart on a guild mean), and capping its factors as below did NOT fix that
 # (0.53) -- unlike the CLR models, the occurrence chains disagree on the common,

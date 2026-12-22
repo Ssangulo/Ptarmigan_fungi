@@ -159,7 +159,7 @@ All downstream analyses draw on a small set of canonical phyloseq objects produc
 #          phyloseq_comparison_summary.csv (read by the Section 2.2 build chunk)
 # Run    : (from the repository root) conda run -n r_env Rscript Scripts/4_data_prep.R
 #          < 1 min
-# Checked: repro/logs/2026-12-22_1144_cached/summary.md
+# Checked: repro/logs/2026-12-22_1559_cached/summary.md
 ```
 
 ```{r load-objects}
@@ -825,7 +825,7 @@ kable(w_disp, digits = 1,
 #          tables/dark_taxa_SH_matching.csv
 # Run    : (from the repository root) conda run -n r_env Rscript Scripts/9_dark_taxa_SH_matching.R
 #          < 1 min (container output reused)
-# Checked: repro/logs/2026-12-22_1144_cached/summary.md
+# Checked: repro/logs/2026-12-22_1559_cached/summary.md
 ```
 
 ::: {.content-visible when-profile="docs"}
@@ -1539,7 +1539,7 @@ Summer's dominance is driven by three strongly season-skewed OTUs: **OTU1 (*Thel
 #          tables/H2_season_effect_per_sample.csv
 # Run    : (from the repository root) S6_STOP_AFTER=H2 conda run -n r_env Rscript Scripts/6_diversity_analyses.R
 #          ~5 min (S6_STOP_AFTER=H2 stops after Section 2; full-script time not re-measured since Part B was removed 2026-12-08)
-# Checked: repro/logs/2026-12-22_1144_cached/summary.md
+# Checked: repro/logs/2026-12-22_1559_cached/summary.md
 ```
 
 ```{r sec5-build}
@@ -2185,7 +2185,7 @@ gt %>% transmute(Order, Genus, n_OTUs,
 #          tables/gllvm_perOTU_season_coef.csv
 # Run    : (from the repository root) conda run -n r_env Rscript Scripts/7_gllvm.R
 #          ~1 min with the saved fits
-# Checked: repro/logs/2026-12-22_1144_cached/summary.md
+# Checked: repro/logs/2026-12-22_1559_cached/summary.md
 ```
 
 #### Documentation notes — Section 5a {.unnumbered}
@@ -2306,7 +2306,7 @@ kable(rb,
 #          tables/H2_mechanism_sensitivity.csv
 # Run    : (from the repository root) S6_STOP_AFTER=H2MECH conda run -n r_env Rscript Scripts/6_diversity_analyses.R
 #          ~10 min with the cached brms fits
-# Checked: repro/logs/2026-12-22_1144_cached/summary.md
+# Checked: repro/logs/2026-12-22_1559_cached/summary.md
 ```
 
 ### 6.2 OTU–plant covariation — Bayesian hurdle model (H3)
@@ -2438,7 +2438,7 @@ kable(data.frame(Part = sg$part, Comparison = sg$comparison,
 #          tables/H3_specificity_index.csv
 # Run    : (from the repository root) S6_STOP_AFTER=H3 conda run -n r_env Rscript Scripts/6_diversity_analyses.R
 #          ~15 min with the cached brms fits (Sections 1-3c)
-# Checked: repro/logs/2026-12-22_1144_cached/summary.md
+# Checked: repro/logs/2026-12-22_1559_cached/summary.md
 ```
 
 :::: {.content-visible when-profile="docs"}
@@ -2553,7 +2553,7 @@ kable(data.frame(
 #          tables/gllvm_H3_vs_brms_resolved.csv
 # Run    : (from the repository root) conda run -n r_env Rscript Scripts/7_gllvm.R
 #          ~1 min with the cached GLLVM fits (runs Sections 1-8)
-# Checked: repro/logs/2026-12-22_1144_cached/summary.md
+# Checked: repro/logs/2026-12-22_1559_cached/summary.md
 ```
 
 #### Documentation notes — Section 6 {.unnumbered}
@@ -2683,7 +2683,7 @@ This is the functional-guild analogue of the H1 result in Section 4.2, and the t
 #          tables/guild_season_year_readshare.csv
 # Run    : (from the repository root) conda run -n r_env Rscript Scripts/8_functional_guilds.R
 #          < 1 min
-# Checked: repro/logs/2026-12-22_1144_cached/summary.md
+# Checked: repro/logs/2026-12-22_1559_cached/summary.md
 ```
 
 ::: {.content-visible when-profile="docs"}
@@ -3418,7 +3418,7 @@ A ptarmigan's dung mycobiome is shaped by season in a reproducible way, yet rema
 # Run    : (from the repository root) OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 HMSC_BLAS_THREADS=4 HMSC_NPARALLEL=4 \
 #          HMSC_RUN_PHYLO=1 HMSC_RUN_CV=0 conda run -n r_env Rscript Scripts/10_hmsc.R
 #          ~6 min with the cached fits; cold: ~5.5 h fits + ~2.5 h CV + ~5.7 h phylogeny
-# Checked: repro/logs/2026-12-22_1144_cached/summary.md
+# Checked: repro/logs/2026-12-22_1559_cached/summary.md
 ```
 
 ::: {.content-visible when-profile="docs"}
@@ -3434,7 +3434,7 @@ A ptarmigan's dung mycobiome is shaped by season in a reproducible way, yet rema
 # Output : tables/hmsc_v1_chain_disagreement.csv
 # Run    : (from the repository root) conda run -n r_env Rscript model_development/hmsc_convergence/04_v1_disagreement_table.R
 #          seconds
-# Checked: repro/logs/2026-12-22_1144_cached/summary.md
+# Checked: repro/logs/2026-12-22_1559_cached/summary.md
 ```
 
 #### Documentation notes — Section 8 {.unnumbered}
