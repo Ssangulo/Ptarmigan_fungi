@@ -19,8 +19,8 @@ absorb the Season contrast, which is constant within a dropping. Longer chains d
 `Scripts/10_hmsc.R` (CLR averaged across the two PCR replicates, two latent factors) passed every per-chain
 check.
 
-**Cited in.** Appendix §9.1 (Table S-HMSCb2), §9.4 (Figure S-HMSCg) and §10.2 (Figure 3C).
-`04_v1_disagreement_table.R` is the live producer of Table S-HMSCb2, and the repro harness runs
+**Cited in.** Appendix §9.1 (Table DOC22), §9.4 (Figure DOC16) and §10.2 (Figure 3C).
+`04_v1_disagreement_table.R` is the live producer of Table DOC22, and the repro harness runs
 it from the repository root:
 
 ```bash
@@ -33,7 +33,7 @@ model), `02_compare.R`, `03_fig5_draft.R` (draft HMSC main figure from a candida
 `03_fig5_draft.R` and `05_fill_numbers.R` are historical: they locate the appendix chunk
 `fig3-build` as it stood before 2026-11-23 (the old HMSC figure); today's `fig3-build` is the
 rebuilt figure and is NOT what they expect. The old panel A is now `figS-hmscg-build` (Figure
-S-HMSCg, §9.4) and its variance partition is panel C of `fig3-build` (main-text Figure 3).
+DOC16, §9.4) and its variance partition is panel C of `fig3-build` (main-text Figure 3).
 
 ## [`brms_refit/`](brms_refit/) (2026-10-01): H2-mechanism and H3 brms models
 
@@ -47,7 +47,7 @@ seasonality leaked into the plant slopes.
 negative-binomial model with full-rank diet-species predictors and per-OTU Season and Year
 terms. Both live in `Scripts/6_diversity_analyses.R`.
 
-**Cited in.** Appendix §7.1 (Table S12b) and §7.2.
+**Cited in.** Appendix §7.1 (Table DOC10) and §7.2.
 
 Scripts: `01_h2_arms.R` (H2 family comparison), `02_h3_data.R` (shared data build),
 `03_h3_arms.R` (fit one H3 candidate), `04_h3_compare.R` (H3 comparison tables).

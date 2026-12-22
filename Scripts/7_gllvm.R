@@ -201,7 +201,7 @@ if (file.exists(pois_path)) {
   saveRDS(fit_poisson, pois_path)
 }
 
-# ---- Model comparison (Table S-GLLVMa) --------------------------------------
+# ---- Model comparison (Table DOC6) --------------------------------------
 model_comparison <- data.frame(
   model  = c("Poisson (num.lv=0, PCR-rep RE)",
              "Negative binomial (num.lv=1, indiv + PCR-rep RE)",
@@ -316,7 +316,7 @@ message(sprintf("Per-OTU Season coefficients: %d OTUs, %d significant at BH q<0.
                 sum(otu_coef$sig & otu_coef$beta_season < 0, na.rm = TRUE),
                 sum(otu_coef$separation, na.rm = TRUE)))
 
-# Table S-GLLVMb (full per-OTU coefficients, all modelled OTUs)
+# Tables DOC7 and DOC8 (full per-OTU coefficients, all modelled OTUs)
 otu_coef_out <- otu_coef %>%
   select(taxon, Phylum, Class, Order, Family, Genus, Species,
          beta_season, se_season, ci_lo, ci_hi, z, p, p_adj, sig,
@@ -324,11 +324,11 @@ otu_coef_out <- otu_coef %>%
   arrange(desc(beta_season))
 write.csv(otu_coef_out, file.path(out_dir, "gllvm_perOTU_season_coef.csv"), row.names = FALSE)
 
-# Figure S-GLLVMa: caterpillar of the 30 most ABUNDANT well-estimated OTUs, each
+# Figure DOC5: caterpillar of the 30 most ABUNDANT well-estimated OTUs, each
 # with its own model 95% CI. Abundance ranking (rather than |z|, which would
 # surface unstable near-separated rare OTUs) keeps the panel to the ecologically
 # meaningful players -- including the season-dominant taxa -- on an interpretable
-# axis; near-separated OTUs are omitted here but retained in Table S-GLLVMb.
+# axis; near-separated OTUs are omitted here but retained in the full per-OTU table.
 n_show <- 30
 cat_df <- otu_coef %>% filter(!separation) %>% slice_max(w_abund, n = n_show)
 
