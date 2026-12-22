@@ -1482,6 +1482,8 @@ dom <- read.csv("tables/report_dominance_summary.csv", check.names = FALSE)
 names(dom) <- c("Season", "n", "Mean richness (q0, 12,615 reads)", "Mean top-1 OTU share (%)",
                 "Mean Pielou J", "Wilcoxon p (richness)",
                 "Wilcoxon p (top-1 share)", "Wilcoxon p (evenness J)")
+pf <- function(p) ifelse(p < 0.001, "< 0.001", sprintf("%.3f", p))
+dom[6:8] <- lapply(dom[6:8], pf)      # the CSV stores p to 5 decimals, so small ones read as 0
 kable(dom, digits = 3,
       caption = "Table S10. Per-sample richness, top-1-OTU dominance, and Pielou evenness by Season, with Wilcoxon tests (canonical object, 52 samples). Richness is size-standardised to 12,615 reads (the q0 of Table S9), because summer libraries are about 2.6 times deeper; top-1 share is a proportion and does not depend on depth, and Pielou J agrees with a size-standardised evenness, ln(q1)/ln(q0), at r = 0.995.")
 ```
