@@ -1,0 +1,13 @@
+# 33_stub_visibility
+# cmd: python3 /home/daniel/Ptarmigan/Scripts_server/repro/stub_visibility.py
+# started 2026-12-22T12:14:46+01:00
+sec1-source      line   147  both builds
+sec3-4-source    line   809  both builds
+sec5-source      line  1517  both builds
+sec6-source      line  2169  docs only
+sec7-1-source    line  2291  both builds
+sec7-2-source    line  2421  both builds
+sec7-3-source    line  2536  docs only
+sec8-source      line  2668  both builds
+sec9-source      line  3380  both builds
+sec9-v1-source   line  3425  docs only
