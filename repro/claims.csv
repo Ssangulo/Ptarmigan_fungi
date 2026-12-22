@@ -49,8 +49,8 @@ S4_sy_rclr0_2022_R2,4.2a,tables/report_permanova_sensitivity_by_year.csv,"d$R2[d
 S4_sy_rclr0_2022_p,4.2a,tables/report_permanova_sensitivity_by_year.csv,"d$p_value[d$Year == 2022 & d$distance == ""robust CLR, zeros retained""]",2,0.10,"similar size but not resolved (R² = 0.07, p = 0.10)"
 S4_sy_rclr0_2024_R2,4.2a,tables/report_permanova_sensitivity_by_year.csv,"d$R2[d$Year == 2024 & d$distance == ""robust CLR, zeros retained""]",2,0.09,"the same holds for 2024 (R² = 0.09, p = 0.10)"
 S4_sy_rclr0_2024_p,4.2a,tables/report_permanova_sensitivity_by_year.csv,"d$p_value[d$Year == 2024 & d$distance == ""robust CLR, zeros retained""]",2,0.10,"the same holds for 2024 (R² = 0.09, p = 0.10)"
-S4_sy_rclr0_2023_R2,4.2a,tables/report_permanova_sensitivity_by_year.csv,"d$R2[d$Year == 2023 & d$distance == ""robust CLR, zeros retained""]",2,0.14,"leaving only 2023 significant (R² = 0.14, p = 0.001; Table S7c)"
-S4_sy_rclr0_2023_p,4.2a,tables/report_permanova_sensitivity_by_year.csv,"d$p_value[d$Year == 2023 & d$distance == ""robust CLR, zeros retained""]",3,0.001,"leaving only 2023 significant (R² = 0.14, p = 0.001; Table S7c)"
+S4_sy_rclr0_2023_R2,4.2a,tables/report_permanova_sensitivity_by_year.csv,"d$R2[d$Year == 2023 & d$distance == ""robust CLR, zeros retained""]",2,0.14,"leaving only 2023 significant (R² = 0.14, p = 0.001; Table DOC2)"
+S4_sy_rclr0_2023_p,4.2a,tables/report_permanova_sensitivity_by_year.csv,"d$p_value[d$Year == 2023 & d$distance == ""robust CLR, zeros retained""]",3,0.001,"leaving only 2023 significant (R² = 0.14, p = 0.001; Table DOC2)"
 S4_sy_2023_range_min,4.2a,tables/report_permanova_sensitivity_by_year.csv,min(d$R2[d$Year == 2023]),2,0.14,2023 strongest (R² = 0.14–0.24)
 S4_sy_2023_range_max,4.2a,tables/report_permanova_sensitivity_by_year.csv,max(d$R2[d$Year == 2023]),2,0.24,2023 strongest (R² = 0.14–0.24)
 S4_occ_wE_in_w,4.3,tables/report_season_occupancy.csv,"100 * sum(d$share_winter[d$direction == ""Winter-enriched""])",1,40.6,account for **40.6%** of the reads
@@ -124,8 +124,8 @@ S71_mult_adj,6.1,tables/H2_mechanism_model_comparison.csv,"exp(d$median[d$model 
 S71_mult_noyear,6.1,tables/H2_mechanism_model_comparison.csv,"exp(d$median[d$model == ""Drop-Year""])",2,1.40,multiplied by 1.24 and 1.40 per standard deviation
 S71_P_adj,6.1,tables/H2_mechanism_model_comparison.csv,"d$P_gt0[d$model == ""Season-adjusted (primary)""]",2,0.91,**P(slope \> 0) = 0.91** (Season-adjusted) and **0.99** (drop-Year)
 S71_P_noyear,6.1,tables/H2_mechanism_model_comparison.csv,"d$P_gt0[d$model == ""Drop-Year""]",2,0.99,**P(slope \> 0) = 0.91** (Season-adjusted) and **0.99** (drop-Year)
-S71_sens_P_min,6.1,tables/H2_mechanism_sensitivity.csv,min(d$P_gt0),2,0.78,P(slope \> 0) between 0.78 and 0.99 (Table S13)
-S71_sens_P_max,6.1,tables/H2_mechanism_sensitivity.csv,max(d$P_gt0),2,0.99,P(slope \> 0) between 0.78 and 0.99 (Table S13)
+S71_sens_P_min,6.1,tables/H2_mechanism_sensitivity.csv,min(d$P_gt0),2,0.78,P(slope \> 0) between 0.78 and 0.99 (Table DOC11)
+S71_sens_P_max,6.1,tables/H2_mechanism_sensitivity.csv,max(d$P_gt0),2,0.99,P(slope \> 0) between 0.78 and 0.99 (Table DOC11)
 S72_n_otus,6.2,tables/H3_perOTU_plant_coef.csv,length(unique(d$OTU_ID)),0,46,Forty-six OTUs present in ≥5 of the 30 samples are modelled
 S72_n_abund_dev,6.2,tables/H3_perOTU_plant_coef.csv,"sum(d$part == ""abundance"")",0,184,all 184 abundance-part deviations have credible intervals spanning zero
 S72_n_abund_resolved,6.2,tables/H3_perOTU_plant_coef.csv,"sum(d$part == ""abundance"" & d$dev_resolved95)",0,0,all 184 abundance-part deviations have credible intervals spanning zero
@@ -133,7 +133,7 @@ S72_sd_betula,6.2,tables/H3_model_summary.csv,"d$median[d$part == ""occurrence""
 S72_sd_empetrum,6.2,tables/H3_model_summary.csv,"d$median[d$part == ""occurrence"" & d$kind == ""SD of OTU deviations"" & d$plant == ""Empetrum nigrum""]",2,0.46,(SD of OTU deviations 0.91) and *Empetrum nigrum* (0.46)
 S72_sd_vmyrt,6.2,tables/H3_model_summary.csv,"d$median[d$part == ""occurrence"" & d$kind == ""SD of OTU deviations"" & d$plant == ""Vaccinium myrtillus""]",2,0.25,two *Vaccinium* species (0.25 and 0.13)
 S72_sd_vulig,6.2,tables/H3_model_summary.csv,"d$median[d$part == ""occurrence"" & d$kind == ""SD of OTU deviations"" & d$plant == ""Vaccinium uliginosum""]",2,0.13,two *Vaccinium* species (0.25 and 0.13)
-S72_n_resolved,6.2,tables/H3_perOTU_plant_coef.csv,"sum(d$part == ""occurrence"" & d$dev_resolved95)",0,10,Ten occurrence associations are resolved (Table S15)
+S72_n_resolved,6.2,tables/H3_perOTU_plant_coef.csv,"sum(d$part == ""occurrence"" & d$dev_resolved95)",0,10,Ten occurrence associations are resolved (Table S18)
 S72_n_resolved_betula,6.2,tables/H3_perOTU_plant_coef.csv,"sum(d$part == ""occurrence"" & d$dev_resolved95 & d$plant == ""Betula"")",0,8,Eight involve *Betula*
 S72_n_resolved_empetrum,6.2,tables/H3_perOTU_plant_coef.csv,"sum(d$part == ""occurrence"" & d$dev_resolved95 & d$plant == ""Empetrum nigrum"")",0,2,Two involve *Empetrum*
 S72_comm_vmyrt,6.2,tables/H3_model_summary.csv,"d$median[d$part == ""occurrence"" & d$kind == ""community slope"" & d$plant == ""Vaccinium myrtillus""]",2,-0.58,"(−0.58 \[−0.89, −0.29\])"

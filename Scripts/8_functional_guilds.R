@@ -639,7 +639,7 @@ per_sample <- data.frame(SampleID = rownames(share), Season = Season, Year = Yea
                          as.data.frame(share), check.names = FALSE)
 write_tab(per_sample, "guild_composition_per_sample.csv")
 
-# (e) Crosswalk so Section 7 and Table S-HMSCa reconcile
+# (e) Crosswalk so Section 7 and Table DOC21 reconcile
 crosswalk <- as.data.frame(table(guild_class = guild_class,
                                  guild_display = as.character(guild_display)))
 crosswalk <- crosswalk[crosswalk$Freq > 0, ]

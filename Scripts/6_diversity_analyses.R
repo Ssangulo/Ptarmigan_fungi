@@ -173,8 +173,8 @@ hill_inext_size <- function(ps, level = NULL, label = "") {
 # SECTION 1 -- iNEXT3D: COVERAGE-BASED TAXONOMIC HILL DIVERSITY (q = 0, 1, 2)
 # Standardised diversity comparison between timeblocks (winter vs summer).
 # The PRIMARY pooled result is the depth-controlled block at the end of this
-# section (H2_iNEXT3D_TD_coverage_rarefied.csv, appendix Table S8); the raw-count
-# asymptotic/coverage outputs just below are secondary (Table S8b).
+# section (H2_iNEXT3D_TD_coverage_rarefied.csv, appendix Table S12); the raw-count
+# asymptotic/coverage outputs just below are secondary (Table DOC3).
 # =============================================================================
 
 ps <- alldat$nopool
@@ -243,7 +243,7 @@ print(est_TD)
 
 # Single source for appendix Sections 5.1-5.2 (the sec5-build chunk used to
 # carry a verbatim copy; it now reads the tables staged at the end of Section 2).
-# ---- Table S8 (primary) -- the same comparison with sequencing depth held equal
+# ---- Table S12 (primary) -- the same comparison with sequencing depth held equal
 # The incidence matrices above record whether an OTU was DETECTED in a dropping,
 # and detection rises with read depth. Summer libraries are ~2.6x deeper than
 # winter ones (median 551k vs 210k reads), so on raw counts the pooled summer
@@ -347,9 +347,9 @@ s8 <- s8[order(s8$Order.q, s8$Season), c("Season", "Order.q", "SC", "depth", "n_
          "ratio_draw_97.5", "share_draws_CI_separated")]
 write.csv(s8, file.path(out_dir, "H2_iNEXT3D_TD_coverage_rarefied.csv"), row.names = FALSE)
 
-# Figure S7 companion: rarefaction/extrapolation curves on the ONE draw whose q0
+# Figure S5 companion: rarefaction/extrapolation curves on the ONE draw whose q0
 # summer/winter ratio sits closest to the median over draws, so the curves shown
-# are representative of the depth-controlled estimates in Table S8.
+# are representative of the depth-controlled estimates in Table S12.
 r0 <- wide[wide$Order.q == 0, ]
 k_rep <- r0$draw[which.min(abs(r0$qTD.summer / r0$qTD.winter - rq[["0"]][2]))]
 set.seed(20260929 + k_rep)
@@ -365,7 +365,7 @@ save_png(p_TD_rar, "H2_iNEXT_TD_by_Season_rarefied.png", width = 10, height = 6,
 print(s8)
 
 # =============================================================================
-# SUPERSEDED AS THE H2 TEST (2026-09-29; appendix Table S9c): the Season test
+# SUPERSEDED AS THE H2 TEST (2026-09-29; appendix Table DOC4): the Season test
 # is now the per-sample gamma GLM written as H2_season_effect_per_sample.csv
 # in Section 3 below, fitted on the same unit the appendix plots. This
 # replicate-level model is kept for reference only.
@@ -547,7 +547,7 @@ hill_sample <- data.frame(
 )
 write.csv(hill_sample, file.path(out_dir, "H2_hill_per_sample.csv"), row.names=FALSE)
 
-# Figure S8 (appendix Section 5.2) -- moved here from the sec5-build chunk.
+# Figure DOC3 (appendix Section 5.2) -- moved here from the sec5-build chunk.
 hl_sample <- hill_sample %>% pivot_longer(c(q0, q1, q2), names_to = "q", values_to = "value")
 p_hill_sample_box <- ggplot(hl_sample, aes(Season, value)) +
   geom_boxplot(outlier.shape = NA, fill = "grey92") +
@@ -565,15 +565,15 @@ cat(sprintf("\nPer-sample (PCR-collapsed) Hill diversity size-standardised to %d
 # Single source for appendix Sections 5.1-5.2 (the sec5-build chunk used to
 # carry a verbatim copy; it now reads the tables staged at the end of Section 2).
 # ===========================================================================
-# Table S9 (primary) + S9b -- Season effect on PER-SAMPLE Hill numbers
+# Table S13 (primary) + S14 -- Season effect on PER-SAMPLE Hill numbers
 # ===========================================================================
-# The test is fitted on the same unit Figure S8 / Figure S8b(B) plot: one value per
+# The test is fitted on the same unit Figure DOC3 / Figure DOC4(B) plot: one value per
 # dung sample (n = 52), size-standardised above. Year is a FIXED effect (three
 # levels is too few to estimate a variance -- the replicate-level fits above went
 # singular on it). Individual bird is not modelled: only 3 birds were sampled
 # more than once. Primary family: gamma with a log link (Hill numbers are
 # positive and right-skewed; exp(coef) is a summer/winter ratio). Season x Year is
-# tested by F-test and dAICc against the additive model. Table S9b repeats the
+# tested by F-test and dAICc against the additive model. Table S14 repeats the
 # Season test under other families, as the Paramo revision did, because the q0
 # result is the one sensitive to that choice.
 aicc <- function(m) { k <- length(coef(m)) + 1L; n <- nobs(m)
@@ -620,7 +620,7 @@ write.csv(s9b, file.path(out_dir, "H2_season_effect_family_sensitivity.csv"), ro
 print(s9); print(s9b)
 
 # ---- Stage Section 5.1-5.2 outputs for the Quarto appendix -------------------
-# Tables S8, S8b, S9, S9b, S9c and Figures S7, S8 (+ their per-draw / per-sample
+# Tables S12, DOC3, S13, S14, DOC4 and Figures S5, DOC3 (+ their per-draw / per-sample
 # source tables, which the remaining sec5-build chunk, fig5-build and figS8b-build read).
 invisible(file.copy(file.path(plot_dir, c("H2_iNEXT_TD_by_Season.png",
                                           "H2_iNEXT_TD_by_Season_rarefied.png",
@@ -716,7 +716,7 @@ cat(sprintf("Bayesian diet-richness model n = %d (metric: fungal %s)\n", nrow(di
 #                         skewness check outright (raw q1 runs 1.5-55.8, skew 1.96;
 #                         Bayesian p = 0.000). Gamma passes every check, beats the
 #                         Gaussian by 13.1 +/- 3.5 elpd (LOO, raw-q1 scale), and is
-#                         the family Table S9 already uses for the per-sample
+#                         the family Table S13 already uses for the per-sample
 #                         Season test. Lognormal fits as well (-1.5 +/- 0.9 elpd) and
 #                         is reported beside it in the family-choice table (3b).
 #                         Slopes are on the LOG scale: exp(slope) = multiplicative
@@ -832,7 +832,7 @@ cat("\nH2-mechanism model comparison:\n"); print(h2_model_comparison, digits=3)
 # ---- Family choice: Gaussian on z (pre-2026-10) vs lognormal vs Gamma -------
 # Same two structures, same seed and sampler. The Gaussian rows refit the
 # pre-2026-10 model verbatim (its priors were on the z scale), so they
-# reproduce the old Table S12 exactly. Fit compared by PSIS-LOO on the RAW q1
+# reproduce the pre-2026-10 version of Table S16 exactly. Fit compared by PSIS-LOO on the RAW q1
 # scale (the z-scale log-likelihood is shifted by -log(sd(q1)), the Jacobian
 # of the affine transform) and by a posterior-predictive skewness check.
 .skew <- function(x) { m <- mean(x); mean((x - m)^3) / sd(x)^3 }
