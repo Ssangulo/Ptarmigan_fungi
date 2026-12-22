@@ -2593,7 +2593,7 @@ kable(data.frame(
 ### 7.2 Guild composition shifts sharply between seasons
 
 :::: {.content-visible when-profile="docs"}
-![](figures/Fig1_guild_season.png)
+![](figures/S-GUILDa_guild_season.png)
 
 **Figure S-GUILDa**: Functional-guild composition of the dung mycobiome. **(A)** Per-sample guild read share, one stacked bar per dung sample, faceted by season and ordered within each season by dung-saprotroph share. **(B)** Per-sample read share by guild and season; boxes show the median and interquartile range, points are individual samples, and marks give the Benjamini–Hochberg-adjusted Wilcoxon rank-sum result (\* q \< 0.05, \*\* q \< 0.01, ns = not significant). **(C)** Mean guild read share by season and year, showing that the shift recurs in all three years. Colours are the Okabe–Ito colourblind-safe palette throughout.
 
@@ -2670,8 +2670,8 @@ This is the functional-guild analogue of the H1 result in Section 4.2, and the t
 # Source : Scripts/8_functional_guilds.R, Sections 1-7 (FUNGuild lookup, guild rule, seasonal read shares, Figure S-GUILDa)
 # Input  : eco_analysis.RData: alldat$nopool (52 samples, all 1129 OTUs)
 #          funguild_input.guilds.txt (cached FUNGuild CLI run, used only as an OTU -> guild lookup)
-# Output : figures/Fig1_guild_season.pdf
-#          figures/Fig1_guild_season.png
+# Output : figures/S-GUILDa_guild_season.pdf
+#          figures/S-GUILDa_guild_season.png
 #          tables/guild_composition_per_sample.csv
 #          tables/guild_otu_assignment.csv
 #          tables/guild_scheme_crosswalk.csv
@@ -3461,7 +3461,7 @@ conda run -n r_env Rscript build_main_figure.R fig2-build
 
 **Numbering.** Main-text Figure 1 (study-site map and seasonal diet schematic) is shown first but is not built here: its map (panel A) comes from `Scripts/fig1_site_map.R` and panel B is a drawn schematic, so it has no build chunk and no subsection number. Subsections 9.1–9.4 hold Figures 2–5. References in this appendix to a "former" or "previous" figure number use the numbering before 2026-11-23.
 
-**File-naming rule.** Supplementary figure files begin with `S`; main-text figure files are `Fig<N>_<slug>` and live in `figures/main/`. (One legacy exception is pending: `figures/Fig1_guild_season.png` is the *supplementary* Figure S-GUILDa of Section 7 and is scheduled for renaming.)
+**File-naming rule.** Supplementary figure files begin with `S`; main-text figure files are `Fig<N>_<slug>` and live in `figures/main/`.
 :::
 
 ### Figure 1 — Study site and seasonal diet {.unnumbered}

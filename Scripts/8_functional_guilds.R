@@ -595,8 +595,8 @@ fig1 <- (pA / (pB | pC)) +
         legend.key.size = unit(0.5, "cm"), legend.title = element_text(size = 10),
         legend.text = element_text(size = 9))
 
-fig_png <- file.path(plot_dir, "Fig1_guild_season.png")
-fig_pdf <- file.path(plot_dir, "Fig1_guild_season.pdf")
+fig_png <- file.path(plot_dir, "S-GUILDa_guild_season.png")
+fig_pdf <- file.path(plot_dir, "S-GUILDa_guild_season.pdf")
 save_png(fig_png, fig1, width = 10, height = 9, res = 600)
 save_pdf(fig_pdf, fig1, width = 10, height = 9)
 cat("\nWrote figure:\n  ", fig_png, "\n  ", fig_pdf, "\n")
@@ -656,7 +656,7 @@ stopifnot(sum(crosswalk$n_OTUs) == length(otu_ids))
 # =============================================================================
 # SECTION 7 -- STAGE FIGURES AND TABLES INTO Supplementary/
 # =============================================================================
-figs <- c("Fig1_guild_season.png", "Fig1_guild_season.pdf")
+figs <- c("S-GUILDa_guild_season.png", "S-GUILDa_guild_season.pdf")
 tabs <- c("guild_season_readshare.csv", "guild_season_year_readshare.csv",
           "guild_otu_assignment.csv", "guild_composition_per_sample.csv",
           "guild_scheme_crosswalk.csv")
