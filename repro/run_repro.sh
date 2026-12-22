@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # =============================================================================
 # repro/run_repro.sh -- regenerate every number in the Supplementary Appendix
-# and check it against what is committed.
+# and check it against what is committed. The verdict rests on the submission
+# build; the documentation build is reported separately (see README.md).
 #
 #   ./repro/run_repro.sh cached          # scripts 4-10 + appendix chunks, fitted
-#                                        # models reused (copies) -- a few hours
+#                                        # models reused (copies) -- ~30 min
 #   ./repro/run_repro.sh cold            # same, every model refitted from
-#                                        # scratch -- ~15-20 h, run in background
+#                                        # scratch -- ~14 h, run in background
 #   ./repro/run_repro.sh checks <RUN_ID> # re-run only the checks for a run
 #
 # Where things go:

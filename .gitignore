@@ -8,3 +8,4 @@ Supplementary/index.qmd
 Supplementary/index_files/
 # Claude's private notes: symlinks into ~/Ptarmigan/claude_notes (never shipped)
 CLAUDE.md
+__pycache__/
