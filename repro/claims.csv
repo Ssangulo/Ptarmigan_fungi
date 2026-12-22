@@ -2,14 +2,14 @@ id,section,file,expr,digits,quoted,snippet
 S2_samples_pre_depth,2.2,tables/report_read_otu_tracking.csv,"d$n_samples[d$strategy == ""nopool"" & d$step == ""non_fungal_OTU_removal""]",0,57,before the depth filter (57 samples)
 S2_samples_final,2.2,tables/report_read_otu_tracking.csv,"d$n_samples[d$strategy == ""nopool"" & grepl(""^depth_filter"", d$step)]",0,52,analysis-ready dataset (52 samples)
 S3_copro_n_otus,3.2,tables/report_coprophilous_by_season_v2.csv,nrow(d),0,13,across 13 OTUs
-S3_copro_n_genera,3.2,tables/report_coprophilous_by_season_v2.csv,length(unique(d$Genus)),0,4,Four of the fourteen genera were detected
+S3_copro_n_genera,3.2,tables/report_coprophilous_by_season_v2.csv,length(unique(d$Genus)),0,4,Four of the genera were detected
 S3_copro_sporormiella,3.2,tables/report_coprophilous_by_season_v2.csv,"sum(d$Genus == ""Sporormiella"")",0,7,***Sporormiella*** (7 OTUs)
 S3_copro_thelebolus,3.2,tables/report_coprophilous_by_season_v2.csv,"sum(d$Genus == ""Thelebolus"")",0,4,***Thelebolus*** (4)
 S3_copro_share_summer,3.2,tables/report_coprophilous_by_season_v2.csv,sum(d$summer_mean_pct),1,45.7,45.7% versus 8.5% of reads on average
 S3_copro_share_winter,3.2,tables/report_coprophilous_by_season_v2.csv,sum(d$winter_mean_pct),1,8.5,45.7% versus 8.5% of reads on average
-S3_E1_n_dark,3.4,tables/E1_SH_assignment_summary.csv,d$n_dark,0,493,493 of 1129 (43.7%)
-S3_E1_n_otus,3.4,tables/dark_taxa_SH_matching.csv,nrow(d),0,1129,493 of 1129 (43.7%)
-S3_E1_pct_dark,3.4,tables/dark_taxa_SH_matching.csv,100 * mean(d$is_dark),1,43.7,493 of 1129 (43.7%)
+S3_E1_n_dark,3.4,tables/E1_SH_assignment_summary.csv,d$n_dark,0,493,"493 of the 1,129 OTUs (43.7%)"
+S3_E1_n_otus,3.4,tables/dark_taxa_SH_matching.csv,nrow(d),0,1129,"493 of the 1,129 OTUs (43.7%)"
+S3_E1_pct_dark,3.4,tables/dark_taxa_SH_matching.csv,100 * mean(d$is_dark),1,43.7,"493 of the 1,129 OTUs (43.7%)"
 S3_E1_dark_winter_share,3.4,tables/E1_SH_readshare_by_sample.csv,"100 * (1 - mean(d$read_share[d$Season == ""winter"" & d$stratum == ""Named""]))",1,51.3,on average 51.3% of winter reads
 S3_E1_local_placeable,3.4,tables/dark_taxa_SH_matching.csv,"sum(d$is_dark & d$SH_class == ""placeable_existing_SH"" & d$SH_source == ""UNITE_container"")",0,143,of the 493 dark OTUs 143 were placeable
 S3_E1_plutof_dark_reclass,3.4,tables/dark_taxa_SH_matching.csv,"sum(d$is_dark & d$SH_source == ""PlutoF_live"")",0,19,19 of them dark
@@ -26,27 +26,12 @@ S3_E1_s_novel,3.4,tables/E1_SH_readshare_by_sample.csv,"100 * mean(d$read_share[
 S3_E1_s_noref,3.4,tables/E1_SH_readshare_by_sample.csv,"100 * mean(d$read_share[d$Season == ""summer"" & d$stratum == ""Dark: no reference <80%""])",1,2.5,"summer figures are 21.5%, 7.2% and 2.5% of a 31.2% dark fraction"
 S3_E1_s_dark,3.4,tables/E1_SH_readshare_by_sample.csv,"100 * (1 - mean(d$read_share[d$Season == ""summer"" & d$stratum == ""Named""]))",1,31.2,of a 31.2% dark fraction
 S3_E1_otu1369_sim,3.4,tables/E1_winter_dominant_dark_taxa_SH.csv,"d$similarity_percentage[d$OTU_ID == ""OTU1369""]",1,85.4,only 85.4% similar to any reference
-S4_season_R2,4.2,tables/report_permanova.csv,"d$R2[d$term == ""Season""]",2,0.11,"PERMANOVA R² = 0.11, F = 6.92, p = 0.002"
-S4_season_F,4.2,tables/report_permanova.csv,"d$F[d$term == ""Season""]",2,6.92,"PERMANOVA R² = 0.11, F = 6.92, p = 0.002"
-S4_season_p,4.2,tables/report_permanova.csv,"d[[""Pr(>F)""]][d$term == ""Season""]",3,0.002,"PERMANOVA R² = 0.11, F = 6.92, p = 0.002"
-S4_season_R2_3dp,4.2,tables/report_permanova.csv,"d$R2[d$term == ""Season""]",3,0.112,R² = 0.112 in both
-S4_inter_R2,4.2,tables/report_permanova.csv,"d$R2[d$term == ""Season:Year""]",2,0.10,"(R² = 0.10, F = 3.20, p = 0.011)"
-S4_inter_F,4.2,tables/report_permanova.csv,"d$F[d$term == ""Season:Year""]",2,3.20,"(R² = 0.10, F = 3.20, p = 0.011)"
-S4_inter_p,4.2,tables/report_permanova.csv,"d[[""Pr(>F)""]][d$term == ""Season:Year""]",3,0.011,"(R² = 0.10, F = 3.20, p = 0.011)"
+S4_season_R2_3dp,4.2,tables/report_permanova.csv,"100 * d$R2[d$term == ""Season""]",1,11.2,summing to the 11.2% that `adonis2()` reports for the Season term
+S4_inter_p,7.3,tables/report_permanova.csv,"d[[""Pr(>F)""]][d$term == ""Season:Year""]",3,0.011,Season × Year interaction is significant there (p = 0.011
 S4_year_p_rank3,4.2a,tables/report_permanova.csv,"d[[""Pr(>F)""]][d$term == ""Year""]",3,0.309,p = 0.309 under the rank-3 distance
-S4_2023_R2,4.2,tables/report_permanova_by_year.csv,d$R2[d$Year == 2023],2,0.24,"(R² = 0.24, p = 0.005; between-season centroid distance 35.7)"
-S4_2023_p,4.2,tables/report_permanova_by_year.csv,d$p_value[d$Year == 2023],3,0.005,"(R² = 0.24, p = 0.005; between-season centroid distance 35.7)"
-S4_2023_dist,4.2,tables/report_permanova_by_year.csv,d$centroid_distance[d$Year == 2023],1,35.7,"(R² = 0.24, p = 0.005; between-season centroid distance 35.7)"
-S4_2024_R2,4.2,tables/report_permanova_by_year.csv,d$R2[d$Year == 2024],2,0.14,"(R² = 0.14, p = 0.127; distance 10.3)"
-S4_2024_p,4.2,tables/report_permanova_by_year.csv,d$p_value[d$Year == 2024],3,0.127,"(R² = 0.14, p = 0.127; distance 10.3)"
-S4_2024_dist,4.2,tables/report_permanova_by_year.csv,d$centroid_distance[d$Year == 2024],1,10.3,"(R² = 0.14, p = 0.127; distance 10.3)"
-S4_2022_R2,4.2,tables/report_permanova_by_year.csv,d$R2[d$Year == 2022],2,0.02,"(R² = 0.02, p = 0.789; distance 6.9)"
-S4_2022_p,4.2,tables/report_permanova_by_year.csv,d$p_value[d$Year == 2022],3,0.789,"(R² = 0.02, p = 0.789; distance 6.9)"
-S4_2022_dist,4.2,tables/report_permanova_by_year.csv,d$centroid_distance[d$Year == 2022],1,6.9,"(R² = 0.02, p = 0.789; distance 6.9)"
+S4_2022_R2,4.2,tables/report_permanova_by_year.csv,d$R2[d$Year == 2022],2,0.02,"essentially no seasonal shift (R² = 0.02, p = 0.789)"
 S4_2022_p_qualify,4.2a,tables/report_permanova_by_year.csv,d$p_value[d$Year == 2022],3,0.789,"essentially no seasonal shift (R² = 0.02, p = 0.789)"
-S4_centroid_inter_p,4.2,tables/report_centroid_lm.csv,"d[[""Pr(>F)""]][d$term == ""Season:Year""]",2,0.79,Season × Year interaction in that spread (p = 0.79)
-S4_betadisper_F,4.2,tables/report_betadisper.csv,"d$F[d$grouping == ""Season"" & d$term == ""Groups""]",1,15.3,"(F = 15.3, p = 0.002; Table S6)"
-S4_betadisper_p,4.2,tables/report_betadisper.csv,"d[[""Pr(>F)""]][d$grouping == ""Season"" & d$term == ""Groups""]",3,0.002,"(F = 15.3, p = 0.002; Table S6)"
+S4_betadisper_p,4.2,tables/report_betadisper.csv,"d[[""Pr(>F)""]][d$grouping == ""Season"" & d$term == ""Groups""]",3,0.002,"24.8 versus 13.6, p = 0.002)"
 S4_sens_season_R2_min,4.2a,tables/report_permanova_sensitivity.csv,min(d$season_R2),3,0.055,better read as 0.055–0.11
 S4_sens_season_p_max,4.2a,tables/report_permanova_sensitivity.csv,max(d$season_p),3,0.002,Season is significant at p ≤ 0.002 under all five measures
 S4_sens_inter_R2_min4,4.2a,tables/report_permanova_sensitivity.csv,"min(d$interaction_R2[d$distance != ""robust CLR, zeros retained""])",2,0.05,"(R² = 0.05–0.10, p = 0.002–0.011)"
@@ -55,7 +40,6 @@ S4_sens_inter_p_min4,4.2a,tables/report_permanova_sensitivity.csv,"min(d$interac
 S4_sens_inter_p_max4,4.2a,tables/report_permanova_sensitivity.csv,"max(d$interaction_p[d$distance != ""robust CLR, zeros retained""])",3,0.011,"(R² = 0.05–0.10, p = 0.002–0.011)"
 S4_rclr0_inter_R2,4.2a,tables/report_permanova_sensitivity.csv,"d$interaction_R2[d$distance == ""robust CLR, zeros retained""]",3,0.044,"(R² = 0.044, p = 0.061)"
 S4_rclr0_inter_p,4.2a,tables/report_permanova_sensitivity.csv,"d$interaction_p[d$distance == ""robust CLR, zeros retained""]",3,0.061,"(R² = 0.044, p = 0.061)"
-S4_rclr0_inter_p_42,4.2,tables/report_permanova_sensitivity.csv,"d$interaction_p[d$distance == ""robust CLR, zeros retained""]",3,0.061,marginal under the zeros-retained robust CLR (p = 0.061; caveat iii)
 S4_sens_year_p_min,4.2a,tables/report_permanova_sensitivity.csv,min(d$year_p[d$rank > 3]),3,0.004,p = 0.004–0.032 under the full-rank measures
 S4_sens_year_p_max,4.2a,tables/report_permanova_sensitivity.csv,max(d$year_p[d$rank > 3]),3,0.032,p = 0.004–0.032 under the full-rank measures
 S4_sy_2022_conv_R2_min,4.2a,tables/report_permanova_sensitivity_by_year.csv,"min(d$R2[d$Year == 2022 & d$distance %in% c(""CLR + pseudocount (true Aitchison)"", ""Bray-Curtis"", ""Jaccard (presence/absence)"")])",2,0.09,"(R² = 0.09–0.10, p ≤ 0.010)"
@@ -78,7 +62,7 @@ S4_occ_sE_med_prev_w,4.3,tables/report_season_occupancy.csv,"median(d$prev_winte
 S4_occ_never_cross,4.3,tables/report_season_occupancy.csv,"sum(d$direction == ""Winter-enriched"" & d$prev_summer == 0) + sum(d$direction == ""Summer-enriched"" & d$prev_winter == 0)",0,6,six of the twenty are never recovered
 S4_occ_jaccard_R2,4.3,tables/report_permanova_sensitivity.csv,"d$season_R2[d$distance == ""Jaccard (presence/absence)""]",3,0.074,"Jaccard R² = 0.074, p = 0.001"
 S4_occ_clr_R2,4.3,tables/report_permanova_sensitivity.csv,"d$season_R2[d$distance == ""CLR + pseudocount (true Aitchison)""]",3,0.086,against R² = 0.086 for the full-rank
-S5_rar_depth,5.1,tables/H2_iNEXT3D_TD_coverage_rarefied.csv,unique(d$depth),0,12615,"rarefying every sample to 12,615 reads"
+S5_rar_depth,5.1,tables/H2_iNEXT3D_TD_coverage_rarefied.csv,unique(d$depth),0,12615,"rarefied to the canonical minimum of 12,615 reads"
 S5_rar_SC,5.1,tables/H2_iNEXT3D_TD_coverage_rarefied.csv,unique(d$SC),2,0.65,one common sample coverage (0.65)
 S5_rar_draws,5.1,tables/H2_iNEXT3D_TD_coverage_rarefied.csv,unique(d$n_draws),0,50,repeated over 50 independent rarefaction draws
 S5_rar_ratio_q0,5.1,tables/H2_iNEXT3D_TD_coverage_rarefied.csv,unique(d$ratio_summer_winter_median[d$Order.q == 0]),2,1.42,"by a factor of 1.42 at q = 0, 1.57 at q = 1 and 1.78 at q = 2"
@@ -91,7 +75,7 @@ S5_asy_summer,5.1,tables/H2_iNEXT3D_TD_asymptotic.csv,"d$TD_asy[d$Assemblage == 
 S5_obs_summer,5.1,tables/H2_iNEXT3D_TD_asymptotic.csv,"d$TD_obs[d$Assemblage == ""Summer"" & d$qTD == ""Species richness""]",0,864,"summer 1,708 vs 864 observed; winter 1,046 vs 436"
 S5_asy_winter,5.1,tables/H2_iNEXT3D_TD_asymptotic.csv,"d$TD_asy[d$Assemblage == ""Winter"" & d$qTD == ""Species richness""]",0,1046,"summer 1,708 vs 864 observed; winter 1,046 vs 436"
 S5_obs_winter,5.1,tables/H2_iNEXT3D_TD_asymptotic.csv,"d$TD_obs[d$Assemblage == ""Winter"" & d$qTD == ""Species richness""]",0,436,"summer 1,708 vs 864 observed; winter 1,046 vs 436"
-S5_s9_n,5.2,tables/H2_season_effect_per_sample.csv,unique(d$n),0,52,one size-standardised value per dung sample (n = 52)
+S5_s9_n,5.2,tables/H2_season_effect_per_sample.csv,unique(d$n),0,52,one size-standardised value per dropping (n = 52)
 S5_q1_fold,5.2,tables/H2_season_effect_per_sample.csv,"1 / d$ratio_summer_winter[d$metric == ""q1""]",1,2.2,about 2.2 times (q = 1) and 2.5 times (q = 2)
 S5_q2_fold,5.2,tables/H2_season_effect_per_sample.csv,"1 / d$ratio_summer_winter[d$metric == ""q2""]",1,2.5,about 2.2 times (q = 1) and 2.5 times (q = 2)
 S5_q12_pmax_families,5.2,tables/H2_season_effect_family_sensitivity.csv,"max(unlist(d[d$metric %in% c(""q1"", ""q2""), c(""p_gaussian"", ""p_lognormal"", ""p_gamma"", ""p_wilcoxon"")]))",3,0.005,under every family (p ≤ 0.005)
@@ -204,18 +188,12 @@ S8_assigned_s,7.2,tables/guild_season_readshare.csv,"100 * (1 - d$mean_summer[d$
 S8_genus_only_s,7.2,tables/guild_season_readshare.csv,"100 * d$mean_summer[grepl(""genus only"", d$Guild)]",1,45.7,still gives **45.7% summer versus 8.5% winter** (p = 0.00094
 S8_genus_only_w,7.2,tables/guild_season_readshare.csv,"100 * d$mean_winter[grepl(""genus only"", d$Guild)]",1,8.5,still gives **45.7% summer versus 8.5% winter** (p = 0.00094
 S8_genus_only_p,7.2,tables/guild_season_readshare.csv,"d$p_value[grepl(""genus only"", d$Guild)]",5,0.00094,still gives **45.7% summer versus 8.5% winter** (p = 0.00094
-S8_n_dung_otus,7.2,tables/guild_scheme_crosswalk.csv,"d$n_OTUs[d$guild_display == ""Dung saprotroph""]",0,37,Restricting it to the genus criterion alone drops 24 of the 37 OTUs
+S8_n_dung_otus,7.2,tables/guild_scheme_crosswalk.csv,"d$n_OTUs[d$guild_display == ""Dung saprotroph""]",0,37,keeps 13 of its 37 OTUs
 S8_n_unassigned,7.1,tables/guild_scheme_crosswalk.csv,"sum(d$n_OTUs[d$guild_display == ""Unassigned / dark""])",0,436,the remaining 436 return no assignment
 S8_n_assigned,7.1,tables/guild_scheme_crosswalk.csv,"sum(d$n_OTUs[d$guild_display != ""Unassigned / dark""])",0,693,**693 of the 1129 canonical OTUs (61.4%) receive a guild call**
 S8_pct_assigned,7.1,tables/guild_scheme_crosswalk.csv,"100 * sum(d$n_OTUs[d$guild_display != ""Unassigned / dark""]) / sum(d$n_OTUs)",1,61.4,**693 of the 1129 canonical OTUs (61.4%) receive a guild call**
 S8_n_other_nofg,7,tables/guild_scheme_crosswalk.csv,"d$n_OTUs[d$guild_class == ""other"" & d$guild_display == ""Unassigned / dark""]",0,46,with 46 that have a taxonomic genus but **no** guild annotation
 S8_n_dark_shared,7.3,tables/guild_scheme_crosswalk.csv,"d$n_OTUs[d$guild_class == ""dark_unassigned""]",0,390,They share 390 OTUs
-S8_y2022_s,7.3,tables/guild_season_year_readshare.csv,"100 * d$mean_share[d$Guild == ""Dung saprotroph"" & d$Season == ""Summer"" & d$Year == 2022]",1,41.3,"(41.3% vs 24.5%, 68.3% vs 10.9%, and 44.0% vs 1.7% respectively)"
-S8_y2022_w,7.3,tables/guild_season_year_readshare.csv,"100 * d$mean_share[d$Guild == ""Dung saprotroph"" & d$Season == ""Winter"" & d$Year == 2022]",1,24.5,"(41.3% vs 24.5%, 68.3% vs 10.9%, and 44.0% vs 1.7% respectively)"
-S8_y2023_s,7.3,tables/guild_season_year_readshare.csv,"100 * d$mean_share[d$Guild == ""Dung saprotroph"" & d$Season == ""Summer"" & d$Year == 2023]",1,68.3,"(41.3% vs 24.5%, 68.3% vs 10.9%, and 44.0% vs 1.7% respectively)"
-S8_y2023_w,7.3,tables/guild_season_year_readshare.csv,"100 * d$mean_share[d$Guild == ""Dung saprotroph"" & d$Season == ""Winter"" & d$Year == 2023]",1,10.9,"(41.3% vs 24.5%, 68.3% vs 10.9%, and 44.0% vs 1.7% respectively)"
-S8_y2024_s,7.3,tables/guild_season_year_readshare.csv,"100 * d$mean_share[d$Guild == ""Dung saprotroph"" & d$Season == ""Summer"" & d$Year == 2024]",1,44.0,"(41.3% vs 24.5%, 68.3% vs 10.9%, and 44.0% vs 1.7% respectively)"
-S8_y2024_w,7.3,tables/guild_season_year_readshare.csv,"100 * d$mean_share[d$Guild == ""Dung saprotroph"" & d$Season == ""Winter"" & d$Year == 2024]",1,1.7,"(41.3% vs 24.5%, 68.3% vs 10.9%, and 44.0% vs 1.7% respectively)"
 S8_plant_mean_s,7,tables/guild_season_readshare.csv,"100 * d$mean_summer[d$Guild == ""Plant-associated""]",1,18.0,"nearly identical (18.0% vs 23.4%, and 4.7% vs 5.8%)"
 S8_plant_mean_w,7,tables/guild_season_readshare.csv,"100 * d$mean_winter[d$Guild == ""Plant-associated""]",1,23.4,"nearly identical (18.0% vs 23.4%, and 4.7% vs 5.8%)"
 S8_patho_mean_s,7,tables/guild_season_readshare.csv,"100 * d$mean_summer[d$Guild == ""Pathotroph""]",1,4.7,"nearly identical (18.0% vs 23.4%, and 4.7% vs 5.8%)"
@@ -319,93 +297,10 @@ S9_dep_doth_lo,8.5,tables/hmsc_season_by_lineage_depth.csv,"d$pct_pos_rarefied[d
 S9_dep_doth_hi,8.5,tables/hmsc_season_by_lineage_depth.csv,"d$pct_pos_lm_logdepth[d$lineage == ""Dothideomycetes""]",0,47,Dothideomycetes (45–47%)
 S9_r2_expl,8.6,tables/hmsc_predictive_R2_summary.csv,"d$mean_expl_R2[d$model == ""clr""]",2,0.29,(community-mean R² ≈ 0.29 for the headline abundance model)
 S9_r2_cv,8.6,tables/hmsc_predictive_R2_summary.csv,"d$mean_cv_R2[d$model == ""clr""]",2,0.03,cross-validated R² is near zero** (≈ 0.03)
-S10_1_dung_w,9.1,tables/guild_season_readshare.csv,"100 * d$mean_winter[d$Guild == ""Dung saprotroph""]",1,13.6,"dung saprotrophs rise from 13.6% of winter reads to 51.5% in summer, and the unassigned fraction falls from 51.1% to 21.0%"
-S10_1_dung_s,9.1,tables/guild_season_readshare.csv,"100 * d$mean_summer[d$Guild == ""Dung saprotroph""]",1,51.5,"dung saprotrophs rise from 13.6% of winter reads to 51.5% in summer, and the unassigned fraction falls from 51.1% to 21.0%"
-S10_1_dark_w,9.1,tables/guild_season_readshare.csv,"100 * d$mean_winter[d$Guild == ""Unassigned / dark""]",1,51.1,"dung saprotrophs rise from 13.6% of winter reads to 51.5% in summer, and the unassigned fraction falls from 51.1% to 21.0%"
-S10_1_dark_s,9.1,tables/guild_season_readshare.csv,"100 * d$mean_summer[d$Guild == ""Unassigned / dark""]",1,21.0,"dung saprotrophs rise from 13.6% of winter reads to 51.5% in summer, and the unassigned fraction falls from 51.1% to 21.0%"
-S10_2_season_pct,4.2a,tables/report_permanova.csv,"100 * d$R2[d$term == ""Season""]",0,11,Season explains 11% of compositional variance (PERMANOVA p = 0.002; Table S5)
-S10_2_season_p,4.2a,tables/report_permanova.csv,"d[[""Pr(>F)""]][d$term == ""Season""]",3,0.002,Season explains 11% of compositional variance (PERMANOVA p = 0.002; Table S5)
-S10_2_inter_R2,4.2a,tables/report_permanova.csv,"d$R2[d$term == ""Season:Year""]",2,0.10,"the Season × Year interaction is significant (R² = 0.10, p = 0.011), as it is under three of the four alternative distances"
-S10_2_inter_p,4.2a,tables/report_permanova.csv,"d[[""Pr(>F)""]][d$term == ""Season:Year""]",3,0.011,"the Season × Year interaction is significant (R² = 0.10, p = 0.011), as it is under three of the four alternative distances"
-S10_2_inter_alt_sig,4.2a,tables/report_permanova_sensitivity.csv,sum(d$interaction_p[d$rank > 3] < 0.05),0,3,as it is under three of the four alternative distances
-S10_2_rclr0_p,4.2a,tables/report_permanova_sensitivity.csv,"d$interaction_p[d$distance == ""robust CLR, zeros retained""]",3,0.061,only marginal under the zeros-retained robust CLR (p = 0.061; Table S7b)
-S10_2_2023_R2_min,4.2a,tables/report_permanova_sensitivity_by_year.csv,min(d$R2[d$Year == 2023]),2,0.14,"largest in 2023 (R² = 0.14–0.24, p ≤ 0.009 under every distance)"
-S10_2_2023_R2_max,4.2a,tables/report_permanova_sensitivity_by_year.csv,max(d$R2[d$Year == 2023]),2,0.24,"largest in 2023 (R² = 0.14–0.24, p ≤ 0.009 under every distance)"
-S10_2_2023_p_max,4.2a,tables/report_permanova_sensitivity_by_year.csv,max(d$p_value[d$Year == 2023]),3,0.009,"largest in 2023 (R² = 0.14–0.24, p ≤ 0.009 under every distance)"
-S10_2_2024_R2_min,4.2a,tables/report_permanova_sensitivity_by_year.csv,min(d$R2[d$Year == 2024]),2,0.09,smaller contrasts in 2024 (R² = 0.09–0.14) and 2022 (R² = 0.07–0.10)
-S10_2_2024_R2_max,4.2a,tables/report_permanova_sensitivity_by_year.csv,max(d$R2[d$Year == 2024]),2,0.14,smaller contrasts in 2024 (R² = 0.09–0.14) and 2022 (R² = 0.07–0.10)
-S10_2_2022_R2_min,4.2a,tables/report_permanova_sensitivity_by_year.csv,"min(d$R2[d$Year == 2022 & d$distance != ""robust Aitchison (rank-3)""])",2,0.07,smaller contrasts in 2024 (R² = 0.09–0.14) and 2022 (R² = 0.07–0.10)
-S10_2_2022_R2_max,4.2a,tables/report_permanova_sensitivity_by_year.csv,"max(d$R2[d$Year == 2022 & d$distance != ""robust Aitchison (rank-3)""])",2,0.10,smaller contrasts in 2024 (R² = 0.09–0.14) and 2022 (R² = 0.07–0.10)
-S10_2_2024_nsig,4.2a,tables/report_permanova_sensitivity_by_year.csv,sum(d$p_value[d$Year == 2024] < 0.05),0,3,each significant under three of the five distances
-S10_2_2022_nsig,4.2a,tables/report_permanova_sensitivity_by_year.csv,sum(d$p_value[d$Year == 2022] < 0.05),0,3,each significant under three of the five distances
-S10_2_2022_rank3_R2,4.2a,tables/report_permanova_by_year.csv,d$R2[d$Year == 2022],2,0.02,collapses to R² = 0.02 (p = 0.789)
-S10_2_2022_rank3_p,4.2a,tables/report_permanova_by_year.csv,d$p_value[d$Year == 2022],3,0.789,collapses to R² = 0.02 (p = 0.789)
-S10_2_centroid_inter_p,4.2a,tables/report_centroid_lm.csv,"d[[""Pr(>F)""]][d$term == ""Season:Year""]",2,0.79,with no Season × Year interaction in that spread (p = 0.79)
 S10_3_otu1369_lo,8.4,tables/hmsc_beta_season.csv,"d$beta_season_CrI2.5[d$OTU_ID == ""OTU1369""]",2,-6.48,(it reaches −6.48)
 S10_2_n_res_winter,9.2,tables/hmsc_beta_season.csv,sum(d$beta_season_CrI97.5 < 0),0,44,"(44 winter-shifted, 30 summer-shifted)"
 S10_2_n_res_summer,9.2,tables/hmsc_beta_season.csv,sum(d$beta_season_CrI2.5 > 0),0,30,"(44 winter-shifted, 30 summer-shifted)"
-S10_3_b_otu1,9.2,tables/hmsc_beta_season.csv,"d$beta_season_mean[d$OTU_ID == ""OTU1""]",2,4.17,"*Thelebolus* (OTU1, β = +4.17), *Sporormiella* (OTU636, +3.52), *Coniochaeta* (OTU1225, +3.44)"
-S10_3_b_otu636,9.2,tables/hmsc_beta_season.csv,"d$beta_season_mean[d$OTU_ID == ""OTU636""]",2,3.52,"*Thelebolus* (OTU1, β = +4.17), *Sporormiella* (OTU636, +3.52), *Coniochaeta* (OTU1225, +3.44)"
-S10_3_b_otu1225,9.2,tables/hmsc_beta_season.csv,"d$beta_season_mean[d$OTU_ID == ""OTU1225""]",2,3.44,"*Thelebolus* (OTU1, β = +4.17), *Sporormiella* (OTU636, +3.52), *Coniochaeta* (OTU1225, +3.44)"
-S10_3_b_otu1369,9.2,tables/hmsc_beta_season.csv,"d$beta_season_mean[d$OTU_ID == ""OTU1369""]",2,-5.00,ending at OTU1369 (−5.00)
-S10_3_gm_dung,9.2,tables/hmsc_beta_season.csv,"mean(d$beta_season_mean[d$guild == ""dung_saprotroph""])",2,1.32,Dung saprotrophs (+1.32) have by far the most summer-shifted mean
-S10_3_gm_dark,9.2,tables/hmsc_beta_season.csv,"mean(d$beta_season_mean[d$guild == ""dark_unassigned""])",2,-0.31,dark/unassigned taxa (−0.31) and pathotrophs (−0.33) lean winter
-S10_3_gm_patho,9.2,tables/hmsc_beta_season.csv,"mean(d$beta_season_mean[d$guild == ""pathotroph""])",2,-0.33,dark/unassigned taxa (−0.31) and pathotrophs (−0.33) lean winter
-S10_3_gm_other,9.2,tables/hmsc_beta_season.csv,"mean(d$beta_season_mean[d$guild == ""other""])",2,0.22,"the yeast-rich ""other"" group is weakly positive (+0.22)"
-S10_3_gamma_sup,9.2,tables/hmsc_gamma_CrI.csv,"d$support[d$covariate == ""Seasonsummer"" & d$trait == ""(Intercept)""]",3,0.994,Season effect is positive with posterior support 0.994
-S10_3_vp_season,9.2,tables/hmsc_variance_partition.csv,100 * mean(d$Season),1,31.5,"Season accounts for 31.5% of the variance the model explains and Year for 18.5%, while half (49.9%)"
-S10_3_vp_year,9.2,tables/hmsc_variance_partition.csv,100 * mean(d$Year),1,18.5,"Season accounts for 31.5% of the variance the model explains and Year for 18.5%, while half (49.9%)"
-S10_3_vp_sample,9.2,tables/hmsc_variance_partition.csv,"100 * mean(d[[""Random: sample""]])",1,49.9,"Season accounts for 31.5% of the variance the model explains and Year for 18.5%, while half (49.9%)"
-S10_3_vp_dung,9.2,tables/hmsc_variance_partition.csv,"100 * mean(d$Season[d$guild == ""dung_saprotroph""])",1,49.8,The Season share is largest for dung saprotrophs (49.8%)
-S10_3_pcr_all,9.2,tables/hmsc_pcr_replicate_variance.csv,"100 * d$share_total_mean[d$group == ""all""]",0,32,a further 32% of total CLR variance is replicate-to-replicate noise
-S10_3_pcr_dung,9.2,tables/hmsc_pcr_replicate_variance.csv,"100 * d$share_total_mean[d$group == ""dung_saprotroph""]",0,17,coprophiles are the most repeatable guild (17%)
-S10_3_r2,9.2,tables/hmsc_predictive_R2_summary.csv,"d$mean_expl_R2[d$model == ""clr""]",2,0.29,explains the samples it has seen (R² ≈ 0.29)
-S10_3_r2cv,9.2,tables/hmsc_predictive_R2_summary.csv,"d$mean_cv_R2[d$model == ""clr""]",2,0.03,(cross-validated R² ≈ 0.03; Section 8.6)
-S10_4_q0_s,9.4,tables/H2_iNEXT3D_TD_coverage_rarefied.csv,"d$qTD[d$Season == ""Summer"" & d$Order.q == 0]",0,548,548 against winter's 383 OTUs at q = 0
-S10_4_q0_w,9.4,tables/H2_iNEXT3D_TD_coverage_rarefied.csv,"d$qTD[d$Season == ""Winter"" & d$Order.q == 0]",0,383,548 against winter's 383 OTUs at q = 0
-S10_4_q1_s,9.4,tables/H2_iNEXT3D_TD_coverage_rarefied.csv,"d$qTD[d$Season == ""Summer"" & d$Order.q == 1]",0,412,(412 vs 261 at q = 1; 287 vs 162 at q = 2)
-S10_4_q1_w,9.4,tables/H2_iNEXT3D_TD_coverage_rarefied.csv,"d$qTD[d$Season == ""Winter"" & d$Order.q == 1]",0,261,(412 vs 261 at q = 1; 287 vs 162 at q = 2)
-S10_4_q2_s,9.4,tables/H2_iNEXT3D_TD_coverage_rarefied.csv,"d$qTD[d$Season == ""Summer"" & d$Order.q == 2]",0,287,(412 vs 261 at q = 1; 287 vs 162 at q = 2)
-S10_4_q2_w,9.4,tables/H2_iNEXT3D_TD_coverage_rarefied.csv,"d$qTD[d$Season == ""Winter"" & d$Order.q == 2]",0,162,(412 vs 261 at q = 1; 287 vs 162 at q = 2)
-S10_4_ps_q1_w,9.4,tables/H2_season_effect_per_sample.csv,"d$mean_winter[d$metric == ""q1""]",1,14.9,"(14.9 vs 7.4 effective OTUs; summer/winter 0.46, p = 0.001)"
-S10_4_ps_q1_s,9.4,tables/H2_season_effect_per_sample.csv,"d$mean_summer[d$metric == ""q1""]",1,7.4,"(14.9 vs 7.4 effective OTUs; summer/winter 0.46, p = 0.001)"
-S10_4_ps_q1_ratio,9.4,tables/H2_season_effect_per_sample.csv,"d$ratio_summer_winter[d$metric == ""q1""]",2,0.46,"(14.9 vs 7.4 effective OTUs; summer/winter 0.46, p = 0.001)"
-S10_4_ps_q1_p,9.4,tables/H2_season_effect_per_sample.csv,"d$p_season[d$metric == ""q1""]",3,0.001,"(14.9 vs 7.4 effective OTUs; summer/winter 0.46, p = 0.001)"
-S10_4_ps_q2_w,9.4,tables/H2_season_effect_per_sample.csv,"d$mean_winter[d$metric == ""q2""]",1,10.1,"q = 2 (10.1 vs 4.6; 0.40, p < 0.001)"
-S10_4_ps_q2_s,9.4,tables/H2_season_effect_per_sample.csv,"d$mean_summer[d$metric == ""q2""]",1,4.6,"q = 2 (10.1 vs 4.6; 0.40, p < 0.001)"
-S10_4_ps_q2_ratio,9.4,tables/H2_season_effect_per_sample.csv,"d$ratio_summer_winter[d$metric == ""q2""]",2,0.40,"q = 2 (10.1 vs 4.6; 0.40, p < 0.001)"
-S10_4_ps_q0_s,9.4,tables/H2_season_effect_per_sample.csv,"d$mean_summer[d$metric == ""q0""]",1,48.3,summer's higher mean (48.3 vs 31.3) is a weak
-S10_4_ps_q0_w,9.4,tables/H2_season_effect_per_sample.csv,"d$mean_winter[d$metric == ""q0""]",1,31.3,summer's higher mean (48.3 vs 31.3) is a weak
-S10_4_fam_p_min,9.4,tables/H2_season_effect_family_sensitivity.csv,"min(unlist(d[d$metric == ""q0"", c(""p_gaussian"", ""p_lognormal"", ""p_gamma"", ""p_wilcoxon"")]))",3,0.026,depends on the model family (p = 0.026–0.29; Table S9b)
-S10_4_fam_p_max,9.4,tables/H2_season_effect_family_sensitivity.csv,"max(unlist(d[d$metric == ""q0"", c(""p_gaussian"", ""p_lognormal"", ""p_gamma"", ""p_wilcoxon"")]))",2,0.29,depends on the model family (p = 0.026–0.29; Table S9b)
-S10_4_top1_s,9.4,tables/report_dominance_summary.csv,"d$mean_top1_prop_pct[d$Season == ""summer""]",0,56,gives 56% of its reads to a single OTU against 25% in winter
-S10_4_top1_w,9.4,tables/report_dominance_summary.csv,"d$mean_top1_prop_pct[d$Season == ""winter""]",0,25,gives 56% of its reads to a single OTU against 25% in winter
-S10_4_J_w,9.4,tables/report_dominance_summary.csv,"d$mean_pielou_J[d$Season == ""winter""]",2,0.72,Pielou evenness falls from 0.72 to 0.38
-S10_4_J_s,9.4,tables/report_dominance_summary.csv,"d$mean_pielou_J[d$Season == ""summer""]",2,0.38,Pielou evenness falls from 0.72 to 0.38
-S10_4_copro3_share,9.4,tables/report_coprophilous_by_season_v2.csv,"sum(d$summer_mean_pct[d$OTU %in% c(""OTU1"", ""OTU1225"", ""OTU636"")])",0,44,together take 44% of summer reads
-S10_4_otu1369_prev,9.4,tables/report_season_occupancy.csv,"d$prev_winter[d$OTU_ID == ""OTU1369""]",0,20,is present in 20 of 26 winter samples
-S10_4_otu1_share,9.4,tables/report_top5_otu_by_season.csv,"d$mean_pct_share[d$Season == ""summer"" & d$OTU == ""OTU1""]",1,24.9,*Thelebolus* reaches its 24.9% mean while being detected in only 15 of the 26
-S10_4_otu1_prev,9.4,tables/report_coprophilous_by_season_v2.csv,"d$occ_summer[d$OTU == ""OTU1""]",0,15,*Thelebolus* reaches its 24.9% mean while being detected in only 15 of the 26
-S10_5_n_dark,9.3,tables/E1_SH_assignment_summary.csv,d$n_dark,0,493,placement of all 493 dark OTUs
-S10_5_novel_med_sim,9.3,tables/dark_taxa_SH_matching.csv,"median(d$similarity_percentage[d$is_dark & d$SH_class == ""novel_new_SH""], na.rm = TRUE)",1,92.0,(median best hit 92.0% identity across these 228 OTUs)
-S10_5_n_novel,9.3,tables/E1_SH_assignment_summary.csv,d$novel_new_SH,0,228,(median best hit 92.0% identity across these 228 OTUs)
-S10_5_n_excl,9.3,tables/E1_SH_assignment_summary.csv,d$excluded_nonITS,0,13,additionally absorbs 13 OTUs that the pipeline filtered
-S10_5_n_cand_any,9.3,tables/E1_SH_assignment_summary.csv,d$novel_new_SH + d$no_SH_match + d$excluded_nonITS,0,331,Together they are 331 of the 493 dark OTUs (67%)
-S10_5_pct_cand_any,9.3,tables/E1_SH_assignment_summary.csv,100 * (d$novel_new_SH + d$no_SH_match + d$excluded_nonITS) / d$n_dark,0,67,Together they are 331 of the 493 dark OTUs (67%)
-S10_5_novel_w,9.3,tables/E1_SH_readshare_by_sample.csv,"100 * mean(d$read_share[d$Season == ""winter"" & d$stratum == ""Dark: candidate novel""])",0,29,Candidate-novel lineages hold 29% of winter reads against 7% of summer reads
-S10_5_novel_s,9.3,tables/E1_SH_readshare_by_sample.csv,"100 * mean(d$read_share[d$Season == ""summer"" & d$stratum == ""Dark: candidate novel""])",0,7,Candidate-novel lineages hold 29% of winter reads against 7% of summer reads
-S10_5_dark_w,9.3,tables/E1_SH_readshare_by_sample.csv,"100 * (1 - mean(d$read_share[d$Season == ""winter"" & d$stratum == ""Named""]))",0,51,the dark fraction as a whole is 51% of winter against 31% of summer reads
-S10_5_dark_s,9.3,tables/E1_SH_readshare_by_sample.csv,"100 * (1 - mean(d$read_share[d$Season == ""summer"" & d$stratum == ""Named""]))",0,31,the dark fraction as a whole is 51% of winter against 31% of summer reads
 S10_5_n_wd,9.3,tables/E1_winter_dominant_dark_taxa_SH.csv,nrow(d),0,30,The 30 dark OTUs with the highest mean winter read share
-S10_5_otu1369_share,9.3,tables/E1_winter_dominant_dark_taxa_SH.csv,"100 * d$winter_mean_share[d$OTU_ID == ""OTU1369""]",1,11.2,winter's single most abundant OTU at 11.2% of winter reads and is present in 20 of 26 winter droppings
-S10_5_otu1369_occ,9.3,tables/E1_winter_dominant_dark_taxa_SH.csv,"d$winter_occ[d$OTU_ID == ""OTU1369""]",0,20,winter's single most abundant OTU at 11.2% of winter reads and is present in 20 of 26 winter droppings
-S10_5_otu1369_sim,9.3,tables/E1_winter_dominant_dark_taxa_SH.csv,"d$similarity_percentage[d$OTU_ID == ""OTU1369""]",0,85,yet its best UNITE hit is only 85% similar
-S10_5_n_besthit,9.3,tables/dark_taxa_SH_matching.csv,sum(d$is_dark & !is.na(d$similarity_percentage)),0,390,"(of the 390 dark OTUs with a best hit at all, 37% sit at ≥ 99% identity"
-S10_5_pct_99,9.3,tables/dark_taxa_SH_matching.csv,100 * mean(d$similarity_percentage[d$is_dark & !is.na(d$similarity_percentage)] >= 99),0,37,"(of the 390 dark OTUs with a best hit at all, 37% sit at ≥ 99% identity"
-S10_5_pct_lt95,9.3,tables/dark_taxa_SH_matching.csv,100 * mean(d$similarity_percentage[d$is_dark & !is.na(d$similarity_percentage)] < 95),0,38,But a comparable fraction of them (38%) sits below 95% identity
-S10_5_pct_novel,9.3,tables/E1_SH_assignment_summary.csv,100 * d$novel_new_SH / d$n_dark,0,46,228 of the 493 dark OTUs (46%) form candidate new Species Hypotheses
-S10_5_n_noref,9.3,tables/E1_SH_assignment_summary.csv,d$no_SH_match + d$excluded_nonITS,0,103,a further 103 (21%) have no UNITE reference within 80% identity
-S10_5_pct_noref,9.3,tables/E1_SH_assignment_summary.csv,100 * (d$no_SH_match + d$excluded_nonITS) / d$n_dark,0,21,a further 103 (21%) have no UNITE reference within 80% identity
 S3_E1_local_novel,3.4,tables/dark_taxa_SH_matching.csv,"sum(d$is_dark & (d$SH_class == ""novel_new_SH"" | d$SH_source == ""PlutoF_live""))",0,247,247 formed new (candidate) species hypotheses
 S3_E1_cand_any,3.4,tables/E1_SH_assignment_summary.csv,d$novel_new_SH + d$no_SH_match + d$excluded_nonITS,0,331,"Taken together, 331 of the 493 dark OTUs (67%) are candidate-novel"
 S3_E1_cand_any_pct,3.4,tables/E1_SH_assignment_summary.csv,100 * (d$novel_new_SH + d$no_SH_match + d$excluded_nonITS) / d$n_dark,0,67,"Taken together, 331 of the 493 dark OTUs (67%) are candidate-novel"
@@ -423,7 +318,7 @@ S8_dark_cmp,7.3,tables/dark_taxa_SH_matching.csv,sum(d$is_dark),0,493,no confide
 S8_dark_fg,7.3,tables/dark_taxa_SH_matching.csv,"{g <- tab(""tables/guild_otu_assignment.csv""); sum(d$is_dark & d$OTU_ID %in% g$OTU_ID[g$guild_display != ""Unassigned / dark""])}",0,103,and 103 OTUs lack a genus yet still receive a FUNGuild
 S8_dark_s_cmp,7.3,tables/E1_SH_readshare_by_sample.csv,"100 * (1 - mean(d$read_share[d$Season == ""summer"" & d$stratum == ""Named""]))",1,31.2,(21.0% unassigned versus 31.2% dark)
 S8_unassigned_s_cmp,7.3,tables/guild_season_readshare.csv,"100 * d$mean_summer[d$Guild == ""Unassigned / dark""]",1,21.0,(21.0% unassigned versus 31.2% dark)
-S9_n_dung_hmsc,7.2,tables/hmsc_otu_guild.csv,"sum(d$guild_class == ""dung_saprotroph"")",0,14,the 14 dung saprotrophs of the Section 8 model
-S3_E1_dark_read_pct,3.4,tables/dark_taxa_SH_matching.csv,"{g <- tab(""tables/guild_otu_assignment.csv""); m <- merge(d, g[, c(""OTU_ID"", ""total_reads"")]); 100 * sum(m$total_reads[m$is_dark]) / sum(m$total_reads)}",1,35.4,accounting for 35.4% of reads that the naïve-Bayes classifier
+S9_n_dung_hmsc,7.2,tables/hmsc_otu_guild.csv,"sum(d$guild_class == ""dung_saprotroph"")",0,14,The 14 dung saprotrophs of the HMSC model
+S3_E1_dark_read_pct,3.4,tables/dark_taxa_SH_matching.csv,"{g <- tab(""tables/guild_otu_assignment.csv""); m <- merge(d, g[, c(""OTU_ID"", ""total_reads"")]); 100 * sum(m$total_reads[m$is_dark]) / sum(m$total_reads)}",1,35.4,and 35.4% of all reads
 S3_3_dark_from_S4,3.3,tables/tax_assignment_by_rank.csv,"round(d$otus_assigned[d$rank == ""Genus""] / (d$pct_otus_assigned[d$rank == ""Genus""] / 100)) - d$otus_assigned[d$rank == ""Genus""]",0,493,(493 of 1129 OTUs without a confident genus)
 S3_3_n_otus,3.3,tables/tax_assignment_by_rank.csv,"round(d$otus_assigned[d$rank == ""Genus""] / (d$pct_otus_assigned[d$rank == ""Genus""] / 100))",0,1129,(493 of 1129 OTUs without a confident genus)

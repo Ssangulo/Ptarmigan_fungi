@@ -117,7 +117,10 @@ check_manifest <- function(repo, cmp) {
           if (length(miss)) paste("written but listed in no stub:", paste(miss, collapse = ", ")) else "")
     }
     covered <- unique(stubs$source)
-    script_prod <- unique(man$producer[!startsWith(man$producer, "qmd:") & man$role == "shown"])
+    # files with a documented exception (e.g. Figure 1, assembled outside the
+    # repository) need no pointer stub: the manifest already says how they are made
+    script_prod <- unique(man$producer[!startsWith(man$producer, "qmd:") & man$role == "shown" &
+                                       is.na(man$exception)])
     for (p in setdiff(script_prod, covered))
       add(p, "pointer_stub_exists", "FAIL", "script-produced files are shown but no *-source stub names this script")
   }
